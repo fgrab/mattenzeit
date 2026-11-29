@@ -1,11 +1,12 @@
 /* Mattenzeit Service Worker: hält die App offline verfügbar.
    Bei jeder neuen Version VERSION erhöhen, dann erscheint in der App „Neue Version verfügbar“. */
-const VERSION = '4.2a';
+const VERSION = '4.2';
 const CACHE = 'mattenzeit-' + VERSION;
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
+  'i18n-en.js',
   'vendor/NoSleep.min.js',
   'fonts/barlow-400.woff2',
   'fonts/barlow-500.woff2',

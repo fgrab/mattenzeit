@@ -18,10 +18,10 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 - **App-Symbol Variante 2** (Kniebeuge auf Kobaltblau) für alle Größen (12)
 - **Datenlücken schließen** für saubere Kurven: tatsächlich gemachte Wiederholungen (vom Tempo-Coach gezählt), Lernsatz-Markierung und Tempo-Stufe pro Training speichern
 
-### Nächste Version 4.2 (geplant, weitere Punkte aus dem nächsten Training folgen)
+### Version 4.2 ✅ umgesetzt
 - ✅ **Obergrenzen im Einstufungstest (20):** Glute Bridge 30, Unterarmstütz 2 Min., Einbeinstand 60 s, Liegestütze 50; „Maximum erreicht“, Ergebnis als „30+“
 - ✅ **Schwerere Testvarianten für Sportliche (20):** einbeinige Glute Bridge (neue Übung, auch als Trainingsstufe), Seitstütz statt Unterarmstütz; wird angeboten, wenn die Obergrenze erreicht wurde
-- **Englisch als zweite Sprache (19):** Texte in eine Übersetzungstabelle, Sprache automatisch nach Handy-Einstellung plus Umschalter, Sprachausgabe und Zahlwörter je Sprache, alle 20 Übungen inkl. Körper-Checkliste übersetzen
+- ✅ **Englisch als zweite Sprache (19):** Texte in eine Übersetzungstabelle, Sprache automatisch nach Handy-Einstellung plus Umschalter, Sprachausgabe und Zahlwörter je Sprache, alle 20 Übungen inkl. Körper-Checkliste übersetzen
 
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |
@@ -36,6 +36,7 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 | 8 | Sprachbefehle, Apple Health, Apple Watch, iCloud-Sync (5, 7) | L | hoch | Nur mit nativer iOS-App sinnvoll |
 
 ### Erledigt
+- **Version 4.2:** Englisch als zweite Sprache (automatisch nach Handy-Sprache, Umschalter in den Einstellungen; Oberfläche, Ansagen, alle Übungen inkl. Körper-Checkliste und Tests) (19); Test-Obergrenzen und schwerere Varianten, neue Übung einbeinige Glute Bridge (20)
 - **Version 4.1:** Ton beim Start freigegeben, Wiedergabe-Modus gegen den Stummschalter, „Ton testen“ in den Einstellungen (18.1); Pause-Knopf in jeder Phase, automatische Pause beim Verlassen der App (18.2); Halten bis 3 s ohne Zählen (18.3); „Halbzeit“ und „Noch eine“ zwischen den Wiederholungen statt vor dem „Runter“ (18.4); Ausfallschritt mit eigenem Takt für den Schritt (18.5)
 - **Version 4.0:** neuer Startbildschirm (Training zuerst, Wochenring, Fortschritt seit dem Einstufungstest, Körperwerte mit Gewicht nur als Trend, „Erreicht“), Einstellungen hinter dem Zahnrad inkl. Profil & Ziele (16, 17), Sicherungs-Erinnerung wöchentlich/2 Wochen/aus mit „Jetzt sichern?“ nach dem Training (15), App-Symbol Kniebeuge (12), Protokoll der tatsächlich gemachten Wiederholungen, Lernsätze und Tempo pro Training
 - **Prototyp 3d:** Körper-Checkliste „Genau erklärt“ für alle 20 Übungen (Kopf bis Fuß inkl. Atmung), Antippen hebt die Stelle an der Figur hervor, „Woran du merkst, dass es richtig ist“ und leichtere Varianten (14c)
@@ -341,7 +342,7 @@ Ersatz für den NAS-Sync, solange hauptsächlich ein Gerät genutzt wird.
 ---
 
 ## 19. Mehrsprachigkeit (Englisch)
-**Status:** für 4.2 geplant
+**Status:** umgesetzt in 4.2
 
 **Stand heute:** nur Deutsch, fest eingebaut. Auch auf einem englisch eingestellten iPhone ist alles deutsch; die Sprachausgabe nutzt eine deutsche Stimme (fehlt sie, liest ggf. eine englische Stimme den deutschen Text).
 

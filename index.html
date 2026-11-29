@@ -224,6 +224,7 @@ table.res td.v{font-family:var(--f-display);font-weight:700;font-size:1.2rem;whi
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 <script src="vendor/NoSleep.min.js" defer></script>
+<script src="i18n-en.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -423,6 +424,7 @@ const TESTS = [
 const REACHN = {knee:'bis zu den Knien',shin:'bis zum Schienbein',ankle:'bis zu den Knöcheln',floor:'Fingerspitzen am Boden',palm:'Handflächen am Boden'};
 const REACHS = {knee:'Knie',shin:'Schienbein',ankle:'Knöchel',floor:'Boden',palm:'Hände flach'};
 const REACHO = ['knee','shin','ankle','floor','palm'];
+let NUMW=['null','eins','zwei','drei','vier','fünf','sechs'];
 /* Tempo-Coach: Sekunden für Hinweg und Rückweg, Ansagewörter. Übungen mit Haltezeit nutzen ihre rh-Wörter. Swing bleibt ohne Takt. */
 const TEMPO = {
  squat:[1.5,1,'Runter','Hoch'], goblet:[1.5,1,'Runter','Hoch'], lunge:[2.6,2,'Schritt zurück und runter','Und hoch'], bss:[1.5,1.2,'Runter','Hoch'],
@@ -619,8 +621,68 @@ const BODY={
   easier:'Leichter: ohne Sprung, abwechselnd ein Bein zur Seite setzen.'}
 };
 
+/* ---------- Sprache ----------
+   Inhalte (Übungen, Checkliste, Tests, Namen) haben je Sprache eigene Daten, die beim Umschalten eingesetzt werden.
+   Texte der Oberfläche und Ansagen werden über tr() aus einer Tabelle (exakt oder per Muster) übersetzt. */
+let LANG='de';
+const LOC=()=>LANG==='en'?'en-GB':'de-DE';
+const I18N_SRC=window.I18N_EN||{data:null,exact:{},rx:[]};
+const I18N_DATA=I18N_SRC.data;const I18N_EXACT=I18N_SRC.exact||{};const I18N_RX=(I18N_SRC.rx||[]).map(([a,b])=>[new RegExp(a),b]);const I18N_MISS=new Set();
+/* bereits englische Inhalte (Übungen, Checkliste, Tests) nicht als fehlend zählen */
+const EN_KNOWN=new Set();(function walk(o){if(o==null)return;if(typeof o==='string'){EN_KNOWN.add(o.trim());return;}if(typeof o==='object')Object.values(o).forEach(walk);})(I18N_DATA);
+Object.values(I18N_EXACT).forEach(v=>EN_KNOWN.add(String(v).trim()));
+function trOne(t){
+  if(!t||!/[A-Za-zÄÖÜäöüß]/.test(t)||EN_KNOWN.has(t))return t;
+  let out=I18N_EXACT[t];if(out!==undefined)return out;
+  for(const [rx,rp] of I18N_RX){if(rx.test(t))return t.replace(rx,rp);}
+  return undefined;
+}
+function tr(s){
+  if(LANG!=='en'||s==null)return s;const str=String(s);const t=str.trim();if(!t)return str;
+  let out=trOne(t);
+  if(out===undefined&&t.includes(' · ')){const parts=t.split(' · ').map(x=>trOne(x.trim()));if(parts.every(x=>x!==undefined))out=parts.join(' · ');}
+  if(out===undefined){const sen=t.split(/(?<=[.!?])\s+/);if(sen.length>1){const parts=sen.map(x=>trOne(x));if(parts.every(x=>x!==undefined))out=parts.join(' ');
+    else{const f=trOne(sen[0]),r=trOne(sen.slice(1).join(' '));if(f!==undefined&&r!==undefined)out=f+' '+r;}}}
+  if(out===undefined){I18N_MISS.add(t);return str;}
+  return str.replace(t,out);
+}
+function translateDOM(root){
+  if(LANG!=='en'||!root)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode&&n.parentNode.nodeName;return p==='SCRIPT'||p==='STYLE'?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;});
+  root.querySelectorAll('[aria-label],[placeholder],[title]').forEach(el=>['aria-label','placeholder','title'].forEach(a=>{if(el.hasAttribute(a)){const v=el.getAttribute(a),t=tr(v);if(t!==v)el.setAttribute(a,t);}}));
+}
+const DATA_DE={};
+function snapshotDE(){
+  DATA_DE.ex={};Object.keys(EX).forEach(k=>{const e=EX[k];DATA_DE.ex[k]={n:e.n,setup:e.setup,cues:e.cues,bad:e.bad,easier:e.easier,rh:e.rh,where:e.hold&&e.hold.where};});
+  DATA_DE.body={};Object.keys(BODY).forEach(k=>{DATA_DE.body[k]={rows:BODY[k].rows.map(r=>[r[0],r[1]]),feel:BODY[k].feel,easier:BODY[k].easier};});
+  DATA_DE.tests=TESTS.map(t=>({title:t.title,text:t.text,say:t.say,choice:t.choice&&t.choice.map(c=>c[1]),options:t.options&&t.options.map(o=>o[1]),harderNote:t.harderNote}));
+  DATA_DE.maps={PAT:Object.fromEntries(Object.entries(PAT).map(([k,v])=>[k,v.n])),GOALS:{...GOALS},LIMITS:{...LIMITS},POSSAY:{...POSSAY},EQSAY:{...EQSAY},EQN:{...EQN},REACHN:{...REACHN},REACHS:{...REACHS}};
+  DATA_DE.tempo=Object.fromEntries(Object.entries(TEMPO).map(([k,v])=>[k,[v[2],v[3]]]));
+  DATA_DE.numw=NUMW.slice();
+}
+function applyLang(){
+  const D=LANG==='en'&&I18N_DATA?I18N_DATA:null;
+  Object.keys(EX).forEach(k=>{const e=EX[k],de=DATA_DE.ex[k],en=D&&D.ex[k];const src=en?Object.assign({},de,en):de;
+    e.n=src.n;e.setup=src.setup;e.cues=src.cues;e.bad=src.bad;if(src.easier!==undefined)e.easier=src.easier;if(e.rh)e.rh=src.rh||de.rh;if(e.hold)e.hold.where=src.where||de.where;});
+  Object.keys(BODY).forEach(k=>{const B=BODY[k],de=DATA_DE.body[k],en=D&&D.body[k];
+    B.rows.forEach((r,i)=>{const x=en&&en.rows[i]?en.rows[i]:de.rows[i];r[0]=x[0];r[1]=x[1];});B.feel=(en&&en.feel)||de.feel;B.easier=en?en.easier:de.easier;});
+  TESTS.forEach((t,i)=>{const de=DATA_DE.tests[i],en=D&&D.tests[i];const src=en?Object.assign({},de,en):de;t.title=src.title;t.text=src.text;t.say=src.say;t.harderNote=src.harderNote;
+    if(t.choice)t.choice.forEach((c,j)=>c[1]=src.choice[j]);if(t.options)t.options.forEach((o,j)=>o[1]=src.options[j]);});
+  const M=D?D.maps:DATA_DE.maps;
+  Object.keys(PAT).forEach(k=>PAT[k].n=M.PAT[k]);['GOALS','LIMITS','POSSAY','EQSAY','EQN','REACHN','REACHS'].forEach(n=>{const o={GOALS,LIMITS,POSSAY,EQSAY,EQN,REACHN,REACHS}[n];Object.keys(o).forEach(k=>o[k]=M[n][k]);});
+  Object.keys(TEMPO).forEach(k=>{const w=(D&&D.tempo[k])||DATA_DE.tempo[k];if(TEMPO[k].length>2){TEMPO[k][2]=w[0];TEMPO[k][3]=w[1];}});
+  NUMW=D?D.numw:DATA_DE.numw;
+  document.documentElement.lang=LANG;
+}
+function setLang(pref){
+  const auto=((navigator.languages&&navigator.languages[0])||navigator.language||'de').toLowerCase().startsWith('de')?'de':'en';
+  LANG=pref==='de'||pref==='en'?pref:auto;applyLang();
+}
+
 /* ---------- Speicher ---------- */
-const APP_VERSION='4.2a';
+const APP_VERSION='4.2';
 const KEY='mattenzeit-v1';
 const DAY=864e5;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -667,6 +729,7 @@ function stampChanges(){
 }
 function save(){try{stampChanges();localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 let state=load()||freshState();
+snapshotDE();setLang(state.lang||'auto');
 SYNC_AREAS.forEach(k=>snap[k]=JSON.stringify(state[k]));
 
 function exState(id){const e=EX[id];return state.ex[id]||{status:'new',dose:e.start,clear:0,hold:e.hold?e.hold.start:0};}
@@ -751,9 +814,11 @@ function stepTime(s){const e=EX[s.id];const k=e.sides?2:1;
   if(tp){const n=e.alt?s.dose*2:s.dose*k;return n*(tp.go+tp.back+tp.hold+0.4)+(e.sides&&!e.alt?4:0)+2;}
   return s.dose*3.2*k+6;}
 function doseText(e,d){return e.u==='sec'?`${d} s`:`${d}`;}
-function doseUnit(e){return (e.u==='sec'?'Sekunden':'Wiederholungen')+(e.sides?' pro Seite':'');}
-function holdText(e,h){return e.hold&&h?`${e.hold.where} ${h} s halten`:'';}
+function doseUnit(e){return LANG==='en'?(e.u==='sec'?'seconds':'reps')+(e.sides?' per side':''):(e.u==='sec'?'Sekunden':'Wiederholungen')+(e.sides?' pro Seite':'');}
+function holdText(e,h){return e.hold&&h?(LANG==='en'?`hold ${h} s ${e.hold.where}`:`${e.hold.where} ${h} s halten`):'';}
 function doseSpeech(e,s){
+  if(LANG==='en'){let t=`${s.dose} ${e.u==='sec'?'seconds':'reps'}${e.sides?' per side':''}`;
+    if(e.hold&&s.hold)t+=`, hold ${s.hold} ${s.hold===1?'second':'seconds'} ${e.hold.where} each time`;return t;}
   let t=`${s.dose} ${e.u==='sec'?'Sekunden':'Wiederholungen'}${e.sides?' pro Seite':''}`;
   if(e.hold&&s.hold)t+=`, ${e.hold.where} jeweils ${s.hold} ${s.hold===1?'Sekunde':'Sekunden'} halten`;
   return t;
@@ -819,11 +884,11 @@ function drawStatic(){document.querySelectorAll('svg.fig:not([data-anim])').forE
 let lastSaid='';
 function busy(){try{return speechSynthesis.speaking||speechSynthesis.pending;}catch(e){return false;}}
 function say(text,opt={}){
-  if(!state.voice||!text)return;
+  if(!state.voice||!text)return;text=tr(text);
   if(opt.optional&&busy())return;
   try{const ss=window.speechSynthesis;if(!ss)return;if(opt.interrupt)ss.cancel();
-    const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=opt.rate||1.03;
-    const v=ss.getVoices().find(v=>v.lang&&v.lang.startsWith('de'));if(v)u.voice=v;ss.speak(u);lastSaid=text;}catch(e){}
+    const u=new SpeechSynthesisUtterance(text);u.lang=LANG==='en'?'en-US':'de-DE';u.rate=opt.rate||1.03;
+    const v=ss.getVoices().find(v=>v.lang&&v.lang.startsWith(LANG));if(v)u.voice=v;ss.speak(u);lastSaid=text;}catch(e){}
 }
 function hush(){try{speechSynthesis.cancel();}catch(e){}}
 let actx=null;
@@ -852,7 +917,7 @@ async function keepAwake(on){
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!wake&&!(noSleep&&noSleep.isEnabled)&&['player','test'].includes(view)&&ui.awakeOk)keepAwake(true);});
 function awakeHint(){return ui.awakeOk===false?`<div class="banner"><span><b>Bildschirm kann ausgehen.</b> Dein Gerät erlaubt der App nicht, die Sperre zu verhindern. Tipp: Einstellungen → Anzeige &amp; Helligkeit → Automatische Sperre → Nie, solange du trainierst.</span></div>`:'';}
-const secs=n=>n===1?'1 Sekunde':`${n} Sekunden`;
+const secs=n=>LANG==='en'?(n===1?'1 second':`${n} seconds`):(n===1?'1 Sekunde':`${n} Sekunden`);
 
 /* ---------- UI-Zustand ---------- */
 const $app=document.getElementById('app'),$nav=document.getElementById('nav');
@@ -872,7 +937,7 @@ function render(){
     onboard:vOnboard,test:vTest,testdone:vTestDone}[view];
   $app.innerHTML=fn()+(ui.detail?vDetail():'');
   const up=document.getElementById('update');if(up)up.hidden=!(ui.waiting&&!['player','test'].includes(view));
-  drawStatic();
+  drawStatic();translateDOM(document.body);
 }
 function go(v){view=v;ui.detail=null;render();window.scrollTo(0,0);}
 
@@ -1140,7 +1205,7 @@ function measureCompareHTML(){
     const good=lowerBetter?d<0:d>0;const c=d===0?'var(--muted)':good?'var(--good)':'var(--warn)';
     return `<tr><td><b>${t}</b><br><span class="small muted num">${String(a[k]).replace('.',',')} → ${String(b[k]).replace('.',',')} ${u}</span></td><td class="v num" style="text-align:right;color:${c}">${d>0?'+':''}${String(d).replace('.',',')} ${u}</td></tr>`;};
   const rows=row('Gewicht','weight','kg',hasGoal('abnehmen'))+row('Bauchumfang','waist','cm',true);
-  return rows?`<table class="res">${rows}</table><p class="small muted">Seit ${new Date(a.date).toLocaleDateString('de-DE')}.</p>`:'';
+  return rows?`<table class="res">${rows}</table><p class="small muted">Seit ${new Date(a.date).toLocaleDateString(LOC())}.</p>`:'';
 }
 function vTestDone(){
   const name=state.body.name?`, ${esc(state.body.name)}`:'';const C=ui.testCmp;
@@ -1222,12 +1287,12 @@ function progressHTML(){
     if(wm.length||wt){const a=wm[0],b=wm[wm.length-1];const d=a&&b?+(b.waist-a.waist).toFixed(1):0;
       half.push(`<section class="card" style="gap:6px;padding:14px"><span class="eyebrow">Bauchumfang</span>
         ${b?`<span class="weight num" style="font-size:2rem">${String(b.waist).replace('.',',')} cm</span>
-        ${wm.length>1?`<span class="small" style="font-weight:600;color:${d<0?'var(--good)':d>0?'var(--warn)':'var(--muted)'}">${d>0?'+':''}${String(d).replace('.',',')} cm seit ${new Date(a.date).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'})}</span>`:'<span class="small muted">Erste Messung</span>'}`:'<span class="small muted">Noch nicht gemessen</span>'}
+        ${wm.length>1?`<span class="small" style="font-weight:600;color:${d<0?'var(--good)':d>0?'var(--warn)':'var(--muted)'}">${d>0?'+':''}${String(d).replace('.',',')} cm seit ${new Date(a.date).toLocaleDateString(LOC(),{day:'numeric',month:'numeric'})}</span>`:'<span class="small muted">Erste Messung</span>'}`:'<span class="small muted">Noch nicht gemessen</span>'}
         ${wt?`<div class="row small" style="border-top:1px solid var(--line);padding-top:8px;gap:6px">${trendIcon(wt)}<span>Gewicht: <b>${wt.t}</b></span></div>`:''}</section>`);}}
   const ev=(state.events||[]).filter(x=>x.kind!=='test'&&Date.now()-x.ts<21*DAY).slice(-1)[0];
   if(ev)half.push(`<section class="card" style="gap:6px;padding:14px"><span class="eyebrow">Erreicht</span>
-      <span style="font-family:var(--f-display);font-weight:700;font-size:1.35rem;line-height:1.1">${esc(ev.text)}</span>
-      <span class="small muted">${new Date(ev.ts).toLocaleDateString('de-DE',{weekday:'long'})}</span></section>`);
+      <span style="font-family:var(--f-display);font-weight:700;font-size:1.35rem;line-height:1.1">${esc(evText(ev))}</span>
+      <span class="small muted">${new Date(ev.ts).toLocaleDateString(LOC(),{weekday:'long'})}</span></section>`);
   else{const n=state.sessions.filter(x=>!x.example).length;
     half.push(`<section class="card" style="gap:6px;padding:14px"><span class="eyebrow">Insgesamt</span>
       <span class="weight num" style="font-size:2rem">${n}</span><span class="small muted">${n===1?'Training':'Trainings'} mit Mattenzeit</span></section>`);}
@@ -1240,6 +1305,12 @@ function progressHTML(){
   else tiles.push(`<button class="banner" data-act="teststart" style="border:0;text-align:left;width:100%;align-items:center"><span><b>Noch kein Einstufungstest.</b> 10 Minuten, danach passt der Plan genauer und du siehst deinen Fortschritt.</span><span aria-hidden="true">›</span></button>`);
   return tiles.join('');
 }
+function evText(ev){const e=ev.ex&&EX[ev.ex];if(!e)return ev.text;
+  const v=ev.val!=null?ev.val:((ev.text||'').match(/(\d+)\s*s/)||[])[1];
+  if(ev.kind==='hold')return LANG==='en'?`${e.n} now holds ${v} s`:`${e.n} hält jetzt ${v} s`;
+  if(ev.kind==='levelup')return LANG==='en'?`Stepped up: ${e.n} unlocked`:`Aufgestiegen: ${e.n} ist freigeschaltet`;
+  if(ev.kind==='known')return LANG==='en'?`${e.n} is now solid`:`${e.n} sitzt jetzt sicher`;
+  return ev.text;}
 function trendIcon(wt){const c=wt.k==='good'?'var(--good)':wt.k==='warn'?'var(--warn)':'var(--muted)';
   const d=wt.t==='stabil'?'M4 12h16M15 7l5 5-5 5':wt.down?'M4 7l7 7 4-4 5 5M20 10v5h-5':'M4 17l7-7 4 4 5-5M20 14V9h-5';
   return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"></path></svg>`;}
@@ -1247,7 +1318,7 @@ function trendIcon(wt){const c=wt.k==='good'?'var(--good)':wt.k==='warn'?'var(--
 function vToday(){
   if(!ui.plan)ui.plan=buildPlan(ui.minutes);
   const plan=ui.plan;const d=new Date();
-  const dateStr=d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+  const dateStr=d.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'});
   const nNew=plan.items.filter(i=>exState(i.id).status==='new').length;
   const nLearn=plan.items.filter(i=>exState(i.id).status==='learning').length;
   const h=d.getHours();const greet=h<11?'Guten Morgen':h<18?'Hallo':'Guten Abend';
@@ -1321,10 +1392,13 @@ function vSettings(){
   </section>
   <span class="eyebrow">Startbildschirm</span>
   <section class="card">${tg('set-body',state.showBody!==false,'Körperwerte anzeigen','Bauchumfang, Gewicht nur als Trend')}</section>
+  <span class="eyebrow">Sprache</span>
+  <section class="card"><div class="stack" style="gap:8px"><b>Sprache der App</b>${seg('lang',[['auto','Automatisch'],['de','Deutsch'],['en','English']],state.lang||'auto')}
+    <p class="small muted">„Automatisch“ richtet sich nach der Sprache deines Handys.</p></div></section>
   <span class="eyebrow">Daten</span>
   <section class="card">
     <div class="stack" style="gap:8px"><b>An Sicherung erinnern</b>${seg('backupevery',[['7','Wöchentlich'],['14','2 Wochen'],['0','Aus']],String(backupEvery()))}</div>
-    <p class="small muted">Letzte Sicherung: ${lb?lb.toLocaleDateString('de-DE'):'noch keine'}</p>
+    <p class="small muted">Letzte Sicherung: ${lb?lb.toLocaleDateString(LOC()):'noch keine'}</p>
     <div class="row"><button class="btn primary grow" data-act="backup">Jetzt sichern</button><button class="btn grow" data-act="tab" data-v="progress" data-anchor="daten">Mehr im Verlauf</button></div>
     ${ui.dataMsg?`<p class="small" style="color:var(--good)">${esc(ui.dataMsg)}</p>`:''}
   </section>
@@ -1514,7 +1588,6 @@ function beginWork(){
   render();
 }
 /* ---------- Takt-Baustein: Training (Tempo-Coach) und Test ---------- */
-const NUMW=['null','eins','zwei','drei','vier','fünf','sechs'];
 function makePacer(o){const now=Date.now();
   return {id:o.id,tempo:o.tempo,reps:o.reps,sides:!!o.sides,test:!!o.test,onDone:o.onDone,side:1,rep:1,counted:0,ph:'pre',t0:now,t1:now+900,said:{},nextWord:null};}
 function pacerStep(p){
@@ -1529,7 +1602,7 @@ function pacerStep(p){
     if(p.reps>=8&&n===Math.floor(p.reps/2)+1)return 'Halbzeit';return '';};
   if(p.ph==='pre'){setPh('go',T.go*1000,lead());return;}
   if(p.ph==='go'){if(T.hold>0)setPh('hold',T.hold*1000,'Halten');else setPh('back',T.back*1000,W[1]);return;}
-  if(p.ph==='hold'){setPh('back',T.back*1000,`Und ${W[1].toLowerCase()}`);return;}
+  if(p.ph==='hold'){setPh('back',T.back*1000,`${LANG==='en'?'And':'Und'} ${tr(W[1]).toLowerCase()}`);return;}
   if(p.ph==='back'){
     p.counted=p.rep;p.done=(p.done||0)+1;
     if(p.test){say(String(p.rep),{interrupt:true,rate:1.15});}
@@ -1681,7 +1754,7 @@ function previewText(id,f){
   if(e.sides)t+=' pro Seite';
   return t;
 }
-function addEvent(kind,text,id){state.events=state.events||[];state.events.push({id:uid(),ts:Date.now(),kind,text,ex:id||null});if(state.events.length>60)state.events.splice(0,state.events.length-60);}
+function addEvent(kind,text,id,val){state.events=state.events||[];state.events.push({id:uid(),ts:Date.now(),kind,text,ex:id||null,val:val==null?null:val});if(state.events.length>60)state.events.splice(0,state.events.length-60);}
 function applyFeedback(){
   const fb=ui.fb;const msgs=[];
   const lg=fb.log||[];
@@ -1704,7 +1777,7 @@ function applyFeedback(){
       else{note=`Maximum erreicht. Die nächste Stufe (${EX[nx].n}) braucht: ${(EX[nx].eq||[]).map(q=>EQN[q]).join(', ')||'grünes Licht bei deinen Beschwerden'}.`;if((EX[nx].eq||[]).includes('kb'))state.flags.needKb=true;}
     }
     if(ch&&lv>0&&it.rating==='fail'&&dose<e.start*.7){state.levels[e.p]=lv-1;note=`Nächstes Mal wieder ${EX[ch[lv-1]].n}, bis die Kraft da ist.`;}
-    if(e.hold&&hold>oldHold)addEvent('hold',`${e.n} hält jetzt ${hold} s`,it.id);
+    if(e.hold&&hold>oldHold)addEvent('hold',`${e.n} hält jetzt ${hold} s`,it.id,hold);
     if(status==='known'&&st.status!=='known')addEvent('known',`${e.n} sitzt jetzt sicher`,it.id);
     setEx(it.id,patch);
     let dtext=patch.dose!==old?`${doseText(e,old)} → ${doseText(e,patch.dose)}${e.u==='sec'?'':' Wdh.'}`:`bleibt bei ${doseText(e,old)}${e.u==='sec'?'':' Wdh.'}`;
@@ -1756,12 +1829,12 @@ function vProgress(){
       <div class="row"><button class="btn grow" data-act="measureno">Abbrechen</button><button class="btn primary grow" data-act="measuresave">Speichern</button></div>`
     :last?`<table class="res"><tr><td class="v num">${last.weight!=null?String(last.weight).replace('.',',')+' kg':'–'}</td><td>Gewicht${delta('weight','kg')}</td></tr>
       <tr><td class="v num">${last.waist!=null?String(last.waist).replace('.',',')+' cm':'–'}</td><td>Bauchumfang${delta('waist','cm')}</td></tr></table>
-      <p class="small muted">Zuletzt gemessen am ${new Date(last.date).toLocaleDateString('de-DE')}. ${ms.length} ${ms.length===1?'Messung':'Messungen'}.</p>${bodyStatsHTML()}${B.height?'':'<p class="small muted">Trag im Profil deine Größe ein, dann siehst du BMI und Taille-zu-Größe.</p>'}`
+      <p class="small muted">Zuletzt gemessen am ${new Date(last.date).toLocaleDateString(LOC())}. ${ms.length} ${ms.length===1?'Messung':'Messungen'}.</p>${bodyStatsHTML()}${B.height?'':'<p class="small muted">Trag im Profil deine Größe ein, dann siehst du BMI und Taille-zu-Größe.</p>'}`
     :'<p class="small muted">Noch keine Werte. Gewicht und Bauchumfang sind freiwillig und helfen, Veränderungen zu sehen.</p>'}
   </section>
   <section class="card"><div class="row between"><h3>Einstufung</h3><button class="btn ghost small" data-act="teststart">${lastTest?'Wiederholen':'Test machen'}</button></div>
-    ${lastTest?(state.tests.length>=2?`<p class="small muted">Letzter Test vom ${new Date(lastTest.date).toLocaleDateString('de-DE')}, verglichen mit dem davor</p>${compareHTML(compareTests(state.tests[state.tests.length-2],lastTest))}`
-      :`<p class="small muted">Vom ${new Date(lastTest.date).toLocaleDateString('de-DE')}</p><table class="res">${testRows(lastTest.results)}</table>`)
+    ${lastTest?(state.tests.length>=2?`<p class="small muted">Letzter Test vom ${new Date(lastTest.date).toLocaleDateString(LOC())}, verglichen mit dem davor</p>${compareHTML(compareTests(state.tests[state.tests.length-2],lastTest))}`
+      :`<p class="small muted">Vom ${new Date(lastTest.date).toLocaleDateString(LOC())}</p><table class="res">${testRows(lastTest.results)}</table>`)
       :'<p class="small muted">Noch kein Test. 10 Minuten, danach passt der Plan genauer zu dir.</p>'}</section>
   <section class="card"><h3>Balance, letzte 7 Tage</h3>${balanceHTML(setsByPattern(since(7)))}</section>
   <section class="card"><h3>Deine Übungen</h3>
@@ -1789,7 +1862,7 @@ function dataCardHTML(){
   const P=ui.importPending;
   return `<section class="card" id="daten"><h3>Daten sichern</h3>
     <p class="small muted">Deine Daten liegen nur auf diesem Gerät. Wenn du das App-Symbol löschst, sind sie weg. Eine Sicherung kannst du z. B. in iCloud Drive ablegen und auf dem iPad wieder laden.</p>
-    <p class="small"><b>Letzte Sicherung:</b> ${lb?`${lb.toLocaleDateString('de-DE')} (${ago===0?'heute':ago===1?'gestern':`vor ${ago} Tagen`})`:'noch keine'}</p>
+    <p class="small"><b>Letzte Sicherung:</b> ${lb?`${lb.toLocaleDateString(LOC())} (${ago===0?'heute':ago===1?'gestern':`vor ${ago} Tagen`})`:'noch keine'}</p>
     ${P?`<div class="why"><b>Sicherung gefunden:</b> ${P.info}. Sie ersetzt die Daten auf diesem Gerät.</div>
       <div class="row"><button class="btn grow" data-act="importno">Abbrechen</button><button class="btn primary grow" data-act="importyes">Übernehmen</button></div>`
     :`<div class="row wrap"><button class="btn primary grow" data-act="backup">Sicherung erstellen</button>
@@ -1924,7 +1997,7 @@ function parseImport(text){
   try{let o=JSON.parse(text.trim());const st=o&&o.state?o.state:o;
     if(!st||!(st.v===1||st.v===2)||!Array.isArray(st.sessions))throw new Error('format');
     const n=st.sessions.filter(x=>!x.example).length;const t=(st.tests||[]).length;
-    const when=o.exported?` vom ${new Date(o.exported).toLocaleDateString('de-DE')}`:'';
+    const when=o.exported?` vom ${new Date(o.exported).toLocaleDateString(LOC())}`:'';
     ui.importPending={st,info:`Stand${when}, ${n} ${n===1?'Training':'Trainings'}${t?`, ${t} ${t===1?'Test':'Tests'}`:''}${st.body&&st.body.name?`, Profil „${esc(st.body.name)}“`:''}`};
   }catch(e){ui.importPending=null;ui.dataMsg='';ui.importError=true;}
   ui.pasteOpen=false;render();
@@ -1953,6 +2026,7 @@ document.addEventListener('click',ev=>{
     headset(){state.headset=!state.headset;save();render();},
     tempo(){state.tempo=v;save();ui.plan=null;render();},
     plantoggle(){ui.planOpen=!ui.planOpen;render();},
+    lang(){state.lang=v;save();setLang(v);ui.plan=null;render();},
     backupevery(){state.backupEvery=+v;save();render();},
     bodytoggle(){ui.bodyOpen=ui.bodyOpen||{};ui.bodyOpen[v]=!ui.bodyOpen[v];render();},
     hl(){ui.hl=ui.hl||{};const k=+t.dataset.k;ui.hl[v]=ui.hl[v]===k?null:k;
