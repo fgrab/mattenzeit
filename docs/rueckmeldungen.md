@@ -25,19 +25,19 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 
 ### Nächste Version 4.3 (geplant)
 - **Mess-Rhythmus mit Morgen-Erinnerung (22):** Gewicht wöchentlich, Bauchumfang alle 2 Wochen; Karte „Heute früh messen?“ nur morgens; nach geschafftem Wochenziel Hinweis auf Messung am nächsten Morgen; einstellbar
+- **Bestwerte im Alltag (13):** letzter Satz als Bestwert-Versuch im Takt, alle 2–3 Wochen pro sicherer Übung, überspringbar, hebt die Trainingsmenge bei Bedarf an
+- **Fitness-Einordnung der Testergebnisse (11):** vier Stufen pro Test, Stärke/ausbaufähig, freiwillige Angabe zum Geschlecht, Takt-Tests grob eingeordnet
 - **Updates beim Öffnen automatisch einspielen (21):** bereitliegende neue Version direkt beim Start laden; nur während Training oder Test weiterhin der Hinweis „Neu laden“
 
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |
 |---|---|---|---|---|
-| 1 | Bestwerte im Alltag: gelegentlich ein Satz „so viele wie möglich“ als Mini-Test (13) | S–M | hoch | Idee aus dem Vergleich mit Freeletics |
-| 2 | Fitness-Einordnung der Testergebnisse (11) | M | hoch | Normwerte recherchieren, ggf. freiwillige Angabe zum Geschlecht |
-| 3 | Kopfhörer-Taste als „Geschafft“ (5) | M | hoch | Als Versuch in 3b eingebaut (Schalter auf „Heute“); Rückmeldung vom iPhone ausstehend |
-| 4 | „So nicht“-Figur in der Seitenansicht (2) | M | mittel | Eine Fehler-Pose pro Übung |
-| 5 | Sync mit eigenem Server auf dem NAS (7) | M–L | hoch | Braucht Docker, HTTPS und Zugriff von unterwegs |
-| 6 | Figuren in 3D mit Front- und Schrägansicht (2) | L | hoch | Erst mit 4–5 Übungen ausprobieren |
-| 7 | Hinweise mit passender Ansicht verknüpfen (2) | L | hoch | Setzt 3D voraus |
-| 8 | Sprachbefehle, Apple Health, Apple Watch, iCloud-Sync (5, 7) | L | hoch | Nur mit nativer iOS-App sinnvoll |
+| 1 | Kopfhörer-Taste als „Geschafft“ (5) | M | hoch | Als Versuch in 3b eingebaut (Schalter auf „Heute“); Rückmeldung vom iPhone ausstehend |
+| 2 | „So nicht“-Figur in der Seitenansicht (2) | M | mittel | Eine Fehler-Pose pro Übung |
+| 3 | Sync mit eigenem Server auf dem NAS (7) | M–L | hoch | Braucht Docker, HTTPS und Zugriff von unterwegs |
+| 4 | Figuren in 3D mit Front- und Schrägansicht (2) | L | hoch | Erst mit 4–5 Übungen ausprobieren |
+| 5 | Hinweise mit passender Ansicht verknüpfen (2) | L | hoch | Setzt 3D voraus |
+| 6 | Sprachbefehle, Apple Health, Apple Watch, iCloud-Sync (5, 7) | L | hoch | Nur mit nativer iOS-App sinnvoll |
 
 ### Erledigt
 - **Version 4.2:** Englisch als zweite Sprache (automatisch nach Handy-Sprache, Umschalter in den Einstellungen; Oberfläche, Ansagen, alle Übungen inkl. Körper-Checkliste und Tests) (19); Test-Obergrenzen und schwerere Varianten, neue Übung einbeinige Glute Bridge (20)
@@ -224,7 +224,7 @@ Ziel: nicht aus der Übung heraus zum Handy auf dem Boden gehen müssen.
 ---
 
 ## 11. Einschätzung von Körperwerten und Fitness
-**Status:** BMI und Taille-zu-Größe umgesetzt; Fitness-Einordnung der Tests offen
+**Status:** BMI und Taille-zu-Größe umgesetzt; Fitness-Einordnung für 4.3 geplant, ausdefiniert
 
 **Körperwerte (in Profil und Verlauf)**
 - BMI aus Größe und Gewicht, mit Einordnung (Untergewicht / Normal / Übergewicht / Adipositas) und dem Hinweis, dass der BMI Muskeln nicht von Fett unterscheidet
@@ -238,6 +238,16 @@ Ziel: nicht aus der Übung heraus zum Handy auf dem Boden gehen müssen.
 - Statt einer Gesamtnote: Profil pro Bewegungsmuster (Balken), daraus „Deine Stärke: Beine“, „Ausbaufähig: Rumpf“
 - Beim Wiederholungstest: Vorher-Nachher pro Test
 - Klarer Hinweis: grobe Orientierung, keine medizinische Bewertung
+
+
+**Festgelegt (29.11.)**
+- Pro Test eine von vier Stufen: ausbaufähig / durchschnittlich / gut / sehr gut; keine Gesamtnote
+- Zusammenfassung „Deine Stärke: …, ausbaufähig: …“
+- **Freiwillige Angabe zum Geschlecht** im Profil („Für die Einordnung: Frau / Mann / keine Angabe“); ohne Angabe gröbere, vorsichtigere Einordnung; Alter wird genutzt, wenn angegeben
+- **Tests im Takt** (Liegestütze, Glute Bridge) werden **grob** eingeordnet und als „grob“ gekennzeichnet, eine Stufe großzügiger, weil Normwerte aus Tests ohne Takt stammen
+- Werte an der Obergrenze („30+“) gelten immer als „sehr gut“
+- Normwerte recherchieren, Quellen in der App kurz nennen; Hinweis „grobe Orientierung, keine medizinische Bewertung“
+- Beim Wiederholungstest: Stufen im Vorher-Nachher sichtbar
 
 ---
 
@@ -261,7 +271,7 @@ Ziel: nicht aus der Übung heraus zum Handy auf dem Boden gehen müssen.
 ---
 
 ## 13. Bestwerte im Alltag
-**Status:** offen
+**Status:** für 4.3 geplant, ausdefiniert
 
 Idee aus dem Vergleich mit Freeletics. Dort gibt es feste Workouts als Bestwert-Tests („Beat your PB“). Nutzer kritisieren aber, dass der Druck zu hoch ist und die Vorschläge zu schwer sind. Bei uns soll es kleiner und freiwilliger sein.
 
@@ -271,6 +281,14 @@ Idee aus dem Vergleich mit Freeletics. Dort gibt es feste Workouts als Bestwert-
 - Ergebnis: neuer Bestwert wird gefeiert („Neuer Bestwert: 19 Kniebeugen, vorher 16“) und im Verlauf pro Übung gezeigt
 - Bestwerte fließen vorsichtig in die Steigerung ein (Trainingsmenge ca. 60–70 % des Bestwerts), ähnlich wie beim Einstufungstest
 - Ergänzt die großen Tests alle 4–6 Wochen, ersetzt sie nicht
+
+
+**Festgelegt (29.11.)**
+- Bestwert-Versuch ist der **letzte Satz der Übung in der letzten Runde** (aufgewärmt, der Rest des Trainings leidet nicht)
+- Ankündigung in der Pause davor: „Letzter Satz als Bestwert-Versuch“; Knopf „Normal trainieren“ zum Überspringen, ohne Tippen wird der Versuch gemacht
+- Im gewohnten Takt, die App zählt mit, Tippen beendet; Obergrenze: doppelte normale Satzmenge
+- Liegt die Trainingsmenge unter ca. 65 % des Bestwerts, wird sie angehoben; gesenkt wird nie
+- Bestwert pro Übung im Verlauf, neuer Bestwert als „Erreicht“-Kachel auf dem Startbildschirm
 
 ---
 
