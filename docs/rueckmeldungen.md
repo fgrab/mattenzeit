@@ -19,6 +19,8 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 - **Datenlücken schließen** für saubere Kurven: tatsächlich gemachte Wiederholungen (vom Tempo-Coach gezählt), Lernsatz-Markierung und Tempo-Stufe pro Training speichern
 
 ### Nächste Version 4.2 (geplant, weitere Punkte aus dem nächsten Training folgen)
+- **Obergrenzen im Einstufungstest (20):** Glute Bridge 30, Unterarmstütz 2 Min., Einbeinstand 60 s, Liegestütze 50; „Maximum erreicht“, Ergebnis als „30+“
+- **Schwerere Testvarianten für Sportliche (20):** einbeinige Glute Bridge (neue Übung, auch als Trainingsstufe), Seitstütz statt Unterarmstütz; wird angeboten, wenn die Obergrenze erreicht wurde
 - **Englisch als zweite Sprache (19):** Texte in eine Übersetzungstabelle, Sprache automatisch nach Handy-Einstellung plus Umschalter, Sprachausgabe und Zahlwörter je Sprache, alle 20 Übungen inkl. Körper-Checkliste übersetzen
 
 ### Offen, aufsteigend nach Aufwand
@@ -349,4 +351,28 @@ Ersatz für den NAS-Sync, solange hauptsächlich ein Gerät genutzt wird.
 - Sprachausgabe je Sprache: Stimme, Zahlwörter („two, three“), Satzbau der Ansagen („20 seconds left“), Datumsformat
 - Inhalt übersetzen: Oberfläche, 20 Übungen mit Ausgangsposition, Hinweisen, Fehlern, Körper-Checkliste, „Woran du merkst …“, leichtere Varianten; Testbeschreibungen; Empfehlungstexte
 - Aufwand: mittel, größter Teil ist sorgfältige Übersetzung der Trainingssprache
+
+---
+
+## 20. Einstufungstest für Sportliche
+**Status:** für 4.2 geplant
+
+Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Obergrenze, das wurde langweilig. Gleiches gilt für Unterarmstütz und Einbeinstand.
+
+**a) Obergrenzen**
+| Test | Obergrenze |
+|---|---|
+| Glute Bridge | 30 Wiederholungen |
+| Unterarmstütz | 2 Minuten |
+| Einbeinstand, Augen zu | 60 Sekunden |
+| Liegestütze | 50 |
+
+- Bei Erreichen: Ansage „Stark, Maximum erreicht“, Test endet automatisch, Ergebnis wird als „30+“ gespeichert und so im Vergleich angezeigt
+- Kniebeugen bleiben bei 60 Sekunden (zeitlich begrenzt)
+
+**b) Schwerere Varianten**
+- Wer eine Obergrenze erreicht hat, bekommt beim nächsten Test die schwerere Variante angeboten (wie heute Knie-/normale Liegestütze)
+- Glute Bridge → **einbeinige Glute Bridge**: neue Übung mit Figur, Takt, Körper-Checkliste; im Training als nächste Stufe nach der normalen Bridge
+- Unterarmstütz → **Seitstütz** (gibt es schon)
+- Im Vergleich: Wechsel der Variante als „Aufstieg“ kennzeichnen, nicht als Rückschritt
 
