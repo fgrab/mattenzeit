@@ -19,8 +19,8 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 - **Datenlücken schließen** für saubere Kurven: tatsächlich gemachte Wiederholungen (vom Tempo-Coach gezählt), Lernsatz-Markierung und Tempo-Stufe pro Training speichern
 
 ### Nächste Version 4.2 (geplant, weitere Punkte aus dem nächsten Training folgen)
-- **Obergrenzen im Einstufungstest (20):** Glute Bridge 30, Unterarmstütz 2 Min., Einbeinstand 60 s, Liegestütze 50; „Maximum erreicht“, Ergebnis als „30+“
-- **Schwerere Testvarianten für Sportliche (20):** einbeinige Glute Bridge (neue Übung, auch als Trainingsstufe), Seitstütz statt Unterarmstütz; wird angeboten, wenn die Obergrenze erreicht wurde
+- ✅ **Obergrenzen im Einstufungstest (20):** Glute Bridge 30, Unterarmstütz 2 Min., Einbeinstand 60 s, Liegestütze 50; „Maximum erreicht“, Ergebnis als „30+“
+- ✅ **Schwerere Testvarianten für Sportliche (20):** einbeinige Glute Bridge (neue Übung, auch als Trainingsstufe), Seitstütz statt Unterarmstütz; wird angeboten, wenn die Obergrenze erreicht wurde
 - **Englisch als zweite Sprache (19):** Texte in eine Übersetzungstabelle, Sprache automatisch nach Handy-Einstellung plus Umschalter, Sprachausgabe und Zahlwörter je Sprache, alle 20 Übungen inkl. Körper-Checkliste übersetzen
 
 ### Offen, aufsteigend nach Aufwand
@@ -355,7 +355,7 @@ Ersatz für den NAS-Sync, solange hauptsächlich ein Gerät genutzt wird.
 ---
 
 ## 20. Einstufungstest für Sportliche
-**Status:** für 4.2 geplant
+**Status:** umgesetzt in 4.2a
 
 Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Obergrenze, das wurde langweilig. Gleiches gilt für Unterarmstütz und Einbeinstand.
 

@@ -245,7 +245,7 @@ const MAIN = ['squat','lunge','hinge','push','pull','core'];
 const ORDER = ['squat','push','hinge','pull','lunge','core'];
 const PRIO = ['pull','hinge','core','lunge','squat','push'];
 const TARGET = {squat:6,lunge:4,hinge:6,push:6,pull:6,core:6};
-const CHAINS = {squat:['squat','goblet'],lunge:['lunge','bss'],hinge:['bridge','goodmorning','swing'],
+const CHAINS = {squat:['squat','goblet'],lunge:['lunge','bss'],hinge:['bridge','goodmorning','slbridge','swing'],
   push:['kneepush','pushup'],pull:['superman','bandrow','tablerow'],core:['deadbug','plank','sideplank']};
 const EQN = {kb:'Kettlebell',band:'Widerstandsband',chair:'Stuhl oder Sofa',table:'Stabiler Tisch'};
 const EQSAY = {kb:'Kettlebell bereitstellen.',band:'Band bereitlegen.',chair:'Stuhl hinter dich stellen.',table:'Zum Tisch.'};
@@ -299,6 +299,13 @@ const EX = {
   bad:['Hohlkreuz statt Po-Spannung','Knie fallen auseinander'],
   poses:[[[22,92],[31,95],[60,96],[75,78],[84,99],[73,78],[82,99],[44,98],[56,98],[43,98],[55,98]],
          [[22,92],[32,94],[60,80],[77,76],[84,99],[75,76],[82,99],[44,98],[56,98],[43,98],[55,98]]]},
+ slbridge:{n:'Einbeinige Glute Bridge',p:'hinge',pos:'back',u:'reps',sides:1,start:8,step:1,max:15,per:2800,key:1,
+  hold:{where:'oben',start:1,max:3},rh:['Hoch','Runter'],
+  setup:'Rückenlage, ein Fuß nah am Po aufgestellt, das andere Bein gestreckt in Verlängerung des Oberschenkels.',
+  cues:['Ein Fuß steht nah am Po, das andere Bein ist gestreckt','Über die Ferse des Standbeins hochdrücken','Becken bleibt waagerecht, kippt nicht zur Seite'],
+  bad:['Becken kippt zur Seite des gestreckten Beins','Hohlkreuz statt Po-Spannung'],
+  poses:[[[22,92],[31,95],[60,96],[75,78],[84,99],[74,88],[88,80],[44,98],[56,98],[43,98],[55,98]],
+         [[22,92],[32,94],[60,80],[77,76],[84,99],[76,73],[91,66],[44,98],[56,98],[43,98],[55,98]]]},
  goodmorning:{n:'Good Morning',p:'hinge',pos:'stand',u:'reps',start:10,step:2,max:20,per:3000,key:1,
   hold:{where:'unten',start:1,max:3},rh:['Runter','Hoch'],
   setup:'Füße hüftbreit, Knie leicht gebeugt, Hände locker an den Hinterkopf.',
@@ -390,21 +397,23 @@ const EX = {
 };
 
 const TESTS = [
- {key:'push',title:'Liegestütze',ex:'pushup',mode:'paced',choice:[['pushup','Liegestütz'],['kneepush','Knie-Liegestütz']],
+ {key:'push',title:'Liegestütze',ex:'pushup',mode:'paced',cap:50,choice:[['pushup','Liegestütz'],['kneepush','Knie-Liegestütz']],
   tempo:{go:1.5,back:1,hold:0,words:['Runter','Hoch']},
   text:'Die Stimme gibt den Takt vor: zügig runter, zügig hoch, und zählt mit. Das Tempo ist bei jedem Test gleich, damit die Werte vergleichbar bleiben. Mach mit, solange die Wiederholungen sauber sind, dann tippe irgendwo auf den Bildschirm. Wenn du keine 5 schaffst, nimm die Knie-Variante.',
   say:'Im Takt mitmachen. Tippe auf den Bildschirm, wenn es nicht mehr sauber geht.'},
  {key:'squat',title:'Kniebeugen in 60 Sekunden',ex:'squat',mode:'timer',dur:60,
   text:'So viele saubere Kniebeugen wie möglich in 60 Sekunden. Zähl im Kopf mit, die Zeit sagt die App an.',
   say:'60 Sekunden. Zähl mit.'},
- {key:'plank',title:'Unterarmstütz halten',ex:'plank',mode:'watch',
+ {key:'plank',title:'Unterarmstütz halten',ex:'plank',mode:'watch',cap:120,
+  choice:[['plank','Unterarmstütz'],['sideplank','Seitstütz']],harder:'sideplank',harderNote:'Seitstütz: eine Seite, die Zeit gilt für diese Seite.',
   text:'So lange halten, wie der Körper gerade bleibt. Tippe auf den Bildschirm, sobald die Hüfte absackt. Die App sagt alle 10 Sekunden die Zeit an.',
   say:'Halten. Tippe auf den Bildschirm, wenn die Hüfte absackt.'},
- {key:'bridge',title:'Glute Bridge',ex:'bridge',mode:'paced',
+ {key:'bridge',title:'Glute Bridge',ex:'bridge',mode:'paced',cap:30,
+  choice:[['bridge','Beidbeinig'],['slbridge','Einbeinig']],harder:'slbridge',harderNote:'Einbeinig: erst eine Seite, die Zahl gilt für diese Seite.',
   tempo:{go:1.5,back:1.5,hold:1,words:['Hoch','Runter']},
   text:'Die Stimme gibt den Takt vor: hoch, oben 1 Sekunde halten und den Po anspannen, ruhig runter. Sie zählt mit. Mach mit, solange es sauber geht, dann tippe irgendwo auf den Bildschirm.',
   say:'Im Takt mitmachen. Tippe auf den Bildschirm, wenn es nicht mehr sauber geht.'},
- {key:'balance',title:'Einbeinstand, Augen zu',ex:'balance',mode:'watch',
+ {key:'balance',title:'Einbeinstand, Augen zu',ex:'balance',mode:'watch',cap:60,
   text:'Auf ein Bein stellen, Arme locker zur Seite, dann Augen schließen. Tippe auf den Bildschirm, sobald du den Fuß absetzen musst. Die App sagt die Zeit an, du musst nicht hinschauen.',
   say:'Augen zu. Tippe auf den Bildschirm, wenn du den Fuß absetzt.'},
  {key:'reach',title:'Vorbeuge im Stand',ex:'reach',mode:'choice',
@@ -419,7 +428,7 @@ const TEMPO = {
  squat:[1.5,1,'Runter','Hoch'], goblet:[1.5,1,'Runter','Hoch'], lunge:[2.6,2,'Schritt zurück und runter','Und hoch'], bss:[1.5,1.2,'Runter','Hoch'],
  kneepush:[1.5,1,'Runter','Hoch'], pushup:[1.5,1,'Runter','Hoch'], deadbug:[1.5,1.5,'Strecken','Zurück'],
  catcow:[3,3,'Ausatmen, rund','Einatmen'], wgs:[2.5,2,'Arm hoch','Zurück'],
- bridge:[1.5,2], goodmorning:[2,1.5], superman:[1.5,2], bandrow:[1.5,2], tablerow:[1.5,2], pullapart:[1.5,2]
+ bridge:[1.5,2], slbridge:[1.5,2], goodmorning:[2,1.5], superman:[1.5,2], bandrow:[1.5,2], tablerow:[1.5,2], pullapart:[1.5,2]
 };
 const TEMPO_F={ruhig:1.35,normal:1,zuegig:.75};
 const TEMPO_N={ruhig:'Ruhig',normal:'Normal',zuegig:'Zügig'};
@@ -489,6 +498,15 @@ const BODY={
    ['Kopf','Liegt auf, Blick zur Decke',J.kopf],
    ['Atmung','Beim Hochdrücken ausatmen, beim Absenken einatmen',J.atmung]],
   feel:'Du spürst es im Po, nicht im unteren Rücken. Wenn hinten im Oberschenkel Krämpfe kommen: Füße näher an den Po.'},
+ slbridge:{rows:[['Standfuß','Nah am Po, ganze Sohle am Boden, Druck über die Ferse',[4]],
+   ['Gestrecktes Bein','In Verlängerung des Oberschenkels, Knie gestreckt, Zehen zur Decke',[5,6]],
+   ['Hüfte','Hebt sich, bis Schulter, Hüfte und Knie eine Linie bilden. Beide Hüftseiten bleiben gleich hoch',J.huefte],
+   ['Rücken','Nicht ins Hohlkreuz drücken, Rippen unten',J.ruecken],
+   ['Arme','Liegen neben dem Körper und stützen leicht',J.haende],
+   ['Kopf','Liegt auf, Blick zur Decke',J.kopf],
+   ['Atmung','Beim Hochdrücken ausatmen, beim Absenken einatmen',J.atmung]],
+  feel:'Deutlich im Po des Standbeins. Das Becken bleibt ruhig und waagerecht.',
+  easier:'Leichter: das gestreckte Bein angewinkelt in der Luft halten.'},
  goodmorning:{rows:[['Füße','Hüftbreit, Gewicht auf den Fersen',J.fuesse],
    ['Knie','Leicht gebeugt, und sie bleiben die ganze Zeit so',J.knie],
    ['Hüfte','Schiebt nach hinten, als würdest du mit dem Po eine Tür schließen',J.huefte],
@@ -602,12 +620,12 @@ const BODY={
 };
 
 /* ---------- Speicher ---------- */
-const APP_VERSION='4.1';
+const APP_VERSION='4.2a';
 const KEY='mattenzeit-v1';
 const DAY=864e5;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function freshState(){return {v:2,schema:3,deviceId:uid(),meta:{created:Date.now()},onboarded:false,example:false,voice:true,timeCalls:true,rhythm:true,tempo:'normal',headset:false,energy:'normal',
+function freshState(){return {v:2,schema:3,schema4:1,deviceId:uid(),meta:{created:Date.now()},onboarded:false,example:false,voice:true,timeCalls:true,rhythm:true,tempo:'normal',headset:false,energy:'normal',
   profile:{chair:true,table:true,band:false,kb:[],pullup:false,quiet:true},
   body:{name:'',goals:['fitter'],freq:3,height:null,age:null,limits:[],measures:[]},
   levels:{squat:0,lunge:0,hinge:0,push:0,pull:0,core:0},ex:{},sessions:[],tests:[],dismissed:{},flags:{}};}
@@ -637,6 +655,7 @@ function migrate(s){
     if(s.headset===undefined)s.headset=false;
   }
   if(!s.tempo)s.tempo='normal';
+  if(!s.schema4){s.schema4=1;if(s.levels&&s.levels.hinge>=2)s.levels.hinge+=1;}
   return s;
 }
 function load(){try{const r=localStorage.getItem(KEY);if(r){const s=JSON.parse(r);if(s&&(s.v===1||s.v===2))return migrate(s);}}catch(e){}return null;}
@@ -934,10 +953,17 @@ function finishOnboard(){
 /* ---------- Einstufungstest ---------- */
 function startTest(){
   unlockAudio();hush();keepAwake(true);
-  ui.test={i:0,phase:'intro',choice:'pushup',val:null,results:{},lastEnd:null};ui.tdMeasureDone=false;headsetOn();
+  ui.test={i:0,phase:'intro',choice:defaultChoice(TESTS[0]),val:null,results:{},lastEnd:null};ui.tdMeasureDone=false;headsetOn();
   go('test');
 }
 function curTest(){return TESTS[ui.test.i];}
+/* Standard-Variante: beim letzten Test das Maximum erreicht → schwerere Variante vorschlagen */
+function defaultChoice(t){if(!t||!t.choice)return null;const lt=state.tests[state.tests.length-1];const r=lt&&lt.results[t.key];
+  if(t.key==='push')return r&&r.variant==='pushup'?'pushup':(r&&r.variant==='kneepush'&&r.n>=20?'pushup':(r&&r.variant)||'pushup');
+  if(r&&r.variant===t.harder)return t.harder;
+  if(r&&r.capped&&t.harder)return t.harder;
+  return t.choice[0][0];}
+function suggestedHarder(t){const lt=state.tests[state.tests.length-1];const r=lt&&lt.results[t.key];return !!(t.harder&&r&&r.capped&&r.variant!==t.harder);}
 function testRun(){
   const T=ui.test,t=curTest();
   T.phase='count';T.end=Date.now()+3500;T.said={};
@@ -952,7 +978,7 @@ function testTick(){
     if(now>=T.end){T.phase='run';T.start=now;T.said={};
       if(t.mode==='timer')T.end=now+t.dur*1000;
       say(`Los. ${t.say}`,{interrupt:true});
-      if(t.mode==='paced'){T.pacer=makePacer({id:T.choice&&t.key==='push'?T.choice:t.ex,tempo:t.tempo,reps:Infinity,test:true});T.pacer.t1=now+2600;}
+      if(t.mode==='paced'){T.pacer=makePacer({id:T.choice||t.ex,tempo:t.tempo,reps:Infinity,test:true});T.pacer.t1=now+2600;}
       render();}
     return;}
   if(T.phase!=='run')return;
@@ -962,22 +988,24 @@ function testTick(){
     if(left<=3&&left>0&&!T.said['b'+left]){T.said['b'+left]=1;beep(left===1?1040:780);}
     if(left===0){beep(1300,.3);say('Stopp. Wie viele waren es?',{interrupt:true});T.phase='input';T.val=30;clearInterval(tick);render();}}
   else if(t.mode==='watch'){const s=Math.floor((now-T.start)/1000);if(el)el.textContent=fmt(s);
+    if(t.cap&&s>=t.cap){T.capped=true;testStop();return;}
     if(s>0&&s%10===0&&!T.said['w'+s]){T.said['w'+s]=1;say(secs(s),{optional:true});}}
   else if(t.mode==='max'){const s=Math.floor((now-T.start)/1000);if(el)el.textContent=fmt(s);}
-  else if(t.mode==='paced'&&T.pacer){pacerStep(T.pacer);if(T.pacer.counted>=150)testStop();}
+  else if(t.mode==='paced'&&T.pacer){pacerStep(T.pacer);if(T.pacer.counted>=(t.cap||150)){T.capped=true;testStop();}}
 }
 function testStop(){
   const T=ui.test,t=curTest();clearInterval(tick);beep(1300,.2);
-  if(t.mode==='watch'){T.val=Math.max(1,Math.round((Date.now()-T.start)/1000));say(`${secs(T.val)}. Gut.`,{interrupt:true});}
-  else if(t.mode==='paced'){T.val=T.pacer?T.pacer.counted:0;T.pacer=null;say(`${T.val} Wiederholungen. Gut.`,{interrupt:true});}
+  if(t.mode==='watch'){T.val=T.capped?t.cap:Math.max(1,Math.round((Date.now()-T.start)/1000));say(T.capped?'Stark, Maximum erreicht. Mehr braucht der Test nicht.':`${secs(T.val)}. Gut.`,{interrupt:true});}
+  else if(t.mode==='paced'){T.val=T.pacer?T.pacer.counted:0;T.pacer=null;say(T.capped?'Stark, Maximum erreicht. Mehr braucht der Test nicht.':`${T.val} Wiederholungen. Gut.`,{interrupt:true});}
   else{T.val=t.key==='push'?10:15;say('Gut. Wie viele waren es?',{interrupt:true});}
   T.phase='input';render();
 }
 function testSave(){
   const T=ui.test,t=curTest();
-  T.results[t.key]=t.key==='push'?{n:T.val,variant:T.choice,paced:true}:t.mode==='choice'?{v:T.val}:t.mode==='paced'?{n:T.val,paced:true}:{n:T.val};
-  T.lastEnd=Date.now();
-  if(T.i<TESTS.length-1){T.i++;T.phase='intro';T.val=null;
+  const capped=!!(t.cap&&T.val>=t.cap);
+  T.results[t.key]=t.mode==='choice'?{v:T.val}:Object.assign({n:Math.min(T.val,t.cap||T.val)},t.choice?{variant:T.choice}:{},t.mode==='paced'?{paced:true}:{},capped?{capped:true}:{});
+  T.lastEnd=Date.now();T.capped=false;
+  if(T.i<TESTS.length-1){T.i++;T.phase='intro';T.val=null;T.choice=defaultChoice(curTest());
     const nt=curTest();say(`Nächster Test: ${nt.title}. Erhol dich kurz.`,{interrupt:true});render();window.scrollTo(0,0);}
   else applyTest();
 }
@@ -986,13 +1014,16 @@ function vTest(){
   const head=`<div class="row between"><button class="iconbtn" data-act="testquit">Abbrechen</button><span class="eyebrow num">Test ${T.i+1} von ${TESTS.length}</span>
     <button class="iconbtn" data-act="voice" aria-pressed="${state.voice}">${state.voice?'Ansage an':'Ansage aus'}</button></div>
     ${awakeHint()}<div class="prog">${TESTS.map((_,i)=>`<span class="${i<T.i?'done':i===T.i?'cur':''}"></span>`).join('')}</div>`;
-  const figId=t.key==='push'?T.choice:t.ex;
+  const figId=T.choice||t.ex;
   if(T.phase==='intro'){
     return `<div class="player">${head}
      <h1>${t.title}</h1>
      <div class="stage">${figHTML(figId,true)}</div>
      <p>${esc(t.text)}</p>
      ${t.choice?seg('tchoice',t.choice,T.choice):''}
+     ${suggestedHarder(t)?`<div class="banner"><span><b>Letztes Mal Maximum erreicht.</b> Probier die schwerere Variante, dann sagt der Test wieder etwas aus.</span></div>`:''}
+     ${t.harder&&T.choice===t.harder&&t.harderNote?`<p class="small muted">${esc(t.harderNote)}</p>`:''}
+     ${t.cap?`<p class="small muted">Obergrenze: ${t.mode==='watch'?fmt(t.cap)+' Minuten':t.cap+' Wiederholungen'}. Mehr braucht der Test nicht.</p>`:''}
      ${T.lastEnd?`<p class="small muted">Erhol dich vorher kurz, etwa eine Minute. Die App wartet, bis du startest.</p>`:''}
      ${t.mode==='choice'?`<div class="stack">${t.options.map(([k,l])=>`<button class="btn block" data-act="tpick" data-v="${k}">${l}</button>`).join('')}</div>`
        :`<button class="btn primary block big" data-act="testrun">Start</button>`}
@@ -1034,10 +1065,11 @@ function applyTest(){
       if((cur.clear||0)>(patch.clear||0))patch.clear=cur.clear;}
     setEx(id,patch);return exState(id);};
   const lvl=(p,v)=>{state.levels[p]=repeat?Math.max(state.levels[p]||0,v):v;return state.levels[p];};
+  const PL=x=>x&&x.capped?'+':'';
   const items=[];
   if(R.push){const n=R.push.n;const v=R.push.variant;
     if(v==='pushup'&&n>=5){lvl('push',1);const st=up('pushup',{status:'known',dose:clamp(Math.round(n*.6),5,25),clear:2});
-      out.push({t:'Liegestütze',v:`${n}`,c:`Training mit Liegestützen, ${st.dose} pro Satz.`});}
+      out.push({t:'Liegestütze',v:`${n}${PL(R.push)}`,c:`Training mit Liegestützen, ${st.dose} pro Satz.`});}
     else if(v==='kneepush'&&n>=20){lvl('push',1);up('kneepush',{status:'known',dose:20,clear:2});
       if(!state.ex.pushup)setEx('pushup',{status:'new',dose:5});
       out.push({t:'Knie-Liegestütze',v:`${n}`,c:`Stark! Weiter mit normalen Liegestützen, ${exState('pushup').dose} pro Satz.`});}
@@ -1048,17 +1080,24 @@ function applyTest(){
     let c=`Training mit ${st.dose} Kniebeugen pro Satz.`;
     if(n>=40&&state.profile.kb.length&&!(state.levels.squat>=1)){lvl('squat',1);c+=' Mit Kettlebell geht es zum Goblet Squat weiter.';}
     out.push({t:'Kniebeugen in 60 s',v:`${n}`,c});items.push({id:'squat',sets:1,dose:n});}
-  if(R.plank){const sec=R.plank.n;
+  if(R.plank&&R.plank.variant==='sideplank'){const sec=R.plank.n;lvl('core',2);
+    const st=up('sideplank',{status:'known',dose:clamp(Math.round(sec*.6/5)*5,15,60),clear:2});
+    out.push({t:'Seitstütz',v:`${sec}${PL(R.plank)} s`,c:`Training mit ${st.dose} Sekunden Seitstütz pro Seite.`});items.push({id:'sideplank',sets:1,dose:sec});}
+  else if(R.plank){const sec=R.plank.n;
     if(sec<20&&!repeat){lvl('core',0);out.push({t:'Unterarmstütz',v:`${sec} s`,c:'Start mit Dead Bug, der Stütz kommt später dazu.'});}
     else{const L=lvl('core',sec>=75?2:sec>=20?1:0);const st=up('plank',{status:'known',dose:clamp(Math.round(sec*.6/5)*5,20,75),clear:2});
-      out.push({t:'Unterarmstütz',v:`${sec} s`,c:`Training mit ${st.dose} Sekunden Stütz.${L>=2?' Seitstütz ist freigeschaltet.':''}`});}
+      out.push({t:'Unterarmstütz',v:`${sec}${PL(R.plank)} s`,c:`Training mit ${st.dose} Sekunden Stütz.${L>=2?' Seitstütz ist freigeschaltet.':''}${R.plank.capped?' Beim nächsten Test kannst du den Seitstütz wählen.':''}`});}
     items.push({id:'plank',sets:1,dose:sec});}
-  if(R.bridge){const n=R.bridge.n;const st=up('bridge',{status:'known',dose:clamp(Math.round(n*.6),8,25),clear:2,hold:n>=25?3:2});
+  if(R.bridge&&R.bridge.variant==='slbridge'){const n=R.bridge.n;lvl('hinge',2);
+    if(!state.ex.bridge||state.ex.bridge.status!=='known')up('bridge',{status:'known',dose:25,clear:2,hold:3});
+    const st=up('slbridge',{status:'known',dose:clamp(Math.round(n*.6),5,15),clear:2,hold:n>=20?2:1});
+    out.push({t:'Einbeinige Glute Bridge',v:`${n}${PL(R.bridge)}`,c:`Training mit ${st.dose} Wiederholungen pro Seite, oben ${st.hold} s halten.`});items.push({id:'slbridge',sets:1,dose:n});}
+  else if(R.bridge){const n=R.bridge.n;const st=up('bridge',{status:'known',dose:clamp(Math.round(n*.6),8,25),clear:2,hold:n>=25?3:2});
     const L=n>=30?lvl('hinge',1):(state.levels.hinge||0);
-    out.push({t:'Glute Bridge',v:`${n}`,c:`Training mit ${st.dose} Wiederholungen, oben ${st.hold||2} Sekunden halten.${n>=30&&L>=1?' Good Morning ist freigeschaltet.':''}`});items.push({id:'bridge',sets:1,dose:n});}
+    out.push({t:'Glute Bridge',v:`${n}${PL(R.bridge)}`,c:`Training mit ${st.dose} Wiederholungen, oben ${st.hold||2} Sekunden halten.${n>=30&&L>=1?' Good Morning ist freigeschaltet.':''}${R.bridge.capped?' Beim nächsten Test kannst du die einbeinige Variante wählen.':''}`});items.push({id:'bridge',sets:1,dose:n});}
   if(R.balance){const sec=R.balance.n;const d=sec<10?6:sec<25?8:10;
     if(!state.ex.lunge)setEx('lunge',{status:'new',dose:d});else up('lunge',{dose:d});
-    out.push({t:'Einbeinstand, Augen zu',v:`${sec} s`,c:sec<10?'Gleichgewicht ausbaufähig: Ausfallschritte trainieren es mit.':`Ausfallschritte mit ${exState('lunge').dose} pro Seite.`});}
+    out.push({t:'Einbeinstand, Augen zu',v:`${sec}${PL(R.balance)} s`,c:sec<10?'Gleichgewicht ausbaufähig: Ausfallschritte trainieren es mit.':`Ausfallschritte mit ${exState('lunge').dose} pro Seite.`});}
   if(R.reach){const v=R.reach.v;const stiff=['knee','shin'].includes(v);state.flags.mobility=stiff;
     out.push({t:'Vorbeuge',v:REACHS[v],c:stiff?'Beinrückseite eher fest: Mobilitätsübungen kommen öfter dran.':'Gute Beweglichkeit in der Beinrückseite.'});}
   const rec={id:uid(),ts:now,date:new Date(now).toISOString(),results:R};
@@ -1071,13 +1110,17 @@ function applyTest(){
 /* Vorher-Nachher: eine Zeile pro Test, mit Unterschied und ob er besser ist. */
 function compareTests(A,B){
   const a=A.results,b=B.results;const rows=[];
-  const num=(t,x,y,unit,note)=>{if(!x||!y)return;const d=y.n-x.n;rows.push({t,before:`${x.n}${unit}`,after:`${y.n}${unit}`,diff:d===0?'±0':(d>0?'+':'')+d+unit,k:d>0?'good':d<0?'bad':'same',note});};
+  const P=x=>x.capped?'+':'';
+  const num=(t,x,y,unit,note)=>{if(!x||!y)return;const d=y.n-x.n;rows.push({t,before:`${x.n}${P(x)}${unit}`,after:`${y.n}${P(y)}${unit}`,diff:d===0?(y.capped?'Max.':'±0'):(d>0?'+':'')+d+unit,k:d>0||(d===0&&y.capped)?'good':d<0?'bad':'same',note});};
+  const vname={bridge:'beidbeinig',slbridge:'einbeinig',plank:'Unterarm',sideplank:'Seitstütz'};
+  const varRow=(t,x,y,harder,unit)=>{if(!x||!y)return false;if((x.variant||'')===(y.variant||''))return false;
+    rows.push({t,before:`${x.n}${P(x)}${unit} ${vname[x.variant]||vname[t]||''}`,after:`${y.n}${P(y)}${unit} ${vname[y.variant]||''}`,diff:y.variant===harder?'Aufstieg':'Variante',k:y.variant===harder?'good':'same',note:'Andere Variante als beim letzten Test.'});return true;};
   if(a.push&&b.push){
     if(a.push.variant===b.push.variant){num(b.push.variant==='kneepush'?'Knie-Liegestütze':'Liegestütze',a.push,b.push,'',(!a.push.paced&&b.push.paced)?'Diesmal im Takt, vorher frei: nur bedingt vergleichbar.':'');}
     else rows.push({t:'Liegestütze',before:`${a.push.n} ${a.push.variant==='kneepush'?'Knie':'normal'}`,after:`${b.push.n} ${b.push.variant==='kneepush'?'Knie':'normal'}`,diff:b.push.variant==='pushup'?'Aufstieg':'Variante',k:b.push.variant==='pushup'?'good':'same',note:'Andere Variante als beim letzten Test.'});}
   num('Kniebeugen in 60 s',a.squat,b.squat,'');
-  num('Unterarmstütz',a.plank,b.plank,' s');
-  if(a.bridge&&b.bridge)num('Glute Bridge',a.bridge,b.bridge,'',(!a.bridge.paced&&b.bridge.paced)?'Diesmal im Takt, vorher frei: nur bedingt vergleichbar.':'');
+  if(!varRow('Stütz',a.plank,b.plank,'sideplank',' s'))num(b.plank&&b.plank.variant==='sideplank'?'Seitstütz':'Unterarmstütz',a.plank,b.plank,' s');
+  if(a.bridge&&b.bridge&&!varRow('Glute Bridge',a.bridge,b.bridge,'slbridge',''))num(b.bridge.variant==='slbridge'?'Einbeinige Glute Bridge':'Glute Bridge',a.bridge,b.bridge,'',(!a.bridge.paced&&b.bridge.paced)?'Diesmal im Takt, vorher frei: nur bedingt vergleichbar.':'');
   num('Einbeinstand, Augen zu',a.balance,b.balance,' s');
   if(a.reach&&b.reach){const d=REACHO.indexOf(b.reach.v)-REACHO.indexOf(a.reach.v);
     rows.push({t:'Vorbeuge',before:REACHS[a.reach.v],after:REACHS[b.reach.v],diff:d>0?'weiter':d<0?'weniger':'gleich',k:d>0?'good':d<0?'bad':'same'});}
@@ -1778,11 +1821,12 @@ function bodyStatsHTML(){const b=bodyStats();if(!b.length)return '';
   <p class="small muted">Grobe Orientierung, keine medizinische Bewertung.</p>`;}
 function testRows(R){
   const rows=[];
-  if(R.push)rows.push([`${R.push.n}`,R.push.variant==='kneepush'?'Knie-Liegestütze':'Liegestütze']);
+  if(R.push)rows.push([`${R.push.n}${R.push.capped?'+':''}`,R.push.variant==='kneepush'?'Knie-Liegestütze':'Liegestütze']);
   if(R.squat)rows.push([`${R.squat.n}`,'Kniebeugen in 60 s']);
-  if(R.plank)rows.push([`${R.plank.n} s`,'Unterarmstütz']);
-  if(R.bridge)rows.push([`${R.bridge.n}`,'Glute Bridge']);
-  if(R.balance)rows.push([`${R.balance.n} s`,'Einbeinstand, Augen zu']);
+  const P=x=>x.capped?'+':'';
+  if(R.plank)rows.push([`${R.plank.n}${P(R.plank)} s`,R.plank.variant==='sideplank'?'Seitstütz':'Unterarmstütz']);
+  if(R.bridge)rows.push([`${R.bridge.n}${P(R.bridge)}`,R.bridge.variant==='slbridge'?'Einbeinige Glute Bridge':'Glute Bridge']);
+  if(R.balance)rows.push([`${R.balance.n}${P(R.balance)} s`,'Einbeinstand, Augen zu']);
   if(R.reach)rows.push([REACHS[R.reach.v],`Vorbeuge: ${REACHN[R.reach.v]}`]);
   return rows.map(([v,t])=>`<tr><td class="v num">${esc(v)}</td><td>${esc(t)}</td></tr>`).join('');
 }
