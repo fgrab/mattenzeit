@@ -23,11 +23,11 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 - ✅ **Schwerere Testvarianten für Sportliche (20):** einbeinige Glute Bridge (neue Übung, auch als Trainingsstufe), Seitstütz statt Unterarmstütz; wird angeboten, wenn die Obergrenze erreicht wurde
 - ✅ **Englisch als zweite Sprache (19):** Texte in eine Übersetzungstabelle, Sprache automatisch nach Handy-Einstellung plus Umschalter, Sprachausgabe und Zahlwörter je Sprache, alle 20 Übungen inkl. Körper-Checkliste übersetzen
 
-### Nächste Version 4.3 (geplant)
-- **Mess-Rhythmus mit Morgen-Erinnerung (22):** Gewicht wöchentlich, Bauchumfang alle 2 Wochen; Karte „Heute früh messen?“ nur morgens; nach geschafftem Wochenziel Hinweis auf Messung am nächsten Morgen; einstellbar
-- **Bestwerte im Alltag (13):** letzter Satz als Bestwert-Versuch im Takt, alle 2–3 Wochen pro sicherer Übung, überspringbar, hebt die Trainingsmenge bei Bedarf an
-- **Fitness-Einordnung der Testergebnisse (11):** vier Stufen pro Test, Stärke/ausbaufähig, freiwillige Angabe zum Geschlecht, Takt-Tests grob eingeordnet
-- **Updates beim Öffnen automatisch einspielen (21):** bereitliegende neue Version direkt beim Start laden; nur während Training oder Test weiterhin der Hinweis „Neu laden“
+### Version 4.3 ✅ umgesetzt
+- ✅ **Mess-Rhythmus mit Morgen-Erinnerung (22):** Gewicht wöchentlich, Bauchumfang alle 2 Wochen; Karte „Heute früh messen?“ nur morgens; nach geschafftem Wochenziel Hinweis auf Messung am nächsten Morgen; einstellbar
+- ✅ **Bestwerte im Alltag (13):** letzter Satz als Bestwert-Versuch im Takt, alle 2–3 Wochen pro sicherer Übung, überspringbar, hebt die Trainingsmenge bei Bedarf an
+- ✅ **Fitness-Einordnung der Testergebnisse (11):** vier Stufen pro Test, Stärke/ausbaufähig, freiwillige Angabe zum Geschlecht, Takt-Tests grob eingeordnet
+- ✅ **Updates beim Öffnen automatisch einspielen (21):** bereitliegende neue Version direkt beim Start laden; nur während Training oder Test weiterhin der Hinweis „Neu laden“
 
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |
@@ -40,6 +40,7 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 | 6 | Sprachbefehle, Apple Health, Apple Watch, iCloud-Sync (5, 7) | L | hoch | Nur mit nativer iOS-App sinnvoll |
 
 ### Erledigt
+- **Version 4.3:** Updates werden beim Öffnen automatisch eingespielt (21); Mess-Rhythmus mit Morgen-Karte, Hinweis nach geschafftem Wochenziel, keine vorausgefüllten Messfelder mehr, Messungen am selben Tag werden zusammengeführt (22); Bestwerte im Alltag (13); Fitness-Einordnung der Testergebnisse mit freiwilliger Angabe zum Geschlecht (11)
 - **Version 4.2:** Englisch als zweite Sprache (automatisch nach Handy-Sprache, Umschalter in den Einstellungen; Oberfläche, Ansagen, alle Übungen inkl. Körper-Checkliste und Tests) (19); Test-Obergrenzen und schwerere Varianten, neue Übung einbeinige Glute Bridge (20)
 - **Version 4.1:** Ton beim Start freigegeben, Wiedergabe-Modus gegen den Stummschalter, „Ton testen“ in den Einstellungen (18.1); Pause-Knopf in jeder Phase, automatische Pause beim Verlassen der App (18.2); Halten bis 3 s ohne Zählen (18.3); „Halbzeit“ und „Noch eine“ zwischen den Wiederholungen statt vor dem „Runter“ (18.4); Ausfallschritt mit eigenem Takt für den Schritt (18.5)
 - **Version 4.0:** neuer Startbildschirm (Training zuerst, Wochenring, Fortschritt seit dem Einstufungstest, Körperwerte mit Gewicht nur als Trend, „Erreicht“), Einstellungen hinter dem Zahnrad inkl. Profil & Ziele (16, 17), Sicherungs-Erinnerung wöchentlich/2 Wochen/aus mit „Jetzt sichern?“ nach dem Training (15), App-Symbol Kniebeuge (12), Protokoll der tatsächlich gemachten Wiederholungen, Lernsätze und Tempo pro Training
@@ -224,7 +225,7 @@ Ziel: nicht aus der Übung heraus zum Handy auf dem Boden gehen müssen.
 ---
 
 ## 11. Einschätzung von Körperwerten und Fitness
-**Status:** BMI und Taille-zu-Größe umgesetzt; Fitness-Einordnung für 4.3 geplant, ausdefiniert
+**Status:** umgesetzt (BMI und Taille-zu-Größe in 3a, Fitness-Einordnung in 4.3)
 
 **Körperwerte (in Profil und Verlauf)**
 - BMI aus Größe und Gewicht, mit Einordnung (Untergewicht / Normal / Übergewicht / Adipositas) und dem Hinweis, dass der BMI Muskeln nicht von Fett unterscheidet
@@ -271,7 +272,7 @@ Ziel: nicht aus der Übung heraus zum Handy auf dem Boden gehen müssen.
 ---
 
 ## 13. Bestwerte im Alltag
-**Status:** für 4.3 geplant, ausdefiniert
+**Status:** umgesetzt in 4.3
 
 Idee aus dem Vergleich mit Freeletics. Dort gibt es feste Workouts als Bestwert-Tests („Beat your PB“). Nutzer kritisieren aber, dass der Druck zu hoch ist und die Vorschläge zu schwer sind. Bei uns soll es kleiner und freiwilliger sein.
 
@@ -402,7 +403,7 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 ---
 
 ## 21. Updates kommen nicht sofort an
-**Status:** für 4.3 geplant
+**Status:** umgesetzt in 4.3
 
 **Beobachtung:** Beim Bruder (englisches iPhone) war nach dem Update noch alles deutsch, angezeigt wurde Version 4.2a.
 
@@ -417,7 +418,7 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 ---
 
 ## 22. Mess-Rhythmus für Körperwerte
-**Status:** für 4.3 geplant
+**Status:** umgesetzt in 4.3
 
 **Stand heute:** Kein Rhythmus. Gefragt wird nur nach dem Einstufungstest (wenn die letzte Messung älter als 3 Wochen ist), sonst „Neu messen“ im Verlauf.
 

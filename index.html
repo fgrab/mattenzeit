@@ -626,6 +626,8 @@ const BODY={
    Texte der Oberfläche und Ansagen werden über tr() aus einer Tabelle (exakt oder per Muster) übersetzt. */
 let LANG='de';
 const LOC=()=>LANG==='en'?'en-GB':'de-DE';
+/* Für neue, zusammengesetzte Texte: beide Sprachen direkt im Code */
+function lx(de,en){if(LANG!=='en')return de;try{EN_KNOWN.add(String(en).trim());}catch(e){}return en;}
 const I18N_SRC=window.I18N_EN||{data:null,exact:{},rx:[]};
 const I18N_DATA=I18N_SRC.data;const I18N_EXACT=I18N_SRC.exact||{};const I18N_RX=(I18N_SRC.rx||[]).map(([a,b])=>[new RegExp(a),b]);const I18N_MISS=new Set();
 /* bereits englische Inhalte (Übungen, Checkliste, Tests) nicht als fehlend zählen */
@@ -633,6 +635,7 @@ const EN_KNOWN=new Set();(function walk(o){if(o==null)return;if(typeof o==='stri
 Object.values(I18N_EXACT).forEach(v=>EN_KNOWN.add(String(v).trim()));
 function trOne(t){
   if(!t||!/[A-Za-zÄÖÜäöüß]/.test(t)||EN_KNOWN.has(t))return t;
+  if(/[.!]$/.test(t)&&EN_KNOWN.has(t.slice(0,-1)))return t;
   let out=I18N_EXACT[t];if(out!==undefined)return out;
   for(const [rx,rp] of I18N_RX){if(rx.test(t))return t.replace(rx,rp);}
   return undefined;
@@ -682,7 +685,7 @@ function setLang(pref){
 }
 
 /* ---------- Speicher ---------- */
-const APP_VERSION='4.2';
+const APP_VERSION='4.3';
 const KEY='mattenzeit-v1';
 const DAY=864e5;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -780,6 +783,13 @@ function buildPlan(minutes){
   const items=chosen.map(c=>{const st=exState(c.id);const e=EX[c.id];
     let dose=Math.round(st.dose*factor);if(e.u==='sec')dose=Math.round(dose/5)*5;
     return {id:c.id,dose,sets:rounds,learn:st.status!=='known',hold:holdOf(c.id)};});
+  /* Bestwert-Versuch: höchstens einer pro Training, nur sichere Wiederholungsübungen im Takt, nicht bei Müdigkeit/Schmerz, alle ~2–3 Wochen */
+  if(state.rhythm&&state.energy!=='tired'){
+    const pbl=state.pbLast||{};
+    const cand=items.filter(it=>{const e=EX[it.id];return exState(it.id).status==='known'&&e.u==='reps'&&!e.alt&&tempoOf(it.id,it.hold)&&!recentPain(it.id)&&Date.now()-(pbl[it.id]||0)>16*DAY;})
+      .sort((a,b)=>(pbl[a.id]||0)-(pbl[b.id]||0));
+    if(cand.length)cand[0].pb=true;
+  }
   const warmup=state.profile.band&&state.sessions.length%3===2?'pullapart':(state.sessions.length%2?'wgs':'catcow');
   let finisher=null;
   if(minutes===25||(minutes===15&&hasGoal('abnehmen')))finisher=state.profile.quiet?'climber':(state.sessions.length%2?'jack':'climber');
@@ -789,6 +799,8 @@ function buildPlan(minutes){
   plan.est=estMin(plan);
   return plan;
 }
+function recentPain(id){for(let i=state.sessions.length-1;i>=0;i--){const it=state.sessions[i].items.find(x=>x.id===id);if(it)return !!it.pain;}return false;}
+function pbBest(id){return state.pb&&state.pb[id]?state.pb[id].best:null;}
 function estMin(plan){return Math.max(1,Math.round(stepsOf(plan).reduce((a,s)=>a+stepTime(s)+s.rest,0)/60));}
 function learnDose(e,d){return e.u==='sec'?Math.max(10,Math.round(d*.6/5)*5):Math.max(3,Math.round(d*.6));}
 function stepsOf(plan){
@@ -796,7 +808,7 @@ function stepsOf(plan){
   if(plan.warmup)out.push({id:plan.warmup,dose:EX[plan.warmup].start,tag:'Aufwärmen',hold:0});
   for(let r=1;r<=plan.rounds;r++){
     plan.items.forEach(it=>{const e=EX[it.id];const learn=r===1&&it.learn;
-      out.push({id:it.id,dose:learn?learnDose(e,it.dose):it.dose,learn,round:r,rounds:plan.rounds,hold:it.hold||0,tag:`Runde ${r} von ${plan.rounds}`});});
+      out.push({id:it.id,dose:learn?learnDose(e,it.dose):it.dose,learn,round:r,rounds:plan.rounds,hold:it.hold||0,tag:`Runde ${r} von ${plan.rounds}`,pb:!!(it.pb&&r===plan.rounds)});});
   }
   if(plan.finisher)out.push({id:plan.finisher,dose:EX[plan.finisher].start,tag:'Finisher',hold:0});
   if(plan.cooldown)out.push({id:plan.cooldown,dose:EX[plan.cooldown].start,tag:'Zum Abschluss',hold:0});
@@ -937,7 +949,7 @@ function render(){
     onboard:vOnboard,test:vTest,testdone:vTestDone}[view];
   $app.innerHTML=fn()+(ui.detail?vDetail():'');
   const up=document.getElementById('update');if(up)up.hidden=!(ui.waiting&&!['player','test'].includes(view));
-  drawStatic();translateDOM(document.body);
+  drawStatic();document.querySelectorAll('svg.fig[data-anim]').forEach(svg=>{const t=svg.dataset.sync?rhythmT():null;drawFig(svg,t==null?0:t);});translateDOM(document.body);
 }
 function go(v){view=v;ui.detail=null;render();window.scrollTo(0,0);}
 
@@ -957,15 +969,16 @@ function vOnboard(){
    </section>
    <button class="btn primary block big" data-act="obnext">Weiter</button>
    <button class="btn ghost" data-act="obexample">Erst mal mit Beispieldaten umschauen</button>`;
-  if(s===2){const m=B.measures[B.measures.length-1]||{};
+  if(s===2){const m=(ui.ob&&ui.ob.m)||{};const lw=lastVal('weight'),lc=lastVal('waist');
    return `${steps}
    <header class="stack" style="gap:6px"><span class="eyebrow">Freiwillig</span><h1>Körperwerte</h1>
    <p class="muted">Damit siehst du später Veränderungen. Die App fragt alle 4–6 Wochen wieder nach. Du kannst alles leer lassen.</p></header>
    <section class="card"><div class="grid2">
     <div class="field"><label for="ob-height">Größe (cm)</label><input type="number" inputmode="numeric" id="ob-height" data-bind="height" value="${B.height??''}"></div>
+    <div class="field" style="grid-column:1/-1"><span style="font-weight:600;font-size:.9rem">${lx('Für die Fitness-Einordnung (freiwillig)','For the fitness rating (optional)')}</span>${seg('sex',[['f',lx('Frau','Female')],['m',lx('Mann','Male')],['x',lx('Keine Angabe','Not specified')]],state.body.sex||'x')}</div>
     <div class="field"><label for="ob-age">Alter</label><input type="number" inputmode="numeric" id="ob-age" data-bind="age" value="${B.age??''}"></div>
-    <div class="field"><label for="ob-weight">Gewicht (kg)</label><input type="number" inputmode="decimal" step="0.1" id="ob-weight" data-bind="m.weight" value="${m.weight??''}"></div>
-    <div class="field"><label for="ob-waist">Bauchumfang (cm)</label><input type="number" inputmode="decimal" step="0.5" id="ob-waist" data-bind="m.waist" value="${m.waist??''}"></div>
+    <div class="field"><label for="ob-weight">Gewicht (kg)</label><input type="number" inputmode="decimal" step="0.1" id="ob-weight" data-bind="m.weight" value="${m.weight??''}" placeholder="${lw??''}"></div>
+    <div class="field"><label for="ob-waist">Bauchumfang (cm)</label><input type="number" inputmode="decimal" step="0.5" id="ob-waist" data-bind="m.waist" value="${m.waist??''}" placeholder="${lc??''}"></div>
    </div>
    <details><summary>So misst du den Bauchumfang richtig</summary>
     <p>Morgens, vor dem Frühstück. Maßband waagerecht auf Höhe des Bauchnabels, nicht einschnüren. Normal ausatmen und dann ablesen. Immer gleich messen, sonst schwanken die Werte stärker als dein Bauch.</p></details>
@@ -1004,11 +1017,37 @@ function bindInputs(){
     else if(k.startsWith('m.')){ui.ob.m=ui.ob.m||{};ui.ob.m[k.slice(2)]=val;}
   });
 }
+function lastVal(k){const ms=state.body.measures.filter(x=>x[k]!=null);return ms.length?String(ms[ms.length-1][k]).replace('.',LANG==='en'?'.':','):null;}
+const todayStr=()=>new Date().toDateString();
+function measureDue(){
+  const mode=state.measureEvery||'std';if(mode==='0')return {weight:false,waist:false};
+  const dW=mode==='14'?13.5:6.5,dC=13.5;const ms=state.body.measures;
+  const lastT=k=>{const x=ms.filter(m=>m[k]!=null).slice(-1)[0];return x?(x.ts||new Date(x.date).getTime()):0;};
+  return {weight:Date.now()-lastT('weight')>dW*DAY,waist:Date.now()-lastT('waist')>dC*DAY};
+}
+function measureCardHTML(){
+  if((state.measureEvery||'std')==='0'||state.example)return '';
+  const h=new Date().getHours();if(h<5||h>=11)return '';
+  const f=state.flags||{};if(f.measureSkip===todayStr())return '';
+  const due=measureDue();const bonus=f.measureTomorrow===todayStr();
+  if(ui.mcSaved)return `<section class="card" style="gap:6px"><b>${lx('Gespeichert. Danke!','Saved. Thanks!')}</b><span class="small muted">${lx('Die Werte fließen in deinen Verlauf ein.','The values are added to your progress.')}</span></section>`;
+  if(!due.weight&&!due.waist&&!bonus)return '';
+  const lw=lastVal('weight'),lc=lastVal('waist');
+  return `<section class="card" style="border-color:var(--accent)">
+    <div class="stack" style="gap:4px"><span class="eyebrow">${bonus?lx('Wochenziel geschafft','Weekly goal reached'):lx('Messtag','Measuring day')}</span><h3>${lx('Heute früh messen?','Measure this morning?')}</h3>
+    <p class="small muted">${lx('Morgens vor dem Frühstück sind die Werte am besten vergleichbar. Lass leer, was du nicht messen willst.','Values compare best in the morning before breakfast. Leave empty what you don’t want to measure.')}</p></div>
+    <div class="grid2">
+      <div class="field"><label for="mc-weight">${lx('Gewicht (kg)','Weight (kg)')}${due.weight?' ·&nbsp;'+lx('fällig','due'):''}</label><input type="number" inputmode="decimal" step="0.1" id="mc-weight" placeholder="${lw??''}"></div>
+      <div class="field"><label for="mc-waist">${lx('Bauchumfang (cm)','Waist (cm)')}${due.waist?' ·&nbsp;'+lx('fällig','due'):''}</label><input type="number" inputmode="decimal" step="0.5" id="mc-waist" placeholder="${lc??''}"></div>
+    </div>
+    <div class="row"><button class="btn grow" data-act="mcskip">${lx('Heute nicht','Not today')}</button><button class="btn primary grow" data-act="mcsave">${lx('Speichern','Save')}</button></div>
+  </section>`;
+}
 function commitMeasure(m){
   if(!m||(m.weight==null&&m.waist==null))return;
-  const ms=state.body.measures,last=ms[ms.length-1];
-  if(last&&new Date(last.date).toDateString()===new Date().toDateString())ms.pop();
-  ms.push({id:uid(),ts:Date.now(),date:new Date().toISOString(),weight:m.weight??null,waist:m.waist??null});
+  const ms=state.body.measures,last=ms[ms.length-1];let prev=null;
+  if(last&&new Date(last.date).toDateString()===new Date().toDateString())prev=ms.pop();
+  ms.push({id:uid(),ts:Date.now(),date:new Date().toISOString(),weight:m.weight??(prev?prev.weight:null),waist:m.waist??(prev?prev.waist:null)});
 }
 function finishOnboard(){
   if(state.example){state=Object.assign(freshState(),{profile:state.profile,body:state.body,voice:state.voice});}
@@ -1173,6 +1212,50 @@ function applyTest(){
   say(prevTest?'Test abgeschlossen. Schau dir den Vergleich an.':'Test abgeschlossen. Gut gemacht.',{interrupt:true});
 }
 /* Vorher-Nachher: eine Zeile pro Test, mit Unterschied und ob er besser ist. */
+/* ---------- Fitness-Einordnung ----------
+   Vier Stufen pro Test. Quellen: Liegestütze nach ACSM-Normtabellen (Alter, Geschlecht), Kniebeugen nach Normtabellen
+   zum 1-Minuten-Squat-Test, Einbeinstand mit geschlossenen Augen nach Springer et al. 2007. Stütz, Glute Bridge und
+   Vorbeuge: grobe Richtwerte. Alle Schwellen vorsichtig gerundet, Ergebnis ist eine grobe Orientierung. */
+const LEVELS_DE=['ausbaufähig','durchschnittlich','gut','sehr gut'],LEVELS_EN=['room to improve','average','good','very good'];
+const lvlName=i=>lx(LEVELS_DE[i],LEVELS_EN[i]);
+const AREA={push:['Oberkörper','Upper body'],squat:['Beine','Legs'],plank:['Rumpf','Core'],bridge:['Hüfte und Po','Hips and glutes'],balance:['Gleichgewicht','Balance'],reach:['Beweglichkeit','Flexibility']};
+const PUSH_M=[[29,29,22,17],[39,22,17,12],[49,17,13,10],[59,13,10,7],[999,11,8,5]];   /* bis Alter: sehr gut, gut, durchschnittlich ab */
+const PUSH_F=[[29,21,15,10],[39,20,13,8],[49,15,11,5],[59,11,7,2],[999,12,5,2]];
+const band=(T,age)=>T.find(r=>age<=r[0]).slice(1);
+const lvlFrom=(n,th)=>n>=th[0]?3:n>=th[1]?2:n>=th[2]?1:0;
+function rateTest(key,r){
+  if(!r)return null;const B=state.body;const sex=B.sex||null;const age=B.age||null;const A=age||35;let rough=!sex||!age;let lv;
+  if(r.capped)return {lv:3,rough:key!=='push'&&key!=='squat'&&key!=='balance'};
+  if(key==='push'){const knee=r.variant==='kneepush';let n=r.n,th;
+    if(sex==='m'){th=band(PUSH_M,A);if(knee){n=n*.6;rough=true;}}
+    else if(sex==='f'){th=band(PUSH_F,A);if(!knee){n=n*1.8;rough=true;}}
+    else{if(knee)th=band(PUSH_F,A);else th=band(PUSH_M,A).map(x=>Math.round(x*.8));}
+    lv=lvlFrom(n,th);if(r.paced){lv=Math.min(3,lv+1);rough=true;}return {lv,rough};}
+  if(key==='squat'){const base=sex==='m'?[44,39,35]:sex==='f'?[37,33,29]:[40,36,32];const adj=A>25?Math.floor((A-25)/10)*3:0;
+    return {lv:lvlFrom(r.n,base.map(x=>x-adj)),rough};}
+  if(key==='plank'){const th=r.variant==='sideplank'?[90,45,20]:[120,60,30];return {lv:lvlFrom(r.n,th),rough:true};}
+  if(key==='bridge'){const th=r.variant==='slbridge'?[25,15,8]:[30,20,10];return {lv:lvlFrom(r.n,th),rough:true};}
+  if(key==='balance'){const mean=A<40?28:A<50?24:A<60?21:A<70?10:4;return {lv:lvlFrom(r.n,[Math.min(60,mean*1.5),mean,mean*.5]),rough:!age};}
+  if(key==='reach'){return {lv:{palm:3,floor:2,ankle:1,shin:0,knee:0}[r.v]??1,rough:true};}
+  return null;
+}
+function ratingsFor(R){const o={};['push','squat','plank','bridge','balance','reach'].forEach(k=>{const x=rateTest(k,R[k]);if(x)o[k]=x;});return o;}
+function lvlChip(x){const col=['var(--warn)','var(--muted)','var(--good)','var(--good)'][x.lv];
+  return `<span class="tag" style="background:color-mix(in srgb,${col} 14%,transparent);color:${col}">${lvlName(x.lv)}</span>${x.rough?`<span class="small muted"> ${lx('grob','rough')}</span>`:''}`;}
+function ratingHTML(R){
+  const o=ratingsFor(R);const keys=Object.keys(o);if(!keys.length)return '';
+  const name=k=>({push:R.push&&R.push.variant==='kneepush'?lx('Knie-Liegestütze','Knee push-ups'):lx('Liegestütze','Push-ups'),squat:lx('Kniebeugen in 60 s','Squats in 60 s'),
+    plank:R.plank&&R.plank.variant==='sideplank'?lx('Seitstütz','Side plank'):lx('Unterarmstütz','Forearm plank'),bridge:R.bridge&&R.bridge.variant==='slbridge'?lx('Einbeinige Glute Bridge','Single-leg glute bridge'):'Glute Bridge',
+    balance:lx('Einbeinstand, Augen zu','Single-leg stand, eyes closed'),reach:lx('Vorbeuge','Forward bend')})[k];
+  const lvs=keys.map(k=>o[k].lv);const mx=Math.max(...lvs),mn=Math.min(...lvs);
+  const ar=k=>AREA[k][LANG==='en'?1:0];
+  const strong=mx>=2?keys.filter(k=>o[k].lv===mx).map(ar):[];const weak=mn<=1&&mn<mx?keys.filter(k=>o[k].lv===mn).map(ar):[];
+  const B=state.body;
+  return `<table class="res">${keys.map(k=>`<tr><td><b>${esc(name(k))}</b></td><td style="text-align:right;white-space:nowrap">${lvlChip(o[k])}</td></tr>`).join('')}</table>
+    ${strong.length||weak.length?`<p>${strong.length?`<b>${lx('Deine Stärke:','Your strength:')}</b> ${lx(strong.join(', ')+'.',strong.join(', ')+'.')} `:''}${weak.length?`<b>${lx('Ausbaufähig:','Room to improve:')}</b> ${lx(weak.join(', ')+'.',weak.join(', ')+'.')}`:''}</p>`:''}
+    ${!B.sex||!B.age?`<p class="small muted">${lx('Mit Alter und Geschlecht im Profil wird die Einordnung genauer (beides freiwillig).','With age and sex in your profile the rating gets more precise (both optional).')}</p>`:''}
+    <details><summary>${lx('Wie wird eingeordnet?','How is this rated?')}</summary><p>${lx('Liegestütze nach Normtabellen des American College of Sports Medicine, Kniebeugen nach Normtabellen zum 1-Minuten-Squat-Test, Einbeinstand nach Springer et al. (2007), jeweils nach Alter und Geschlecht. Für Stütz, Glute Bridge und Vorbeuge gibt es keine guten Normen, dort sind es grobe Richtwerte. Liegestütze im Takt sind härter als die frei gezählten Normwerte, deshalb wird dort eine Stufe großzügiger eingeordnet. Grobe Orientierung, keine medizinische Bewertung.','Push-ups based on norm tables of the American College of Sports Medicine, squats on norm tables for the 1-minute squat test, single-leg stand on Springer et al. (2007), each by age and sex. There are no good norms for planks, glute bridges and forward bends, so those use rough guide values. Paced push-ups are harder than the freely counted norms, so they are rated one level more generously. A rough guide, not a medical assessment.')}</p></details>`;
+}
 function compareTests(A,B){
   const a=A.results,b=B.results;const rows=[];
   const P=x=>x.capped?'+':'';
@@ -1214,6 +1297,7 @@ function vTestDone(){
   return `<header class="stack" style="gap:6px"><span class="eyebrow">${C?'Wiederholungstest gespeichert':'Einstufung gespeichert'}</span><h1>Geschafft${name}!</h1>
    <p class="muted">${C?`Verglichen mit deinem Test vor ${C.days} ${C.days===1?'Tag':'Tagen'}: ${C.better} von ${C.rows.length} Werten besser.`:'Das sind deine Startwerte. In 4–6 Wochen fragt die App nach einem Wiederholungstest, dann siehst du den Unterschied.'}</p></header>
    ${C?`<section class="card"><h3>Vorher → jetzt</h3>${compareHTML(C)}</section>`:''}
+   <section class="card"><h3>${lx('Einordnung','Rating')}</h3>${ratingHTML(state.tests[state.tests.length-1].results)}</section>
    <section class="card"><h3>${C?'Was das fürs Training heißt':'Deine Startwerte'}</h3><table class="res">${ui.testOut.map(o=>`<tr><td class="v num">${esc(o.v)}</td><td><b>${esc(o.t)}</b><br><span class="small">${esc(o.c)}</span></td></tr>`).join('')}</table>
    ${C?'<p class="small muted">Trainingsstände, die du dir seit dem letzten Test erarbeitet hast, bleiben erhalten. Der Test hebt sie nur an, wenn er mehr zeigt.</p>':''}</section>
    ${askMeasure&&!ui.tdMeasureDone?`<section class="card"><h3>Körperwerte aktualisieren?</h3><p class="small muted">Freiwillig. Passt gut zum Test, dann siehst du beides im Vergleich.</p>
@@ -1310,6 +1394,7 @@ function evText(ev){const e=ev.ex&&EX[ev.ex];if(!e)return ev.text;
   if(ev.kind==='hold')return LANG==='en'?`${e.n} now holds ${v} s`:`${e.n} hält jetzt ${v} s`;
   if(ev.kind==='levelup')return LANG==='en'?`Stepped up: ${e.n} unlocked`:`Aufgestiegen: ${e.n} ist freigeschaltet`;
   if(ev.kind==='known')return LANG==='en'?`${e.n} is now solid`:`${e.n} sitzt jetzt sicher`;
+  if(ev.kind==='pb')return LANG==='en'?`New best: ${e.n} ${v}`:`Neuer Bestwert: ${e.n} ${v}`;
   return ev.text;}
 function trendIcon(wt){const c=wt.k==='good'?'var(--good)':wt.k==='warn'?'var(--warn)':'var(--muted)';
   const d=wt.t==='stabil'?'M4 12h16M15 7l5 5-5 5':wt.down?'M4 7l7 7 4-4 5 5M20 10v5h-5':'M4 17l7-7 4 4 5-5M20 14V9h-5';
@@ -1337,6 +1422,7 @@ function vToday(){
   </header>
   ${state.example?`<div class="banner"><span>Du siehst Beispieldaten. Mit dem Einstufungstest startest du mit deinen eigenen Werten.</span><button class="btn ghost small" data-act="obrestart">Einrichten</button></div>`:''}
   ${backupDue()?`<div class="banner"><span>${state.lastBackup?`Deine letzte Sicherung ist ${Math.floor((Date.now()-new Date(state.lastBackup).getTime())/DAY)} Tage alt.`:'Du hast deine Trainingsdaten noch nie gesichert.'}</span><button class="btn ghost small" data-act="backup">Sichern</button></div>`:''}
+  ${measureCardHTML()}
   <section class="hero">
     <div class="row between" style="align-items:baseline"><span class="eyebrow on-accent">Dein Training heute</span><span class="dose num">ca. ${plan.est} Min.</span></div>
     <h2>${plan.items.length} Übungen · ${plan.rounds} ${plan.rounds===1?'Runde':'Runden'}</h2>
@@ -1372,6 +1458,7 @@ function vSettings(){
     <div class="stack" style="gap:8px"><b>Ziele</b><div class="row wrap">${Object.entries(GOALS).map(([k,l])=>{const i=goals().indexOf(k);return `<button class="chip" data-act="goal" data-v="${k}" aria-pressed="${i>=0}">${i===0&&goals().length>1?'★ ':''}${l}</button>`;}).join('')}</div>
       <p class="small muted">Bis zu 3. Das zuerst gewählte (★) ist dein Schwerpunkt.</p></div>
     <div class="stack" style="gap:8px"><b>Trainings pro Woche</b>${seg('freq',[['2','2-mal'],['3','3-mal'],['4','4-mal']],String(B.freq||3))}</div>
+    <div class="stack" style="gap:8px"><b>${lx('Für die Fitness-Einordnung (freiwillig)','For the fitness rating (optional)')}</b>${seg('sex',[['f',lx('Frau','Female')],['m',lx('Mann','Male')],['x',lx('Keine Angabe','Not specified')]],state.body.sex||'x')}</div>
     <div class="grid2"><div class="field"><label for="st-height">Größe (cm)</label><input type="number" inputmode="numeric" id="st-height" data-set="height" value="${B.height??''}"></div>
       <div class="field"><label for="st-age">Alter</label><input type="number" inputmode="numeric" id="st-age" data-set="age" value="${B.age??''}"></div></div>
     <div class="stack" style="gap:8px"><b>Beschwerden an …</b><div class="row wrap">${Object.entries(LIMITS).map(([k,l])=>`<button class="chip" data-act="limit" data-v="${k}" aria-pressed="${B.limits.includes(k)}">${l}</button>`).join('')}</div></div>
@@ -1391,7 +1478,9 @@ function vSettings(){
     <div class="row between" style="gap:12px"><span class="small muted">Hörst du nichts? Ton testen. Die App sollte auch bei eingeschaltetem Stummschalter zu hören sein.</span><button class="btn" data-act="soundtest" style="flex:none">Ton testen</button></div>
   </section>
   <span class="eyebrow">Startbildschirm</span>
-  <section class="card">${tg('set-body',state.showBody!==false,'Körperwerte anzeigen','Bauchumfang, Gewicht nur als Trend')}</section>
+  <section class="card">${tg('set-body',state.showBody!==false,'Körperwerte anzeigen','Bauchumfang, Gewicht nur als Trend')}
+    <div class="stack" style="gap:8px"><b>${lx('Erinnerung ans Messen','Measuring reminder')}</b>${seg('measureevery',[['std',lx('Wöchentlich','Weekly')],['14',lx('Alle 2 Wochen','Every 2 weeks')],['0',lx('Aus','Off')]],state.measureEvery||'std')}
+    <p class="small muted">${lx('„Wöchentlich“: Gewicht jede Woche, Bauchumfang alle 2 Wochen. Die Erinnerung erscheint morgens auf dem Startbildschirm, wenn du die App öffnest.','“Weekly”: weight every week, waist every 2 weeks. The reminder appears on the home screen in the morning when you open the app.')}</p></div></section>
   <span class="eyebrow">Sprache</span>
   <section class="card"><div class="stack" style="gap:8px"><b>Sprache der App</b>${seg('lang',[['auto','Automatisch'],['de','Deutsch'],['en','English']],state.lang||'auto')}
     <p class="small muted">„Automatisch“ richtet sich nach der Sprache deines Handys.</p></div></section>
@@ -1564,7 +1653,9 @@ function startRest(){
   say(`Gut. ${R} Sekunden Pause. Das war Übung ${prevIdx+1} von ${N}.`);
   if(s.round&&prev.round&&s.round!==prev.round)say(s.round===s.rounds?'Jetzt kommt die letzte Runde.':`Jetzt Runde ${s.round} von ${s.rounds}.`);
   const label=r.i===N-1?'Letzte Übung':'Als Nächstes';
-  say(`${label}: ${e.n}, ${doseSpeech(e,s)}.${s.learn?' Lernsatz, etwas leichter.':''}`);
+  if(s.pb){const b=pbBest(s.id);
+    say(`${label}: ${e.n}. ${lx('Letzter Satz als Bestwert-Versuch: so viele saubere Wiederholungen wie möglich, im Takt.','Last set as a personal-best attempt: as many clean reps as possible, in rhythm.')}${b?' '+lx(`Dein Bestwert: ${b}.`,`Your best: ${b}.`):''} ${lx('Wenn du lieber normal trainierst, tippe auf Normal trainieren.','If you’d rather train normally, tap Train normally.')}`);}
+  else say(`${label}: ${e.n}, ${doseSpeech(e,s)}.${s.learn?' Lernsatz, etwas leichter.':''}`);
   const posPart=pe.pos!==e.pos?(POSSAY[e.pos]+' '):'';
   const eqPart=(e.eq||[]).filter(q=>!(pe.eq||[]).includes(q)).map(q=>EQSAY[q]).join(' ');
   const setupText=`${posPart}${eqPart?eqPart+' ':''}${e.setup}`.trim();
@@ -1581,6 +1672,9 @@ function beginWork(){
   r.phase='work';r.fired={};r.side=1;r.events=[];r.rh=null;
   r.cue=e.cues[e.key||0];
   if(e.u==='sec'){r.end=Date.now()+s.dose*1000;say(`Los. ${r.cue}.`,{interrupt:true});r.events=timeEvents(s.dose,false);}
+  else if(s.pb&&state.rhythm&&tempoOf(s.id,s.hold)){r.end=0;say(lx('Los. So viele wie möglich.','Go. As many as you can.'),{interrupt:true});
+    r.rh=makePacer({id:s.id,tempo:tempoOf(s.id,s.hold),reps:s.dose*2,sides:!!e.sides,test:true,
+      onDone:()=>{beep(1300,.25);say(lx('Stark, Maximum erreicht.','Strong, maximum reached.'),{interrupt:true});startNext();}});r.rh.t1=Date.now()+1800;}
   else if(state.rhythm&&tempoOf(s.id,s.hold)){r.end=0;say('Los.',{interrupt:true});
     r.rh=makePacer({id:s.id,tempo:tempoOf(s.id,s.hold),reps:e.alt?s.dose*2:s.dose,sides:e.sides&&!e.alt,
       onDone:()=>{beep(1300,.25);startNext();}});}
@@ -1625,7 +1719,7 @@ function logStep(r){
   if(r.rh){done=r.rh.done||0;if(e.sides||e.alt)done=Math.round(done/2);}
   else if(e.u==='sec'){const left=r.end?Math.max(0,Math.ceil((r.end-(r.paused?r.pauseAt:Date.now()))/1000)):0;done=Math.max(0,s.dose-(r.switching?0:left));}
   else done=s.dose;
-  r.log=r.log||[];r.log.push({id:s.id,round:s.round||0,dose:s.dose,done,learn:!!s.learn});r.rh=null;
+  r.log=r.log||[];r.log.push({id:s.id,round:s.round||0,dose:s.dose,done,learn:!!s.learn,pb:!!s.pb});r.rh=null;
 }
 function pauseRun(){const r=ui.run;if(!r||r.paused)return;r.paused=true;r.pauseAt=Date.now();hush();render();}
 function resumeRun(){const r=ui.run;if(!r||!r.paused)return;const now=Date.now(),d=now-(r.pauseAt||now);
@@ -1678,7 +1772,10 @@ function vPlayer(){
         <div class="row" style="align-items:center"><div style="width:42%;flex:none">${figHTML(s.id,true)}</div>
         <div class="grow stack" style="gap:4px"><h2>${e.n}</h2><span class="dose num">${doseText(e,s.dose)} <span class="small muted" style="font-family:var(--f-body);font-weight:500">${doseUnit(e)}</span></span>
         ${ht?`<span class="small muted">${ht}</span>`:''}
-        ${s.learn?'<span class="tag learning" style="align-self:flex-start">Lernsatz: leichter</span>':''}</div></div>
+        ${s.learn?'<span class="tag learning" style="align-self:flex-start">Lernsatz: leichter</span>':''}
+        ${s.pb?`<span class="tag new" style="align-self:flex-start">${lx('Bestwert-Versuch','Personal-best attempt')}</span>`:''}</div></div>
+        ${s.pb?`<div class="setup"><b>${lx('Bestwert-Versuch:','Personal-best attempt:')}</b> ${lx('so viele saubere Wiederholungen wie möglich, im Takt. Tippen beendet.','as many clean reps as possible, in rhythm. Tap to finish.')}${pbBest(s.id)?' '+lx(`Bisher: ${pbBest(s.id)}.`,`So far: ${pbBest(s.id)}.`):''}
+          <div class="row" style="margin-top:8px"><button class="btn" data-act="pbskip">${lx('Normal trainieren','Train normally')}</button></div></div>`:''}
         <div class="setup"><b>In Position:</b> ${esc(r.setupText||e.setup)}</div></div>
       <div class="row"><button class="btn grow" data-act="plus10">+10 s</button><button class="btn primary grow" data-act="skiprest">Weiter</button></div>${headsetLine()}</div>`;
   }
@@ -1691,6 +1788,14 @@ function vPlayer(){
     <p class="small muted" style="text-align:center">${e.sides?`Seite ${r.side} von 2`:'Sekunden'}</p>
     <p class="cue">${esc(r.cue)}</p>
     <button class="btn primary block big" data-act="done">Fertig</button>${headsetLine()}</div>`;
+  }
+  if(r.rh&&s.pb){const p=r.rh;const b=pbBest(s.id);
+    return `<div class="player">${head}${quit}${paused}${top}
+    <button class="tapzone" data-act="done"><span class="tag new" style="align-self:center">${lx('Bestwert-Versuch','Personal-best attempt')}</span><h1>${e.n}</h1>
+      <div class="stage">${figHTML(s.id,true,'data-sync="1"')}</div>
+      <div class="rh" id="rhph">${pacerWord(p)}</div>
+      <div class="target"><div class="n num" id="rhrep">${p.counted}</div><span class="muted"><span id="rhside">${p.sides?`Seite ${p.side} von 2`:''}</span>${p.sides?' · ':''}${b?lx(`Bestwert bisher: ${b}`,`Best so far: ${b}`):lx('Erster Bestwert','First personal best')}</span></div>
+      <span class="taphint">${lx('Irgendwo tippen, wenn es nicht mehr sauber geht. Die App zählt mit.','Tap anywhere when you can’t keep clean form. The app is counting.')}</span></button>${headsetLine()}</div>`;
   }
   if(r.rh){const p=r.rh;
     return `<div class="player">${head}${quit}${paused}${top}
@@ -1759,7 +1864,8 @@ function applyFeedback(){
   const fb=ui.fb;const msgs=[];
   const lg=fb.log||[];
   const items=fb.ids.map(id=>{const it=ui.plan.items.find(i=>i.id===id);const L=lg.filter(x=>x.id===id);
-    return {id,sets:it?it.sets:1,dose:it?it.dose:EX[id].start,hold:it?it.hold:0,setsDone:L.length,done:L.reduce((a,x)=>a+x.done,0),learnSets:L.filter(x=>x.learn).length,...fb.items[id]};});
+    const P=L.filter(x=>x.pb);
+    return {id,sets:it?it.sets:1,dose:it?it.dose:EX[id].start,hold:it?it.hold:0,setsDone:L.length,done:L.reduce((a,x)=>a+x.done,0),learnSets:L.filter(x=>x.learn).length,pbDone:P.length?Math.max(...P.map(x=>x.done)):null,...fb.items[id]};});
   if(ui.plan.warmup)items.unshift({id:ui.plan.warmup,sets:1,dose:EX[ui.plan.warmup].start,rating:'ok'});
   items.forEach(it=>{
     const e=EX[it.id];if(e.p==='mobility')return;
@@ -1777,19 +1883,29 @@ function applyFeedback(){
       else{note=`Maximum erreicht. Die nächste Stufe (${EX[nx].n}) braucht: ${(EX[nx].eq||[]).map(q=>EQN[q]).join(', ')||'grünes Licht bei deinen Beschwerden'}.`;if((EX[nx].eq||[]).includes('kb'))state.flags.needKb=true;}
     }
     if(ch&&lv>0&&it.rating==='fail'&&dose<e.start*.7){state.levels[e.p]=lv-1;note=`Nächstes Mal wieder ${EX[ch[lv-1]].n}, bis die Kraft da ist.`;}
+    let pbNote='';
+    if(it.pbDone!=null&&it.pbDone>0){state.pb=state.pb||{};state.pbLast=state.pbLast||{};state.pbLast[it.id]=Date.now();
+      const prevB=pbBest(it.id),n=it.pbDone;
+      if(!prevB||n>prevB){state.pb[it.id]={best:n,ts:Date.now()};addEvent('pb','',it.id,n);
+        pbNote=prevB?lx(`Neuer Bestwert: ${n} (vorher ${prevB}).`,`New personal best: ${n} (before ${prevB}).`):lx(`Erster Bestwert: ${n}.`,`First personal best: ${n}.`);kind='good';}
+      else pbNote=lx(`Bestwert-Versuch: ${n} (Bestwert ${prevB}).`,`Best attempt: ${n} (best ${prevB}).`);
+      const target=Math.min(e.max,Math.round(n*.65));if(!it.pain&&target>patch.dose){patch.dose=target;pbNote+=' '+lx(`Trainingsmenge steigt auf ${target}.`,`Training volume rises to ${target}.`);}}
+    else if(it.pbDone===0){state.pbLast=state.pbLast||{};state.pbLast[it.id]=Date.now();}
     if(e.hold&&hold>oldHold)addEvent('hold',`${e.n} hält jetzt ${hold} s`,it.id,hold);
     if(status==='known'&&st.status!=='known')addEvent('known',`${e.n} sitzt jetzt sicher`,it.id);
     setEx(it.id,patch);
     let dtext=patch.dose!==old?`${doseText(e,old)} → ${doseText(e,patch.dose)}${e.u==='sec'?'':' Wdh.'}`:`bleibt bei ${doseText(e,old)}${e.u==='sec'?'':' Wdh.'}`;
     if(e.hold&&hold!==oldHold)dtext+=` · Halten ${oldHold} → ${hold} s`;
     const ctext=it.clarity?(status==='known'?' Bewegung sitzt: gilt jetzt als sicher.':it.clarity==='clear'?' Noch einmal klar, dann gilt sie als sicher.':' Einweisung kommt beim nächsten Mal wieder.'):'';
-    msgs.push({kind,title:e.n,line:dtext,note:(note+ctext).trim()});
+    msgs.push({kind,title:e.n,line:dtext,note:(pbNote+' '+note+ctext).trim()});
   });
-  const t=Date.now();
+  const t=Date.now();const wBefore=weekStats();
   state.sessions.push({id:uid(),ts:t,date:new Date(t).toISOString(),min:fb.min,rpe:fb.rpe,
     tempo:state.rhythm?(state.tempo||'normal'):'frei',
     items:items.map(({id,sets,dose,hold,setsDone,done,learnSets,rating,form,pain,clarity})=>({id,sets,dose,hold,setsDone,done,learnSets,rating,form,pain,clarity}))});
   if(fb.rpe>=9)msgs.push({kind:'warn',title:'Sehr anstrengend',line:'Gesamt 9–10 von 10',note:'Wenn das zweimal in Folge passiert, wird das nächste Training etwas leichter.'});
+  const wAfter=weekStats();ui.weekGoal=wBefore.n<wAfter.freq&&wAfter.n>=wAfter.freq;
+  if(ui.weekGoal&&(state.measureEvery||'std')!=='0'){const tm=new Date(Date.now()+DAY);state.flags.measureTomorrow=tm.toDateString();}
   save();ui.summary=msgs;ui.plan=null;go('summary');
 }
 function vSummary(){
@@ -1797,6 +1913,8 @@ function vSummary(){
   return `<header class="stack" style="gap:6px"><span class="eyebrow">Gespeichert</span><h1>Das ändert sich beim nächsten Mal</h1></header>
   <section class="card"><div>${ui.summary.map(m=>`<div class="change"><span class="dot" style="background:${col[m.kind]}"></span>
     <div class="stack" style="gap:2px"><div><b>${esc(m.title)}</b> <span class="num muted">${esc(m.line)}</span></div>${m.note?`<p class="small">${esc(m.note)}</p>`:''}</div></div>`).join('')}</div></section>
+  ${ui.weekGoal?`<section class="card" style="border-color:var(--good)"><h3>${lx('Wochenziel geschafft!','Weekly goal reached!')}</h3>
+    <p class="small">${(state.measureEvery||'std')!=='0'?lx('Morgen früh wäre ein guter Moment zum Messen. Die App erinnert dich, wenn du sie morgens öffnest.','Tomorrow morning would be a good moment to measure. The app reminds you when you open it in the morning.'):lx('Stark, weiter so.','Great, keep it up.')}</p></section>`:''}
   ${backupDue()?`<section class="card" style="border-color:var(--accent)"><h3>Jetzt sichern?</h3>
     <p class="small muted">${state.lastBackup?`Deine letzte Sicherung ist ${Math.floor((Date.now()-new Date(state.lastBackup).getTime())/DAY)} Tage alt.`:'Du hast noch keine Sicherung.'} Ein Tipp, dann im Teilen-Menü „In Dateien sichern“ wählen.</p>
     <button class="btn primary" data-act="backup">Sicherung erstellen</button>${ui.dataMsg?`<p class="small" style="color:var(--good)">${esc(ui.dataMsg)}</p>`:''}</section>`:''}
@@ -1823,8 +1941,9 @@ function vProgress(){
     <p class="small muted">Wochen zurück ab heute. Ziel: ${freq} Trainings pro Woche, egal an welchen Tagen.</p></section>
   <section class="card"><div class="row between"><h3>Körperwerte</h3>${ui.measure?'':'<button class="btn ghost small" data-act="measure">Neu messen</button>'}</div>
     ${ui.measure?`<div class="grid2">
-      <div class="field"><label for="m-weight">Gewicht (kg)</label><input type="number" inputmode="decimal" step="0.1" id="m-weight" value="${last&&last.weight!=null?last.weight:''}"></div>
-      <div class="field"><label for="m-waist">Bauchumfang (cm)</label><input type="number" inputmode="decimal" step="0.5" id="m-waist" value="${last&&last.waist!=null?last.waist:''}"></div></div>
+      <div class="field"><label for="m-weight">Gewicht (kg)</label><input type="number" inputmode="decimal" step="0.1" id="m-weight" value="" placeholder="${lastVal('weight')??''}"></div>
+      <div class="field"><label for="m-waist">Bauchumfang (cm)</label><input type="number" inputmode="decimal" step="0.5" id="m-waist" value="" placeholder="${lastVal('waist')??''}"></div></div>
+      <p class="small muted">${lx('Grau steht der letzte Wert. Lass ein Feld leer, wenn du es heute nicht gemessen hast.','The last value is shown in grey. Leave a field empty if you didn’t measure it today.')}</p>
       <details><summary>So misst du richtig</summary><p>Morgens, vor dem Frühstück, Maßband auf Höhe des Bauchnabels, normal ausatmen.</p></details>
       <div class="row"><button class="btn grow" data-act="measureno">Abbrechen</button><button class="btn primary grow" data-act="measuresave">Speichern</button></div>`
     :last?`<table class="res"><tr><td class="v num">${last.weight!=null?String(last.weight).replace('.',',')+' kg':'–'}</td><td>Gewicht${delta('weight','kg')}</td></tr>
@@ -1835,7 +1954,8 @@ function vProgress(){
   <section class="card"><div class="row between"><h3>Einstufung</h3><button class="btn ghost small" data-act="teststart">${lastTest?'Wiederholen':'Test machen'}</button></div>
     ${lastTest?(state.tests.length>=2?`<p class="small muted">Letzter Test vom ${new Date(lastTest.date).toLocaleDateString(LOC())}, verglichen mit dem davor</p>${compareHTML(compareTests(state.tests[state.tests.length-2],lastTest))}`
       :`<p class="small muted">Vom ${new Date(lastTest.date).toLocaleDateString(LOC())}</p><table class="res">${testRows(lastTest.results)}</table>`)
-      :'<p class="small muted">Noch kein Test. 10 Minuten, danach passt der Plan genauer zu dir.</p>'}</section>
+      :'<p class="small muted">Noch kein Test. 10 Minuten, danach passt der Plan genauer zu dir.</p>'}
+    ${lastTest?`<h3 style="margin-top:6px">${lx('Einordnung','Rating')}</h3>${ratingHTML(lastTest.results)}`:''}</section>
   <section class="card"><h3>Balance, letzte 7 Tage</h3>${balanceHTML(setsByPattern(since(7)))}</section>
   <section class="card"><h3>Deine Übungen</h3>
     ${tracked.length?`<div>${tracked.map(id=>{const e=EX[id],st=exState(id);
@@ -1843,7 +1963,7 @@ function vProgress(){
       const ht=holdText(e,holdOf(id));
       return `<button class="plan-row" data-act="detail" data-v="${id}"><div class="thumb">${figHTML(id,false)}</div>
         <div class="grow stack" style="gap:2px"><div class="row" style="gap:8px;flex-wrap:wrap"><b>${e.n}</b>${statusTag(st.status)}</div>
-        <span class="small muted num">${hist.length?`Start: ${doseText(e,firstD)} · ${hist.length}× trainiert`:'noch nicht trainiert'}</span></div>
+        <span class="small muted num">${hist.length?`Start: ${doseText(e,firstD)} · ${hist.length}× trainiert`:'noch nicht trainiert'}${pbBest(id)?' · '+lx(`Bestwert ${pbBest(id)}`,`best ${pbBest(id)}`):''}</span></div>
         <div style="text-align:right"><div class="dose num">${doseText(e,st.dose)}</div>${ht?`<div class="hold">${ht}</div>`:''}</div></button>`;}).join('')}</div>`
       :'<p class="muted">Nach deinem ersten Training erscheinen hier deine Übungen mit Fortschritt.</p>'}
   </section>
@@ -2100,6 +2220,13 @@ document.addEventListener('click',ev=>{
       commitMeasure({weight:w===''?null:+w.replace(',','.'),waist:c===''?null:+c.replace(',','.')});ui.tdMeasureDone=true;save();render();},
     /* Messen */
     measure(){ui.measure=true;render();},
+    mcskip(){state.flags.measureSkip=todayStr();save();render();},
+    mcsave(){const num=id=>{const x=document.getElementById(id).value.trim();return x===''?null:+x.replace(',','.');};
+      const w=num('mc-weight'),c=num('mc-waist');if(w==null&&c==null){state.flags.measureSkip=todayStr();}else{commitMeasure({weight:w,waist:c});ui.mcSaved=true;}
+      if(state.flags.measureTomorrow===todayStr())delete state.flags.measureTomorrow;save();render();},
+    measureevery(){state.measureEvery=v;save();render();},
+    sex(){if(view==='onboard')bindInputs();state.body.sex=v==='x'?null:v;save();render();},
+    pbskip(){const r=ui.run;if(r){cur().pb=false;say(lx('Okay, normaler Satz.','Okay, a normal set.'),{interrupt:true});render();}},
     measureno(){ui.measure=false;render();},
     measuresave(){const w=document.getElementById('m-weight').value.trim(),c=document.getElementById('m-waist').value.trim();
       commitMeasure({weight:w===''?null:+w.replace(',','.'),waist:c===''?null:+c.replace(',','.')});save();ui.measure=false;render();}
@@ -2127,12 +2254,19 @@ render();requestAnimationFrame(frame);
 /* ---------- Installierbare App ---------- */
 try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persisted().then(p=>p?p:navigator.storage.persist()).then(p=>{ui.persisted=p;if(view==='progress')render();}).catch(()=>{});}}catch(e){}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  /* Updates: kurz nach dem Öffnen (oder Zurückholen) der App automatisch einspielen,
+     außer während Training, Test, Einweisung, ungespeichertem Feedback oder Einstieg. Sonst Hinweis „Neu laden“. */
+  let openedAt=Date.now();
+  const busyView=()=>['player','test','brief','feedback','onboard'].includes(view)||!!ui.run||!!ui.test;
+  const show=w=>{ui.waiting=w;
+    if(Date.now()-openedAt<20000&&!busyView()){w.postMessage({type:'SKIP_WAITING'});return;}
+    render();};
   navigator.serviceWorker.register('sw.js').then(reg=>{
-    const show=w=>{ui.waiting=w;render();};
     if(reg.waiting&&navigator.serviceWorker.controller)show(reg.waiting);
     reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;
       w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)show(w);});});
-    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});});
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){openedAt=Date.now();
+      if(reg.waiting&&navigator.serviceWorker.controller)show(reg.waiting);reg.update().catch(()=>{});}});
   }).catch(()=>{});
   let reloading=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload();});

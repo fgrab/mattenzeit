@@ -570,6 +570,30 @@ exact: {
 },
 rx: [
 [
+"^Seite (\\d+) von (\\d+)$",
+"Side $1 of $2"
+],
+[
+"^Start: (.+)$",
+"Start: $1"
+],
+[
+"^(\\d+)× trainiert$",
+"trained $1×"
+],
+[
+"^Vorbeuge: (.+)$",
+"Forward bend: $1"
+],
+[
+"^· hold \\d+ s (at the top|at the bottom|at the back|out wide)$",
+"$&"
+],
+[
+"^best \\d+$",
+"$&"
+],
+[
 "^hold \\d+ s (at the top|at the bottom|at the back|out wide)\\.$",
 "$&"
 ],
