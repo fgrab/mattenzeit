@@ -23,6 +23,9 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 - ✅ **Schwerere Testvarianten für Sportliche (20):** einbeinige Glute Bridge (neue Übung, auch als Trainingsstufe), Seitstütz statt Unterarmstütz; wird angeboten, wenn die Obergrenze erreicht wurde
 - ✅ **Englisch als zweite Sprache (19):** Texte in eine Übersetzungstabelle, Sprache automatisch nach Handy-Einstellung plus Umschalter, Sprachausgabe und Zahlwörter je Sprache, alle 20 Übungen inkl. Körper-Checkliste übersetzen
 
+### Nächste Version 4.3 (geplant)
+- **Updates beim Öffnen automatisch einspielen (21):** bereitliegende neue Version direkt beim Start laden; nur während Training oder Test weiterhin der Hinweis „Neu laden“
+
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |
 |---|---|---|---|---|
@@ -376,4 +379,19 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 - Glute Bridge → **einbeinige Glute Bridge**: neue Übung mit Figur, Takt, Körper-Checkliste; im Training als nächste Stufe nach der normalen Bridge
 - Unterarmstütz → **Seitstütz** (gibt es schon)
 - Im Vergleich: Wechsel der Variante als „Aufstieg“ kennzeichnen, nicht als Rückschritt
+
+---
+
+## 21. Updates kommen nicht sofort an
+**Status:** für 4.3 geplant
+
+**Beobachtung:** Beim Bruder (englisches iPhone) war nach dem Update noch alles deutsch, angezeigt wurde Version 4.2a.
+
+**Ursachen**
+1. Die Veröffentlichung von 4.2 auf GitHub Pages ist am 29.11. mit „Connect Timeout“ fehlgeschlagen (Störung bei GitHub), die Wiederholung hing in der Warteschlange. Normal dauert eine Veröffentlichung unter einer Minute.
+2. Grundsätzlich: Die App speichert sich für den Offline-Betrieb selbst. Nach einem Update startet beim ersten Öffnen noch die alte Version, die neue erst nach „Neu laden“.
+
+**Maßnahmen**
+- Nach jedem Push prüfen, ob die Pages-Veröffentlichung erfolgreich war (nicht nur das Hochladen ins Repository)
+- 4.3: Bereitliegendes Update beim Start der App automatisch einspielen (kurzer Neuladevorgang direkt beim Öffnen); nur wenn ein Training oder Test läuft, weiterhin der Hinweis zum späteren Neuladen
 
