@@ -411,4 +411,5 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 - Bonus: Nach geschafftem Wochenziel in der Zusammenfassung „Wochenziel geschafft! Morgen früh wäre ein guter Moment zum Messen.“ Am nächsten Morgen erscheint die Karte, auch wenn der Rhythmus noch nicht ganz fällig ist
 - Einstellung „Erinnerung ans Messen“: wöchentlich / alle 2 Wochen / aus
 - Grenze: Als Web-App keine Mitteilung von sich aus; die Karte erscheint nur, wenn die App morgens geöffnet wird
+- Fehler beheben: Beim „Neu messen“ sind die Felder mit den letzten Werten vorausgefüllt. Wer nur ein Feld ändert, speichert den alten Wert des anderen als heutige Messung mit. Künftig leere Felder, letzter Wert nur als grauer Platzhalter
 
