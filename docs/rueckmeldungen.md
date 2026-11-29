@@ -24,6 +24,7 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 - ✅ **Englisch als zweite Sprache (19):** Texte in eine Übersetzungstabelle, Sprache automatisch nach Handy-Einstellung plus Umschalter, Sprachausgabe und Zahlwörter je Sprache, alle 20 Übungen inkl. Körper-Checkliste übersetzen
 
 ### Nächste Version 4.3 (geplant)
+- **Mess-Rhythmus mit Morgen-Erinnerung (22):** Gewicht wöchentlich, Bauchumfang alle 2 Wochen; Karte „Heute früh messen?“ nur morgens; nach geschafftem Wochenziel Hinweis auf Messung am nächsten Morgen; einstellbar
 - **Updates beim Öffnen automatisch einspielen (21):** bereitliegende neue Version direkt beim Start laden; nur während Training oder Test weiterhin der Hinweis „Neu laden“
 
 ### Offen, aufsteigend nach Aufwand
@@ -394,4 +395,20 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 **Maßnahmen**
 - Nach jedem Push prüfen, ob die Pages-Veröffentlichung erfolgreich war (nicht nur das Hochladen ins Repository)
 - 4.3: Bereitliegendes Update beim Start der App automatisch einspielen (kurzer Neuladevorgang direkt beim Öffnen); nur wenn ein Training oder Test läuft, weiterhin der Hinweis zum späteren Neuladen
+
+---
+
+## 22. Mess-Rhythmus für Körperwerte
+**Status:** für 4.3 geplant
+
+**Stand heute:** Kein Rhythmus. Gefragt wird nur nach dem Einstufungstest (wenn die letzte Messung älter als 3 Wochen ist), sonst „Neu messen“ im Verlauf.
+
+**Idee:** Nach geschafftem Wochenziel am nächsten Morgen messen, wenn man auf Fortschritt hofft. Ergänzt um einen festen Rhythmus, damit die Daten nicht verzerrt sind (nur gute Wochen gemessen) und Gewichtsschwankungen von Tag zu Tag ausgeglichen werden.
+
+**Umsetzung**
+- Fester Rhythmus: **Gewicht wöchentlich** (daraus der Trend), **Bauchumfang alle 2 Wochen**
+- Erinnerung als Karte „Heute früh messen?“ auf dem Startbildschirm, **nur morgens (ca. 5–11 Uhr)**, Eingabefelder direkt in der Karte; verschwindet danach wieder
+- Bonus: Nach geschafftem Wochenziel in der Zusammenfassung „Wochenziel geschafft! Morgen früh wäre ein guter Moment zum Messen.“ Am nächsten Morgen erscheint die Karte, auch wenn der Rhythmus noch nicht ganz fällig ist
+- Einstellung „Erinnerung ans Messen“: wöchentlich / alle 2 Wochen / aus
+- Grenze: Als Web-App keine Mitteilung von sich aus; die Karte erscheint nur, wenn die App morgens geöffnet wird
 
