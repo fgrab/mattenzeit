@@ -29,6 +29,11 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 - ✅ **Fitness-Einordnung der Testergebnisse (11):** vier Stufen pro Test, Stärke/ausbaufähig, freiwillige Angabe zum Geschlecht, Takt-Tests grob eingeordnet
 - ✅ **Updates beim Öffnen automatisch einspielen (21):** bereitliegende neue Version direkt beim Start laden; nur während Training oder Test weiterhin der Hinweis „Neu laden“
 
+### Nächste Version 4.4 (geplant)
+- **Ansagen ohne Taktbruch (23):** Bewegungswort zuerst, Ansage direkt dahinter ohne Extra-Pause („Runter, Halbzeit“, „Runter, die letzte“); bei „Zügig“ verkürzt
+- **Verlauf mit Erfolgen (24):** oben „Deine Erfolge“ als Kacheln, Übungen mit Verlaufskurve und Bestwert, Sachliches nach unten; erst Entwürfe
+- **Kalorien grob schätzen (25):** Intensitätsfaktor (aus Gesamt-Anstrengung) × Gewicht × Dauer, „ca. … kcal“ in der Zusammenfassung und als Wochensumme, als Schätzung gekennzeichnet
+
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |
 |---|---|---|---|---|
@@ -431,4 +436,33 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 - Einstellung „Erinnerung ans Messen“: wöchentlich / alle 2 Wochen / aus
 - Grenze: Als Web-App keine Mitteilung von sich aus; die Karte erscheint nur, wenn die App morgens geöffnet wird
 - Fehler beheben: Beim „Neu messen“ sind die Felder mit den letzten Werten vorausgefüllt. Wer nur ein Feld ändert, speichert den alten Wert des anderen als heutige Messung mit. Künftig leere Felder, letzter Wert nur als grauer Platzhalter
+
+---
+
+## 23. Halbzeit-Ansage bringt den Takt durcheinander
+**Status:** für 4.4 geplant
+
+- Seit 4.1 kommt „Halbzeit“ / „Noch eine“ in einer verlängerten Pause (1,4 s statt 0,4 s) zwischen zwei Wiederholungen; das „Runter“ ist pünktlich, aber die Pause davor länger, man kommt aus dem Takt
+- Neu: Pause bleibt normal, das Bewegungswort kommt pünktlich zuerst, die Ansage hängt sich direkt an: „Runter, Halbzeit“, „Runter, die letzte“
+- Bei Tempo „Zügig“ (kurze Abwärtsphase) verkürzt: „Runter, halb“, „Runter, letzte“
+
+---
+
+## 24. Verlauf mit Highlight-Gefühl
+**Status:** für 4.4 geplant, Entwürfe auf der Design-Leinwand
+
+- Beobachtung: Startbildschirm-Kacheln motivieren, der Verlauf wirkt eher wie eine Datensammlung
+- Idee: oben „Deine Erfolge“ (Bestwerte, Aufstiege, Wochen in Folge, Bauchumfang seit Start, Testvergleich), darunter Übungen mit Verlaufskurve und Bestwert, unten Sachliches (Minuten pro Woche, Balance, Profil, Daten)
+- Vorgehen: Entwürfe zum Vergleichen, dann umsetzen
+
+---
+
+## 25. Kalorien grob schätzen
+**Status:** für 4.4 geplant
+
+- Formel: Kalorien = Intensitätsfaktor (MET) × Körpergewicht (kg) × Dauer (h); Faktoren nach dem „Compendium of Physical Activities“
+- Intensität aus der Gesamt-Anstrengung im Feedback: locker ca. 3,5 … am Limit ca. 8
+- Gewicht aus der letzten Messung; ohne Messung ein Standardwert, dann deutlich als grob gekennzeichnet
+- Anzeige: „ca. 100 kcal“ in der Zusammenfassung, Wochensumme im Verlauf; Hinweis „Schätzung, kann 30–50 % abweichen“
+- Später genauer mit Apple Watch (native App)
 
