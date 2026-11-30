@@ -31,7 +31,7 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 
 ### Nächste Version 4.4 (geplant)
 - **Ansagen ohne Taktbruch (23):** Bewegungswort zuerst, Ansage direkt dahinter ohne Extra-Pause („Runter, Halbzeit“, „Runter, die letzte“); bei „Zügig“ verkürzt
-- **Verlauf mit Erfolgen (24):** oben „Deine Erfolge“ als Kacheln, Übungen mit Verlaufskurve und Bestwert, Sachliches nach unten; erst Entwürfe
+- **Verlauf mit Erfolgen (24):** nach Entwurf A („Erfolge oben“), Zeitleiste „Meilensteine“ aus Entwurf B unter „Mehr“; alle Kacheln (Verlauf und Startbildschirm) öffnen eine Detailansicht mit Verlauf
 - **Kalorien grob schätzen (25):** Intensitätsfaktor (aus Gesamt-Anstrengung) × Gewicht × Dauer, „ca. … kcal“ in der Zusammenfassung und als Wochensumme, als Schätzung gekennzeichnet
 
 ### Offen, aufsteigend nach Aufwand
@@ -449,11 +449,23 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 ---
 
 ## 24. Verlauf mit Highlight-Gefühl
-**Status:** für 4.4 geplant, Entwürfe auf der Design-Leinwand
+**Status:** für 4.4 geplant, Entwurf A gewählt (30.11.)
 
 - Beobachtung: Startbildschirm-Kacheln motivieren, der Verlauf wirkt eher wie eine Datensammlung
 - Idee: oben „Deine Erfolge“ (Bestwerte, Aufstiege, Wochen in Folge, Bauchumfang seit Start, Testvergleich), darunter Übungen mit Verlaufskurve und Bestwert, unten Sachliches (Minuten pro Woche, Balance, Profil, Daten)
 - Vorgehen: Entwürfe zum Vergleichen, dann umsetzen
+
+
+**Entschieden (30.11.)**
+- Verlauf nach Entwurf A: große Kachel für das jüngste Highlight, vier kleine Kacheln (Wochen in Folge, Bauchumfang, Aufstieg, Kalorien), Einordnung als Schilder, Übungen mit Kurve und Bestwert, Sachliches unter „Mehr“
+- Unter „Mehr“ zusätzlich die Zeitleiste „Meilensteine“ aus Entwurf B
+- **Detailansichten:** Jede Kachel (Verlauf und Startbildschirm) ist antippbar:
+  - Bauchumfang: Linie über alle Messungen, Differenz, Taille-zu-Größe
+  - Gewicht: geglättete Trendlinie; ob Einzelwerte blass dazukommen, noch offen
+  - Kalorien: Wochenbalken der letzten 8 Wochen, als Schätzung markiert
+  - Übung/Bestwert: Trainingsmenge über die Zeit, Bestwerte als Sternchen, Testergebnisse als Punkte
+  - Wochen in Folge: Wochenübersicht, welche Wochen das Ziel erreicht haben
+  - Aufstieg: Stufen der Übungskette mit Datum
 
 ---
 
