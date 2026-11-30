@@ -29,10 +29,10 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 - ✅ **Fitness-Einordnung der Testergebnisse (11):** vier Stufen pro Test, Stärke/ausbaufähig, freiwillige Angabe zum Geschlecht, Takt-Tests grob eingeordnet
 - ✅ **Updates beim Öffnen automatisch einspielen (21):** bereitliegende neue Version direkt beim Start laden; nur während Training oder Test weiterhin der Hinweis „Neu laden“
 
-### Nächste Version 4.4 (geplant)
-- **Ansagen ohne Taktbruch (23):** Bewegungswort zuerst, Ansage direkt dahinter ohne Extra-Pause („Runter, Halbzeit“, „Runter, die letzte“); bei „Zügig“ verkürzt
-- **Verlauf mit Erfolgen (24):** nach Entwurf A („Erfolge oben“), Zeitleiste „Meilensteine“ aus Entwurf B unter „Mehr“; alle Kacheln (Verlauf und Startbildschirm) öffnen eine Detailansicht mit Verlauf
-- **Kalorien grob schätzen (25):** Intensitätsfaktor (aus Gesamt-Anstrengung) × Gewicht × Dauer, „ca. … kcal“ in der Zusammenfassung und als Wochensumme, als Schätzung gekennzeichnet
+### Version 4.4 ✅ umgesetzt
+- ✅ **Ansagen ohne Taktbruch (23):** Bewegungswort zuerst, Ansage direkt dahinter ohne Extra-Pause („Runter, Halbzeit“, „Runter, die letzte“); bei „Zügig“ verkürzt
+- ✅ **Verlauf mit Erfolgen (24):** nach Entwurf A („Erfolge oben“), Zeitleiste „Meilensteine“ aus Entwurf B unter „Mehr“; alle Kacheln (Verlauf und Startbildschirm) öffnen eine Detailansicht mit Verlauf
+- ✅ **Kalorien grob schätzen (25):** Intensitätsfaktor (aus Gesamt-Anstrengung) × Gewicht × Dauer, „ca. … kcal“ in der Zusammenfassung und als Wochensumme, als Schätzung gekennzeichnet
 
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |
@@ -45,6 +45,7 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 | 6 | Sprachbefehle, Apple Health, Apple Watch, iCloud-Sync (5, 7) | L | hoch | Nur mit nativer iOS-App sinnvoll |
 
 ### Erledigt
+- **Version 4.4:** „Halbzeit“/„die letzte“ direkt an das Bewegungswort gehängt, keine längere Pause mehr (23); neuer Verlauf mit „Deine Erfolge“, Übungen mit Kurve, „Mehr“ inkl. Meilensteinen, Detailansichten mit Diagrammen für Körperwerte (Gewicht als Trendlinie plus Einzelwerte), Wochen/Kalorien, Tests, Stufen und jede Übung, auch vom Startbildschirm aus (24); Kalorien grob geschätzt in Zusammenfassung und Verlauf (25)
 - **Version 4.3:** Updates werden beim Öffnen automatisch eingespielt (21); Mess-Rhythmus mit Morgen-Karte, Hinweis nach geschafftem Wochenziel, keine vorausgefüllten Messfelder mehr, Messungen am selben Tag werden zusammengeführt (22); Bestwerte im Alltag (13); Fitness-Einordnung der Testergebnisse mit freiwilliger Angabe zum Geschlecht (11)
 - **Version 4.2:** Englisch als zweite Sprache (automatisch nach Handy-Sprache, Umschalter in den Einstellungen; Oberfläche, Ansagen, alle Übungen inkl. Körper-Checkliste und Tests) (19); Test-Obergrenzen und schwerere Varianten, neue Übung einbeinige Glute Bridge (20)
 - **Version 4.1:** Ton beim Start freigegeben, Wiedergabe-Modus gegen den Stummschalter, „Ton testen“ in den Einstellungen (18.1); Pause-Knopf in jeder Phase, automatische Pause beim Verlassen der App (18.2); Halten bis 3 s ohne Zählen (18.3); „Halbzeit“ und „Noch eine“ zwischen den Wiederholungen statt vor dem „Runter“ (18.4); Ausfallschritt mit eigenem Takt für den Schritt (18.5)
@@ -440,7 +441,7 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 ---
 
 ## 23. Halbzeit-Ansage bringt den Takt durcheinander
-**Status:** für 4.4 geplant
+**Status:** umgesetzt in 4.4
 
 - Seit 4.1 kommt „Halbzeit“ / „Noch eine“ in einer verlängerten Pause (1,4 s statt 0,4 s) zwischen zwei Wiederholungen; das „Runter“ ist pünktlich, aber die Pause davor länger, man kommt aus dem Takt
 - Neu: Pause bleibt normal, das Bewegungswort kommt pünktlich zuerst, die Ansage hängt sich direkt an: „Runter, Halbzeit“, „Runter, die letzte“
@@ -449,7 +450,7 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 ---
 
 ## 24. Verlauf mit Highlight-Gefühl
-**Status:** für 4.4 geplant, Entwurf A gewählt (30.11.)
+**Status:** umgesetzt in 4.4
 
 - Beobachtung: Startbildschirm-Kacheln motivieren, der Verlauf wirkt eher wie eine Datensammlung
 - Idee: oben „Deine Erfolge“ (Bestwerte, Aufstiege, Wochen in Folge, Bauchumfang seit Start, Testvergleich), darunter Übungen mit Verlaufskurve und Bestwert, unten Sachliches (Minuten pro Woche, Balance, Profil, Daten)
@@ -470,7 +471,7 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 ---
 
 ## 25. Kalorien grob schätzen
-**Status:** für 4.4 geplant
+**Status:** umgesetzt in 4.4
 
 - Formel: Kalorien = Intensitätsfaktor (MET) × Körpergewicht (kg) × Dauer (h); Faktoren nach dem „Compendium of Physical Activities“
 - Intensität aus der Gesamt-Anstrengung im Feedback: locker ca. 3,5 … am Limit ca. 8

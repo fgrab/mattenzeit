@@ -570,6 +570,22 @@ exact: {
 },
 rx: [
 [
+"^\\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December)$",
+"$&"
+],
+[
+"^(approx\\. )?\\d+ kcal$",
+"$&"
+],
+[
+"^New best: .+ \\d+$",
+"$&"
+],
+[
+"^Einstufungstest gemacht$",
+"Took the fitness test"
+],
+[
 "^Seite (\\d+) von (\\d+)$",
 "Side $1 of $2"
 ],
