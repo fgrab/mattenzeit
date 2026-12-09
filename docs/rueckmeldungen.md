@@ -34,6 +34,10 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 - ✅ **Verlauf mit Erfolgen (24):** nach Entwurf A („Erfolge oben“), Zeitleiste „Meilensteine“ aus Entwurf B unter „Mehr“; alle Kacheln (Verlauf und Startbildschirm) öffnen eine Detailansicht mit Verlauf
 - ✅ **Kalorien grob schätzen (25):** Intensitätsfaktor (aus Gesamt-Anstrengung) × Gewicht × Dauer, „ca. … kcal“ in der Zusammenfassung und als Wochensumme, als Schätzung gekennzeichnet
 
+### Nächste Version 4.5 (geplant)
+- **Absteigende Sätze je nach Rundenzahl (26):** z. B. 20 – 18 bei 2 Runden, 20 – 17 – 15 bei 3 Runden; Ansage „Runde 3, etwas weniger“; Feedback bezieht sich auf die erste Runde
+- **Bestwert-Versuch immer in Runde 2 (27):** vergleichbare Bedingungen; bei 3 Runden danach für diese Übung leichte Runde 3 (ca. halbe Menge); bei nur 1 Runde kein Versuch
+
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |
 |---|---|---|---|---|
@@ -478,4 +482,31 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 - Gewicht aus der letzten Messung; ohne Messung ein Standardwert, dann deutlich als grob gekennzeichnet
 - Anzeige: „ca. 100 kcal“ in der Zusammenfassung, Wochensumme im Verlauf; Hinweis „Schätzung, kann 30–50 % abweichen“
 - Später genauer mit Apple Watch (native App)
+
+---
+
+## 26. Gleiche Satzmenge in jeder Runde
+**Status:** für 4.5 geplant
+
+**Beobachtung:** Beim langen Training (25 Min., 3 Runden) wird die dritte Runde sehr hart. Die Satzmenge wird über das Feedback auf mittlere Trainings (2 Runden) eingestellt, die Trainingslänge ändert nur die Rundenzahl, nicht die Menge pro Satz. Nebeneffekt: „Zu schwer“ nach einem langen Training senkt die Menge auch für mittlere Trainings.
+
+**Übliche Konzepte:** mehr Sätze mit weniger pro Satz; absteigende Sätze; Wiederholungen in Reserve; zeitbasierte Intervalle.
+
+**Umsetzung: absteigende Sätze**
+- Gelernte Satzmenge = Runde 1; spätere Runden abgestuft, Startwerte ca. 100 / 88 / 75 %
+- Beispiel bei 20: 1 Runde 20; 2 Runden 20 – 18; 3 Runden 20 – 17 – 15
+- Zeitübungen genauso (z. B. 45 – 40 – 35 s)
+- Ansage in der Pause: „Runde 3, etwas weniger: 15 Wiederholungen“
+- Feedback und Steigerung beziehen sich auf die Menge der ersten Runde, damit lange Trainings die mittleren nicht ungewollt beeinflussen
+- Prozente nach Erfahrung nachjustieren
+
+---
+
+## 27. Position des Bestwert-Versuchs
+**Status:** für 4.5 geplant
+
+- Heute: immer im letzten Satz, beim 25-Minuten-Training also in Runde 3, wenn man am erschöpftesten ist; Bestwerte aus 15- und 25-Minuten-Trainings sind dadurch nicht vergleichbar
+- Neu: **immer in Runde 2** (eine Runde aufgewärmt, noch nicht ausgelaugt)
+- Bei 3 Runden: Runde 3 für diese Übung danach leicht (ca. halbe Menge) als Ausklingen
+- Bei nur 1 Runde (7 Min. oder Tagesform „müde“): kein Bestwert-Versuch
 
