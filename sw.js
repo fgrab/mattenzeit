@@ -1,6 +1,6 @@
 /* Mattenzeit Service Worker: hält die App offline verfügbar.
    Bei jeder neuen Version VERSION erhöhen, dann erscheint in der App „Neue Version verfügbar“. */
-const VERSION = '4.5';
+const VERSION = '4.6';
 const CACHE = 'mattenzeit-' + VERSION;
 const ASSETS = [
   './',
