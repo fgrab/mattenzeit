@@ -570,6 +570,10 @@ exact: {
 },
 rx: [
 [
+"^[\\d★ –]+( s)?( – [\\d★]+( s)?)*( reps| seconds)?( per side)?(, hold \\d+ s (at the top|at the bottom|at the back|out wide))?$",
+"$&"
+],
+[
 "^\\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December)$",
 "$&"
 ],

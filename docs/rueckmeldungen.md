@@ -34,9 +34,9 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 - ✅ **Verlauf mit Erfolgen (24):** nach Entwurf A („Erfolge oben“), Zeitleiste „Meilensteine“ aus Entwurf B unter „Mehr“; alle Kacheln (Verlauf und Startbildschirm) öffnen eine Detailansicht mit Verlauf
 - ✅ **Kalorien grob schätzen (25):** Intensitätsfaktor (aus Gesamt-Anstrengung) × Gewicht × Dauer, „ca. … kcal“ in der Zusammenfassung und als Wochensumme, als Schätzung gekennzeichnet
 
-### Nächste Version 4.5 (geplant)
-- **Absteigende Sätze je nach Rundenzahl (26):** z. B. 20 – 18 bei 2 Runden, 20 – 17 – 15 bei 3 Runden; Ansage „Runde 3, etwas weniger“; Feedback bezieht sich auf die erste Runde
-- **Bestwert-Versuch immer in Runde 2 (27):** vergleichbare Bedingungen; bei 3 Runden danach für diese Übung leichte Runde 3 (ca. halbe Menge); bei nur 1 Runde kein Versuch
+### Version 4.5 ✅ umgesetzt
+- ✅ **Absteigende Sätze je nach Rundenzahl (26):** z. B. 20 – 18 bei 2 Runden, 20 – 17 – 15 bei 3 Runden; Ansage „Runde 3, etwas weniger“; Feedback bezieht sich auf die erste Runde
+- ✅ **Bestwert-Versuch immer in Runde 2 (27):** vergleichbare Bedingungen; bei 3 Runden danach für diese Übung leichte Runde 3 (ca. halbe Menge); bei nur 1 Runde kein Versuch
 
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |
@@ -49,6 +49,7 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 | 6 | Sprachbefehle, Apple Health, Apple Watch, iCloud-Sync (5, 7) | L | hoch | Nur mit nativer iOS-App sinnvoll |
 
 ### Erledigt
+- **Version 4.5:** absteigende Sätze (100 / 88 / 75 %) mit Ansage „Runde 3, etwas weniger“, Planübersicht zeigt die Menge pro Runde (26); Bestwert-Versuch immer in Runde 2, bei 3 Runden danach halbe Menge zum Ausklingen, bei 1 Runde kein Versuch (27)
 - **Version 4.4:** „Halbzeit“/„die letzte“ direkt an das Bewegungswort gehängt, keine längere Pause mehr (23); neuer Verlauf mit „Deine Erfolge“, Übungen mit Kurve, „Mehr“ inkl. Meilensteinen, Detailansichten mit Diagrammen für Körperwerte (Gewicht als Trendlinie plus Einzelwerte), Wochen/Kalorien, Tests, Stufen und jede Übung, auch vom Startbildschirm aus (24); Kalorien grob geschätzt in Zusammenfassung und Verlauf (25)
 - **Version 4.3:** Updates werden beim Öffnen automatisch eingespielt (21); Mess-Rhythmus mit Morgen-Karte, Hinweis nach geschafftem Wochenziel, keine vorausgefüllten Messfelder mehr, Messungen am selben Tag werden zusammengeführt (22); Bestwerte im Alltag (13); Fitness-Einordnung der Testergebnisse mit freiwilliger Angabe zum Geschlecht (11)
 - **Version 4.2:** Englisch als zweite Sprache (automatisch nach Handy-Sprache, Umschalter in den Einstellungen; Oberfläche, Ansagen, alle Übungen inkl. Körper-Checkliste und Tests) (19); Test-Obergrenzen und schwerere Varianten, neue Übung einbeinige Glute Bridge (20)
@@ -486,7 +487,7 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 ---
 
 ## 26. Gleiche Satzmenge in jeder Runde
-**Status:** für 4.5 geplant
+**Status:** umgesetzt in 4.5
 
 **Beobachtung:** Beim langen Training (25 Min., 3 Runden) wird die dritte Runde sehr hart. Die Satzmenge wird über das Feedback auf mittlere Trainings (2 Runden) eingestellt, die Trainingslänge ändert nur die Rundenzahl, nicht die Menge pro Satz. Nebeneffekt: „Zu schwer“ nach einem langen Training senkt die Menge auch für mittlere Trainings.
 
@@ -503,7 +504,7 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 ---
 
 ## 27. Position des Bestwert-Versuchs
-**Status:** für 4.5 geplant
+**Status:** umgesetzt in 4.5
 
 - Heute: immer im letzten Satz, beim 25-Minuten-Training also in Runde 3, wenn man am erschöpftesten ist; Bestwerte aus 15- und 25-Minuten-Trainings sind dadurch nicht vergleichbar
 - Neu: **immer in Runde 2** (eine Runde aufgewärmt, noch nicht ausgelaugt)

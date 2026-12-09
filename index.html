@@ -709,7 +709,7 @@ function setLang(pref){
 }
 
 /* ---------- Speicher ---------- */
-const APP_VERSION='4.4';
+const APP_VERSION='4.5';
 const KEY='mattenzeit-v1';
 const DAY=864e5;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -808,7 +808,7 @@ function buildPlan(minutes){
     let dose=Math.round(st.dose*factor);if(e.u==='sec')dose=Math.round(dose/5)*5;
     return {id:c.id,dose,sets:rounds,learn:st.status!=='known',hold:holdOf(c.id)};});
   /* Bestwert-Versuch: höchstens einer pro Training, nur sichere Wiederholungsübungen im Takt, nicht bei Müdigkeit/Schmerz, alle ~2–3 Wochen */
-  if(state.rhythm&&state.energy!=='tired'){
+  if(state.rhythm&&state.energy!=='tired'&&rounds>=2){
     const pbl=state.pbLast||{};
     const cand=items.filter(it=>{const e=EX[it.id];return exState(it.id).status==='known'&&e.u==='reps'&&!e.alt&&tempoOf(it.id,it.hold)&&!recentPain(it.id)&&Date.now()-(pbl[it.id]||0)>16*DAY;})
       .sort((a,b)=>(pbl[a.id]||0)-(pbl[b.id]||0));
@@ -833,12 +833,24 @@ function recentPain(id){for(let i=state.sessions.length-1;i>=0;i--){const it=sta
 function pbBest(id){return state.pb&&state.pb[id]?state.pb[id].best:null;}
 function estMin(plan){return Math.max(1,Math.round(stepsOf(plan).reduce((a,s)=>a+stepTime(s)+s.rest,0)/60));}
 function learnDose(e,d){return e.u==='sec'?Math.max(10,Math.round(d*.6/5)*5):Math.max(3,Math.round(d*.6));}
+/* Absteigende Sätze: Runde 1 = gelernte Menge, danach abgestuft. Bestwert-Versuch in Runde 2, danach (Runde 3) halbe Menge. */
+const ROUND_F={1:[1],2:[1,.88],3:[1,.88,.75]};
+function roundDose(e,base,r,rounds){const f=(ROUND_F[rounds]||ROUND_F[3])[r-1]??.75;
+  return e.u==='sec'?Math.max(10,Math.round(base*f/5)*5):Math.max(3,Math.round(base*f));}
+function roundDoses(plan,it){const e=EX[it.id];const out=[];
+  for(let r=1;r<=plan.rounds;r++){let d=roundDose(e,it.dose,r,plan.rounds);
+    if(r===1&&it.learn)d=learnDose(e,it.dose);
+    if(it.pb&&r===3)d=e.u==='sec'?Math.max(10,Math.round(it.dose*.5/5)*5):Math.max(3,Math.round(it.dose*.5));
+    out.push(d);}
+  return out;}
 function stepsOf(plan){
   const out=[];
   if(plan.warmup)out.push({id:plan.warmup,dose:EX[plan.warmup].start,tag:'Aufwärmen',hold:0});
   for(let r=1;r<=plan.rounds;r++){
     plan.items.forEach(it=>{const e=EX[it.id];const learn=r===1&&it.learn;
-      out.push({id:it.id,dose:learn?learnDose(e,it.dose):it.dose,learn,round:r,rounds:plan.rounds,hold:it.hold||0,tag:`Runde ${r} von ${plan.rounds}`,pb:!!(it.pb&&r===plan.rounds)});});
+      const ds=roundDoses(plan,it);const pb=!!(it.pb&&r===2);
+      out.push({id:it.id,dose:pb?it.dose:ds[r-1],base:it.dose,learn,round:r,rounds:plan.rounds,hold:it.hold||0,tag:`Runde ${r} von ${plan.rounds}`,pb,
+        reduced:!learn&&!pb&&ds[r-1]<it.dose,easy:!!(it.pb&&r===3)});});
   }
   if(plan.finisher)out.push({id:plan.finisher,dose:EX[plan.finisher].start,tag:'Finisher',hold:0});
   if(plan.cooldown)out.push({id:plan.cooldown,dose:EX[plan.cooldown].start,tag:'Zum Abschluss',hold:0});
@@ -1392,7 +1404,7 @@ function progressHTML(){
   const tiles=[];const bp=bestProgress();const e=bp&&EX[bp.id];
   if(bp){const pct=Math.round(bp.g*100);
     tiles.push(`<button class="card tile" data-act="pd" data-v="ex:${bp.id}" style="gap:8px;text-align:left"><div class="row between" style="align-items:flex-start">
-      <div class="stack" style="gap:2px"><span class="eyebrow">${state.tests.length?'Seit dem Einstufungstest':'Seit Beginn'}</span><b style="font-size:1.05rem">${e.n}${e.u==='sec'?'':' pro Satz'}</b></div>
+      <div class="stack" style="gap:2px"><span class="eyebrow">${state.tests.length?'Seit dem Einstufungstest':'Seit Beginn'}</span><b style="font-size:1.05rem">${e.u==='sec'?e.n:known(lx(`${e.n} pro Satz`,`${e.n} per set`))}</b></div>
       <span class="tag" style="background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good);font-size:.85rem">+${pct} %</span></div>
       <div class="row" style="align-items:flex-end;gap:14px"><span class="weight num" style="font-size:2.5rem">${doseText(e,bp.a)} → ${doseText(e,bp.b)}</span>${sparkSVG(bp.ser.concat([{v:bp.b}]),150,48)}</div>
       <span class="small muted">${bp.ser.length} Trainings</span></button>`);}
@@ -1441,7 +1453,7 @@ function vToday(){
   const r=recs();const W=weekStats();
   const rows=[];
   if(plan.warmup)rows.push(planRow(plan.warmup,`1 × ${doseText(EX[plan.warmup],EX[plan.warmup].start)}`,'Aufwärmen',0));
-  plan.items.forEach(it=>rows.push(planRow(it.id,`${it.sets} × ${doseText(EX[it.id],it.dose)}`,null,it.hold)));
+  plan.items.forEach(it=>rows.push(planRow(it.id,roundDoses(plan,it).map((d,i)=>it.pb&&i===1?'★':doseText(EX[it.id],d)).join(' – '),null,it.hold)));
   if(plan.finisher)rows.push(planRow(plan.finisher,`1 × ${doseText(EX[plan.finisher],EX[plan.finisher].start)}`,'Finisher',0));
   if(plan.cooldown)rows.push(planRow(plan.cooldown,`1 × ${doseText(EX[plan.cooldown],EX[plan.cooldown].start)}`,'Abschluss',0));
   const sub=(act,opts,cur)=>`<div class="seg seg-on-accent" role="group">${opts.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${l}</button>`).join('')}</div>`;
@@ -1684,7 +1696,9 @@ function startRest(){
   if(s.round&&prev.round&&s.round!==prev.round)say(s.round===s.rounds?'Jetzt kommt die letzte Runde.':`Jetzt Runde ${s.round} von ${s.rounds}.`);
   const label=r.i===N-1?'Letzte Übung':'Als Nächstes';
   if(s.pb){const b=pbBest(s.id);
-    say(`${label}: ${e.n}. ${lx('Letzter Satz als Bestwert-Versuch: so viele saubere Wiederholungen wie möglich, im Takt.','Last set as a personal-best attempt: as many clean reps as possible, in rhythm.')}${b?' '+lx(`Dein Bestwert: ${b}.`,`Your best: ${b}.`):''} ${lx('Wenn du lieber normal trainierst, tippe auf Normal trainieren.','If you’d rather train normally, tap Train normally.')}`);}
+    say(`${label}: ${e.n}. ${lx('Dieser Satz ist ein Bestwert-Versuch: so viele saubere Wiederholungen wie möglich, im Takt.','This set is a personal-best attempt: as many clean reps as possible, in rhythm.')}${b?' '+lx(`Dein Bestwert: ${b}.`,`Your best: ${b}.`):''} ${lx('Wenn du lieber normal trainierst, tippe auf Normal trainieren.','If you’d rather train normally, tap Train normally.')}`);}
+  else if(s.easy)say(`${label}: ${e.n}. ${lx(`Nach dem Bestwert-Versuch locker ausklingen: ${doseSpeech(e,s)}.`,`After the best attempt, ease off: ${doseSpeech(e,s)}.`)}`);
+  else if(s.reduced)say(`${label}: ${e.n}. ${lx(`Runde ${s.round}, etwas weniger: ${doseSpeech(e,s)}.`,`Round ${s.round}, a bit less: ${doseSpeech(e,s)}.`)}`);
   else say(`${label}: ${e.n}, ${doseSpeech(e,s)}.${s.learn?' Lernsatz, etwas leichter.':''}`);
   const posPart=pe.pos!==e.pos?(POSSAY[e.pos]+' '):'';
   const eqPart=(e.eq||[]).filter(q=>!(pe.eq||[]).includes(q)).map(q=>EQSAY[q]).join(' ');
@@ -1804,8 +1818,10 @@ function vPlayer(){
         <div class="grow stack" style="gap:4px"><h2>${e.n}</h2><span class="dose num">${doseText(e,s.dose)} <span class="small muted" style="font-family:var(--f-body);font-weight:500">${doseUnit(e)}</span></span>
         ${ht?`<span class="small muted">${ht}</span>`:''}
         ${s.learn?'<span class="tag learning" style="align-self:flex-start">Lernsatz: leichter</span>':''}
+        ${s.reduced?`<span class="tag known" style="align-self:flex-start">${lx(`Runde ${s.round}: etwas weniger`,`Round ${s.round}: a bit less`)}</span>`:''}
+        ${s.easy?`<span class="tag known" style="align-self:flex-start">${lx('Ausklingen nach dem Bestwert','Easing off after the best attempt')}</span>`:''}
         ${s.pb?`<span class="tag new" style="align-self:flex-start">${lx('Bestwert-Versuch','Personal-best attempt')}</span>`:''}</div></div>
-        ${s.pb?`<div class="setup"><b>${lx('Bestwert-Versuch:','Personal-best attempt:')}</b> ${lx('so viele saubere Wiederholungen wie möglich, im Takt. Tippen beendet.','as many clean reps as possible, in rhythm. Tap to finish.')}${pbBest(s.id)?' '+lx(`Bisher: ${pbBest(s.id)}.`,`So far: ${pbBest(s.id)}.`):''}
+        ${s.pb?`<div class="setup"><b>${lx('Bestwert-Versuch:','Personal-best attempt:')}</b> ${known(lx('so viele saubere Wiederholungen wie möglich, im Takt. Tippen beendet.','as many clean reps as possible, in rhythm. Tap to finish.')+(pbBest(s.id)?' '+lx(`Bisher: ${pbBest(s.id)}.`,`So far: ${pbBest(s.id)}.`):''))}
           <div class="row" style="margin-top:8px"><button class="btn" data-act="pbskip">${lx('Normal trainieren','Train normally')}</button></div></div>`:''}
         <div class="setup"><b>In Position:</b> ${esc(r.setupText||e.setup)}</div></div>
       <div class="row"><button class="btn grow" data-act="plus10">+10 s</button><button class="btn primary grow" data-act="skiprest">Weiter</button></div>${headsetLine()}</div>`;
@@ -1854,7 +1870,7 @@ function vFeedback(){
   ${fb.ids.map(id=>{const e=EX[id],f=fb.items[id];const it=ui.plan.items.find(i=>i.id===id);const ht=holdText(e,it?it.hold:0);
     return `<section class="card">
       <div class="row"><div class="thumb">${figHTML(id,false)}</div><div class="grow stack" style="gap:2px"><b>${e.n}</b>
-        <span class="small muted num">${it?`${it.sets} × ${doseText(e,it.dose)}`:`1 × ${doseText(e,e.start)}`} ${doseUnit(e)}${ht?`, ${ht}`:''}</span></div></div>
+        <span class="small muted num">${it?roundDoses(ui.plan,it).map((d,i)=>it.pb&&i===1?'★':String(d)).join(' – '):`1 × ${doseText(e,e.start)}`} ${doseUnit(e)}${ht?`, ${ht}`:''}</span></div></div>
       ${seg('rate',[['easy','Zu leicht'],['ok','Passt'],['firm','Fordernd'],['hard','Zu schwer'],['fail','Nicht geschafft']],f.rating,`data-id="${id}"`,'rate')}
       <p class="preview">${previewText(id,f)}</p>
       <div class="row wrap">
