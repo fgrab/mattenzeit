@@ -38,6 +38,14 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 - ✅ **Absteigende Sätze je nach Rundenzahl (26):** z. B. 20 – 18 bei 2 Runden, 20 – 17 – 15 bei 3 Runden; Ansage „Runde 3, etwas weniger“; Feedback bezieht sich auf die erste Runde
 - ✅ **Bestwert-Versuch immer in Runde 2 (27):** vergleichbare Bedingungen; bei 3 Runden danach für diese Übung leichte Runde 3 (ca. halbe Menge); bei nur 1 Runde kein Versuch
 
+### Nächste Version 4.6 (geplant)
+- **Bestwert-Versuch und Test ohne längere Pausen (28):** Zahl ersetzt das „Hoch“ („Runter … Drei … Runter … Vier“), gleicher Takt wie im Training
+- **Seitenwechsel pro Übung (29):** eigene Ansage und Wechselzeit (Weltbeste Dehnung: anderes Bein nach vorn; Bulgarische Kniebeuge: anderer Fuß auf den Stuhl; Ausfallschritt: kurz „Andere Seite“ …)
+- **Letzte Trainings ansehen (30):** jeder Satz in Reihenfolge gespeichert; im Verlauf unter „Mehr“ Liste mit Details
+- **Wochenziel anteilig (31):** nicht geschaffte Wochen anteilig gefüllt, z. B. „2/3“
+- **Übungen für die Klimmzugstange (32):** Hängen, Negativer Klimmzug, Klimmzug als Fortsetzung der Zieh-Kette; Stufenlogik springt über nicht verfügbare Geräte
+- **Hinweise auf eine iOS-Version aus der App entfernen (33):** bleiben nur hier in der Dokumentation
+
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |
 |---|---|---|---|---|
@@ -510,4 +518,58 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 - Neu: **immer in Runde 2** (eine Runde aufgewärmt, noch nicht ausgelaugt)
 - Bei 3 Runden: Runde 3 für diese Übung danach leicht (ca. halbe Menge) als Ausklingen
 - Bei nur 1 Runde (7 Min. oder Tagesform „müde“): kein Bestwert-Versuch
+
+---
+
+## 28. Bestwert-Versuch fühlt sich schwerer an
+**Status:** für 4.6 geplant
+
+- Ursache: Im Zählmodus (Bestwert-Versuch und Einstufungstest) ist die Pause zwischen zwei Wiederholungen 0,75 s statt 0,4 s, damit die Zahl angesagt werden kann; man hängt länger oben im Stütz
+- Lösung: gleiche Pause wie im Training, die Zahl ersetzt das Rückwort: „Runter … Drei … Runter … Vier“
+- Gilt auch für den Einstufungstest (bisher nur wenige Tests im Takt, Vergleichbarkeit kaum betroffen)
+
+---
+
+## 29. Seitenwechsel
+**Status:** für 4.6 geplant
+
+- Heute: bei allen Übungen „Seite wechseln“, 4 s, „Und los“
+- Weltbeste Dehnung: Anweisung zum neuen Ausfallschritt fehlte
+- Ausfallschritt rückwärts: Pause zu lang, man steht schon richtig
+- Neu pro Übung: Weltbeste Dehnung „anderes Bein nach vorn, Hände innen neben den Fuß“ (5 s); Bulgarische Kniebeuge „anderer Fuß auf den Stuhl“ (6 s); Ausfallschritt „Andere Seite“ (1,5 s); einbeinige Glute Bridge „Bein wechseln“ (2,5 s); Seitstütz „auf die andere Seite legen“ (5 s)
+
+---
+
+## 30. Letzte Trainings ansehen
+**Status:** für 4.6 geplant
+
+- Heute nicht möglich, die Reihenfolge der Sätze wird nicht gespeichert
+- Neu: jedes Training speichert alle Sätze in Reihenfolge (Runde, Übung, geplant, gemacht, Bestwert-Versuch)
+- Verlauf → Mehr → „Letzte Trainings“: Liste mit Datum, Dauer, Kalorien; Detail mit allen Sätzen und Bewertungen
+- Ältere Trainings: nur Übungen mit Mengen, ohne Reihenfolge
+
+---
+
+## 31. Wochenziel-Übersicht anteilig
+**Status:** für 4.6 geplant
+
+- Nicht geschaffte Wochen anteilig gefüllt (z. B. 2 von 3 → zwei Drittel blau, Text „2/3“); geschaffte Wochen voll mit Haken
+
+---
+
+## 32. Übungen für die Klimmzugstange
+**Status:** für 4.6 geplant
+
+- Bisher steht bei der Klimmzugstange „Übungen folgen in einer späteren Version“
+- Neu: **Hängen** (Zeit), **Negativer Klimmzug** (hochspringen oder per Stuhl, 3–5 s langsam ablassen), **Klimmzug**; Zieh-Kette: Superman → Band-Rudern → Tisch-Rudern → Hängen → Negativer Klimmzug → Klimmzug
+- Mit Figuren, Takt, Körper-Checkliste, Englisch, Sicherheitshinweis zur Türrahmenstange
+- Stufenlogik verbessern: beim Aufstieg die nächste **verfügbare** Stufe freischalten, statt an einer Stufe mit fehlendem Gerät hängen zu bleiben
+
+---
+
+## 33. Hinweise auf eine spätere iOS-Version
+**Status:** für 4.6 geplant
+
+- Ohne feste Planung einer iOS-App die Hinweise in der App entfernen: Satz zu Apple Health bei der Tagesform, Karte „In Apple Health“ nach dem Training, Apple-Health-Karte unter „Profil und Daten“
+- Die Ideen bleiben in dieser Liste (Punkt 12 in „Offen“: Sprachbefehle, Apple Health, Apple Watch, iCloud-Sync)
 
