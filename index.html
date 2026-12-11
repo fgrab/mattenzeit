@@ -26,7 +26,8 @@
   --accent:#2346C9; --accent-ink:#FFFFFF; --accent-soft:#E2E8FB; --mat:#C9D6CF;
   --good:#1D8A5A; --warn:#B7791F; --bad:#C2413A;
   --p-squat:#2E86D6; --p-lunge:#129488; --p-hinge:#D9771E; --p-push:#D2455A;
-  --p-pull:#8A4FD6; --p-core:#A08512; --p-mobility:#5E7A70; --p-cardio:#C2418F;
+  --p-pull:#8A4FD6; --p-core:#A08512; --p-mobility:#5E7A70; --p-cardio:#C2418F; --p-shoulder:#3D8B3D; --p-side:#8C6A45;
+  --mus-off:#D9E0DD; --mus-neu:#E6EAE8; --mus-p:#2346C9; --mus-s:#9FB2F0; --mh1:#C9D4F6; --mh2:#8FA4EC; --mh3:#5672DA; --mh4:#2346C9;
   --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:14px;
@@ -36,14 +37,16 @@
   --accent:#7F98FF; --accent-ink:#0E1412; --accent-soft:#222C4A; --mat:#2C3A34;
   --good:#4CC28A; --warn:#E0A84E; --bad:#F07870;
   --p-squat:#6FB1EE; --p-lunge:#3FC2B4; --p-hinge:#F0A05A; --p-push:#F07A8B;
-  --p-pull:#B58CF0; --p-core:#D6BC45; --p-mobility:#95B0A6; --p-cardio:#E77DBE;
+  --p-pull:#B58CF0; --p-core:#D6BC45; --p-mobility:#95B0A6; --p-cardio:#E77DBE; --p-shoulder:#7CCB7C; --p-side:#C9A67F;
+  --mus-off:#2F3B37; --mus-neu:#25302C; --mus-p:#7F98FF; --mus-s:#3E4F86; --mh1:#2B3966; --mh2:#3F5299; --mh3:#5B73CC; --mh4:#8FA6FF;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0E1412; --surface:#171F1C; --surface-2:#1D2622; --ink:#E6EDEA; --muted:#93A39D; --line:#2A3531;
   --accent:#7F98FF; --accent-ink:#0E1412; --accent-soft:#222C4A; --mat:#2C3A34;
   --good:#4CC28A; --warn:#E0A84E; --bad:#F07870;
   --p-squat:#6FB1EE; --p-lunge:#3FC2B4; --p-hinge:#F0A05A; --p-push:#F07A8B;
-  --p-pull:#B58CF0; --p-core:#D6BC45; --p-mobility:#95B0A6; --p-cardio:#E77DBE;
+  --p-pull:#B58CF0; --p-core:#D6BC45; --p-mobility:#95B0A6; --p-cardio:#E77DBE; --p-shoulder:#7CCB7C; --p-side:#C9A67F;
+  --mus-off:#2F3B37; --mus-neu:#25302C; --mus-p:#7F98FF; --mus-s:#3E4F86; --mh1:#2B3966; --mh2:#3F5299; --mh3:#5B73CC; --mh4:#8FA6FF;
   color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -57,6 +60,23 @@ img{max-width:100%}
 #app{max-width:520px;margin:0 auto;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(110px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px}
 .update{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.25);width:min(488px,calc(100% - 32px))}
 .update button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:9px;padding:8px 12px;font-weight:600;white-space:nowrap}
+/* Muskeln: Schilder, Körperkarte, Legende, Wochenstufen */
+.mchip{padding:4px 10px;border-radius:999px;border:1px solid var(--mus-s);color:var(--accent);font-size:.85rem;background:var(--surface)}
+.mchip.p{background:var(--mus-p);border-color:var(--mus-p);color:var(--accent-ink);font-weight:600}
+.bmaps{display:flex;justify-content:center;gap:4px}
+.bmap{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;width:min(46%,150px)}
+.bmap svg{width:100%;height:auto;display:block}
+.bmap figcaption{font-size:.8rem;color:var(--muted)}
+.mlegend{justify-content:center;gap:14px;font-size:.8rem;color:var(--muted)}
+.mlegend span{display:inline-flex;align-items:center;gap:6px}
+.mlegend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.mscale{display:flex;align-items:center;justify-content:center;gap:5px;font-size:.8rem;color:var(--muted)}
+.mscale i{width:22px;height:12px;border-radius:3px;display:inline-block}
+.marea{display:grid;grid-template-columns:1fr 110px 2.2em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.marea:last-child{border-bottom:0}
+.marea .mbar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.marea .mbar span{display:block;height:100%}
+.mus-line b{color:var(--accent);font-weight:600}
 textarea{font:inherit;font-size:.85rem;width:100%;min-height:110px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;line-height:1.05;text-wrap:balance;letter-spacing:.005em}
 h1{font-size:2.4rem}
@@ -263,20 +283,24 @@ table.res td.v{font-family:var(--f-display);font-weight:700;font-size:1.2rem;whi
 /* ---------- Übungsdaten ---------- */
 const PAT = {
   squat:{n:'Kniebeuge'}, lunge:{n:'Einbeinig'}, hinge:{n:'Hüftbeuge'}, push:{n:'Drücken'},
-  pull:{n:'Ziehen'}, core:{n:'Rumpf'}, mobility:{n:'Mobilität'}, cardio:{n:'Kondition'}
+  pull:{n:'Ziehen'}, core:{n:'Rumpf'}, shoulder:{n:'Schultern'}, side:{n:'Waden & Hüfte'}, mobility:{n:'Mobilität'}, cardio:{n:'Kondition'}
 };
-const MAIN = ['squat','lunge','hinge','push','pull','core'];
-const ORDER = ['squat','push','hinge','pull','lunge','core'];
-const PRIO = ['pull','hinge','core','lunge','squat','push'];
-const TARGET = {squat:6,lunge:4,hinge:6,push:6,pull:6,core:6};
+const MAIN = ['squat','lunge','hinge','push','pull','core','shoulder','side'];
+const ORDER = ['squat','push','hinge','pull','lunge','shoulder','core','side'];
+const PRIO = ['pull','hinge','core','lunge','squat','push','shoulder','side'];
+const TARGET = {squat:6,lunge:4,hinge:6,push:6,pull:6,core:6,shoulder:3,side:3};
+/* Muster im Wechsel statt Stufen: die Übungen trainieren verschiedene Muskeln, keine baut auf der anderen auf */
+const ROTATE = {side:1};
+const LEVELED = MAIN.filter(p=>!ROTATE[p]);
 const CHAINS = {squat:['squat','goblet'],lunge:['lunge','bss'],hinge:['bridge','goodmorning','slbridge','swing'],
-  push:['kneepush','pushup'],pull:['superman','bandrow','tablerow','deadhang','negpullup','pullup'],core:['deadbug','plank','sideplank']};
+  push:['kneepush','pushup'],pull:['superman','bandrow','tablerow','deadhang','negpullup','pullup'],core:['deadbug','birddog','plank','sideplank'],
+  shoulder:['pikepush'],side:['sideleg','calfraise']};
 const EQN = {kb:'Kettlebell',band:'Widerstandsband',chair:'Stuhl oder Sofa',table:'Stabiler Tisch',pullup:'Klimmzugstange'};
 const EQSAY = {pullup:'Zur Klimmzugstange.',kb:'Kettlebell bereitstellen.',band:'Band bereitlegen.',chair:'Stuhl hinter dich stellen.',table:'Zum Tisch.'};
 const POSSAY = {hang:'Unter die Stange stellen.',stand:'Steh auf.',back:'Leg dich auf den Rücken.',prone:'Leg dich auf den Bauch.',quad:'Geh in den Vierfüßlerstand.',floor:'Runter auf die Matte.',side:'Leg dich auf die Seite.'};
 const GOALS = {fitter:'Allgemein fitter',kraft:'Mehr Kraft',beweglich:'Beweglicher',ruecken:'Rücken stärken',abnehmen:'Abnehmen'};
 const LIMITS = {knee:'Knie',back:'Rücken',shoulder:'Schulter'};
-const AVOID = {knee:['lunge','bss','jack'],back:['goodmorning','swing'],shoulder:['pushup','tablerow','negpullup','pullup']};
+const AVOID = {knee:['lunge','bss','jack'],back:['goodmorning','swing'],shoulder:['pushup','tablerow','negpullup','pullup','pikepush']};
 const ST = [[60,16],[60,27],[60,57],[61,78],[62,99],[59,78],[58,99],[61,42],[62,56],[59,42],[58,56]];
 
 const EX = {
@@ -428,6 +452,32 @@ const EX = {
   bad:['Harte Landung auf den Fersen'],
   poses:[[[60,16],[60,27],[60,57],[57,78],[56,99],[63,78],[64,99],[53,41],[50,55],[67,41],[70,55]],
          [[60,13],[60,24],[60,54],[50,75],[42,96],[70,75],[78,96],[48,14],[44,1],[72,14],[76,1]]]},
+ pikepush:{n:'Pike-Liegestütz',p:'shoulder',pos:'floor',u:'reps',start:6,step:1,max:15,per:2800,key:1,
+  setup:'Hoher Stütz, dann die Hüfte hochschieben, bis der Körper ein umgedrehtes V bildet. Hände schulterbreit.',
+  cues:['Hüfte hoch, der Körper bildet ein umgedrehtes V','Kopf zwischen den Händen Richtung Boden senken, Ellbogen zeigen schräg nach hinten','Kräftig zurück nach oben drücken, bis die Arme gestreckt sind'],
+  bad:['Hüfte sinkt ab, dann wird es ein normaler Liegestütz','Ellbogen stehen weit zur Seite ab'],
+  poses:[[[79,84],[72,76],[54,56],[43,77],[32,99],[42,77],[31,98],[75,88],[78,99],[74,88],[77,99]],
+         [[84,92],[74,86],[56,60],[44,79],[32,99],[43,79],[31,98],[66,93],[78,99],[65,93],[77,99]]]},
+ calfraise:{n:'Wadenheben',p:'side',pos:'stand',u:'reps',start:15,step:2,max:30,per:2400,key:0,
+  hold:{where:'oben',start:1,max:3},rh:['Hoch','Runter'],
+  setup:'Aufrecht stehen, Füße hüftbreit. Eine Hand zum Festhalten an die Wand oder eine Stuhllehne.',
+  cues:['So hoch wie möglich auf die Fußballen drücken','Oben kurz halten, das Gewicht liegt über dem großen Zeh','Langsam ablassen, bis die Fersen den Boden berühren'],
+  bad:['Füße knicken nach außen','Hüpfen mit Schwung statt kontrolliert'],
+  poses:[ST,[[60,12],[60,23],[60,53],[61,75],[63,98],[59,75],[57,98],[61,38],[62,52],[59,38],[58,52]]]},
+ sideleg:{n:'Seitliches Beinheben',p:'side',pos:'side',u:'reps',sides:1,start:12,step:2,max:25,per:2600,key:1,
+  hold:{where:'oben',start:1,max:3},rh:['Hoch','Runter'],
+  setup:'Auf die Seite legen, der untere Arm stützt den Kopf, die Beine liegen gestreckt übereinander.',
+  cues:['Körper in einer Linie, das Becken steht senkrecht und kippt nicht nach hinten','Oberes Bein gestreckt anheben, die Zehen zeigen nach vorn, nicht zur Decke','Langsam ablassen, ohne das Bein abzulegen'],
+  bad:['Becken kippt nach hinten, dann arbeitet der Oberschenkel vorn statt der Hüfte','Bein mit Schwung zu hoch reißen'],
+  poses:[[[88,86],[79,92],[48,95],[33,95.5],[18,96.5],[33,97.5],[18,98.5],[66,90],[64,99],[88,99],[90,88]],
+         [[88,86],[79,92],[48,95],[34,87],[20,79],[33,97.5],[18,98.5],[66,90],[64,99],[88,99],[90,88]]]},
+ birddog:{n:'Bird Dog',p:'core',pos:'quad',u:'reps',sides:1,alt:1,start:6,step:1,max:12,per:3600,key:1,
+  hold:{where:'gestreckt',start:2,max:5},rh:['Strecken','Zurück'],
+  setup:'Vierfüßlerstand: Hände unter den Schultern, Knie unter der Hüfte, Rücken gerade.',
+  cues:['Gegengleich einen Arm und ein Bein lang strecken, bis sie mit dem Rücken eine Linie bilden','Das Becken bleibt waagerecht, als stünde ein Glas Wasser auf dem Rücken','Langsam zurück, dann die andere Seite'],
+  bad:['Hohlkreuz, weil das Bein zu hoch geht','Becken dreht zur Seite des gestreckten Beins auf'],
+  poses:[[[91,66],[82,72],[46,72],[46,99],[26,99],[44,99],[24,99],[82,86],[82,99],[81,86],[81,99],[64,72]],
+         [[92,66],[82,72],[46,72],[46,99],[26,99],[26,72],[6,73],[96,70],[110,68],[81,86],[81,99],[64,72]]]},
  /* nur für den Einstufungstest */
  balance:{n:'Einbeinstand',p:'lunge',pos:'stand',hidden:1,u:'sec',start:20,step:0,max:60,per:4000,key:0,setup:'',cues:[''],bad:[],
   poses:[ST,[[60,16],[60,27],[60,57],[71,63],[67,81],[59,78],[58,99],[64,40],[72,48],[56,40],[48,48]]]},
@@ -468,7 +518,8 @@ const TEMPO = {
  squat:[1.5,1,'Runter','Hoch'], goblet:[1.5,1,'Runter','Hoch'], lunge:[2.6,2,'Schritt zurück und runter','Und hoch'], bss:[1.5,1.2,'Runter','Hoch'],
  kneepush:[1.5,1,'Runter','Hoch'], pushup:[1.5,1,'Runter','Hoch'], deadbug:[1.5,1.5,'Strecken','Zurück'],
  catcow:[3,3,'Ausatmen, rund','Einatmen'], wgs:[2.5,2,'Arm hoch','Zurück'],
- bridge:[1.5,2], slbridge:[1.5,2], goodmorning:[2,1.5], superman:[1.5,2], bandrow:[1.5,2], tablerow:[1.5,2], negpullup:[4,2,'Langsam runter','Wieder hoch'], pullup:[1.5,2,'Hoch','Runter'], pullapart:[1.5,2]
+ bridge:[1.5,2], slbridge:[1.5,2], goodmorning:[2,1.5], superman:[1.5,2], bandrow:[1.5,2], tablerow:[1.5,2], negpullup:[4,2,'Langsam runter','Wieder hoch'], pullup:[1.5,2,'Hoch','Runter'], pullapart:[1.5,2],
+ pikepush:[1.5,1,'Runter','Hoch'], calfraise:[1,1.5], sideleg:[1.5,2], birddog:[1.5,1.5]
 };
 const TEMPO_F={ruhig:1.35,normal:1,zuegig:.75};
 const TEMPO_N={ruhig:'Ruhig',normal:'Normal',zuegig:'Zügig'};
@@ -476,12 +527,103 @@ function tempoOf(id,hold){const t=TEMPO[id];if(!t)return null;const e=EX[id];
   const f=e.p==='mobility'?1:(TEMPO_F[state.tempo]||1);
   return {go:+(t[0]*f).toFixed(2),back:+(t[1]*f).toFixed(2),hold:hold||0,words:[t[2]||(e.rh&&e.rh[0])||'Hoch',t[3]||(e.rh&&e.rh[1])||'Runter']};}
 
+/* ---------- Muskeln: pro Übung [Hauptarbeit, arbeitet mit]; Körperkarte vorn/hinten ---------- */
+const MUSN = {quads:'Oberschenkel vorn',glutes:'Po',hamstrings:'Oberschenkel hinten',adductors:'Oberschenkel innen',hipside:'Hüfte seitlich',calves:'Waden',
+  abs:'Bauch',obliques:'Bauch seitlich',lowerback:'Unterer Rücken',chest:'Brust',shoulders:'Schultern',triceps:'Trizeps',biceps:'Bizeps',forearms:'Unterarme',
+  upperback:'Oberer Rücken',lats:'Breiter Rückenmuskel',traps:'Nacken'};
+const MUS = {
+ catcow:[['lowerback'],['abs','upperback']], wgs:[['hamstrings','adductors'],['glutes','upperback','obliques']],
+ squat:[['quads','glutes'],['hamstrings','adductors','abs','calves']], goblet:[['quads','glutes'],['adductors','abs','upperback','forearms']],
+ lunge:[['quads','glutes'],['hamstrings','adductors','hipside','calves']], bss:[['quads','glutes'],['hamstrings','adductors','hipside']],
+ bridge:[['glutes'],['hamstrings','lowerback']], slbridge:[['glutes','hamstrings'],['hipside','lowerback','abs']],
+ goodmorning:[['hamstrings','lowerback'],['glutes','upperback']], swing:[['glutes','hamstrings'],['lowerback','abs','shoulders','forearms']],
+ kneepush:[['chest','triceps'],['shoulders','abs']], pushup:[['chest','triceps'],['shoulders','abs']],
+ superman:[['lowerback','upperback'],['glutes','shoulders','hamstrings']], bandrow:[['upperback','lats'],['biceps','shoulders','forearms']],
+ tablerow:[['upperback','lats'],['biceps','forearms','glutes','abs']], deadhang:[['forearms'],['lats','shoulders','abs']],
+ negpullup:[['lats','biceps'],['upperback','forearms','abs']], pullup:[['lats','biceps'],['upperback','forearms','abs']],
+ pullapart:[['upperback','shoulders'],['traps']], deadbug:[['abs'],['obliques']], birddog:[['lowerback','abs'],['glutes','shoulders','obliques']],
+ plank:[['abs'],['obliques','shoulders','glutes']], sideplank:[['obliques'],['hipside','abs','shoulders']],
+ pikepush:[['shoulders','triceps'],['chest','traps','abs']], calfraise:[['calves'],[]], sideleg:[['hipside'],['glutes','obliques']],
+ climber:[['abs'],['shoulders','quads']], jack:[['calves'],['shoulders','hipside','adductors']]
+};
+/* Bereiche für die Wochenübersicht */
+const AREAS = [['legs',['quads','glutes','adductors']],['ham',['hamstrings']],['calves',['calves']],['hipside',['hipside']],
+  ['chest',['chest','triceps']],['shoulders',['shoulders']],['back',['upperback','lats','traps','biceps']],['core',['abs','obliques','lowerback']]];
+const AREAN = {legs:'Beine vorn & Po',ham:'Oberschenkel hinten',calves:'Waden',hipside:'Hüfte seitlich',chest:'Brust & Trizeps',shoulders:'Schultern',back:'Rücken & Bizeps',core:'Rumpf'};
+function musChips(id,compact){const m=MUS[id];if(!m)return '';
+  if(compact)return `<p class="small muted mus-line">${m[0].length?`<b>${m[0].map(k=>MUSN[k]).join(', ')}</b>`:''}${m[1].length?' · '+m[1].map(k=>MUSN[k]).join(', '):''}</p>`;
+  return `<div class="row wrap" style="gap:6px">${m[0].map(k=>`<span class="mchip p">${MUSN[k]}</span>`).join('')}${m[1].map(k=>`<span class="mchip">${MUSN[k]}</span>`).join('')}</div>`;}
+function musFill(id){const m=MUS[id];const f={};if(!m)return f;m[1].forEach(k=>f[k]='var(--mus-s)');m[0].forEach(k=>f[k]='var(--mus-p)');return f;}
+/* Einfache Silhouette aus Flächen; f: Muskel → Farbe */
+function bodyMapSVG(f,side){const g=k=>f[k]||'var(--mus-off)';const N='var(--mus-neu)';
+  const E=(cx,cy,rx,ry,c)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${c}"/>`;
+  const R=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+  const both=(fn,a,b,...r)=>fn(a,...r)+fn(120-a,...r.map((v,i)=>v));
+  let p=`<circle cx="60" cy="16" r="11" fill="${N}"/>`;
+  if(side==='front'){
+    p+=R(55,26,10,8,3,N)+E(38,44,9,8,g('shoulders'))+E(82,44,9,8,g('shoulders'))+R(43,37,16.5,19,5,g('chest'))+R(60.5,37,16.5,19,5,g('chest'))
+     +E(31,66,5.5,12,g('biceps'))+E(89,66,5.5,12,g('biceps'))+E(27,92,4.5,13,g('forearms'))+E(93,92,4.5,13,g('forearms'))
+     +R(49,58,22,32,6,g('abs'))+R(42,59,6,27,3,g('obliques'))+R(72,59,6,27,3,g('obliques'))
+     +E(41,100,5,9,g('hipside'))+E(79,100,5,9,g('hipside'))+R(53,94,14,16,5,g('adductors'))
+     +E(48,128,9.5,25,g('quads'))+E(72,128,9.5,25,g('quads'))+`<circle cx="48" cy="158" r="4.5" fill="${N}"/><circle cx="72" cy="158" r="4.5" fill="${N}"/>`
+     +E(47,184,5.5,20,N)+E(73,184,5.5,20,N);
+  }else{
+    p+=`<path d="M48 30 L72 30 L80 40 L40 40 Z" fill="${g('traps')}"/>`+E(38,45,9,8,g('shoulders'))+E(82,45,9,8,g('shoulders'))+R(47,41,26,15,4,g('upperback'))
+     +R(41,52,9,28,4,g('lats'))+R(70,52,9,28,4,g('lats'))+E(31,66,5.5,12,g('triceps'))+E(89,66,5.5,12,g('triceps'))
+     +E(27,92,4.5,13,g('forearms'))+E(93,92,4.5,13,g('forearms'))+R(51,60,18,26,5,g('lowerback'))
+     +E(41,96,5,8,g('hipside'))+E(79,96,5,8,g('hipside'))+E(51,104,10,11,g('glutes'))+E(69,104,10,11,g('glutes'))
+     +E(48,138,9,22,g('hamstrings'))+E(72,138,9,22,g('hamstrings'))+E(47,182,7,19,g('calves'))+E(73,182,7,19,g('calves'));
+  }
+  p+=E(46,210,7,4,N)+E(74,210,7,4,N);
+  const t=side==='front'?lx('vorn','front'):lx('hinten','back');
+  return `<figure class="bmap"><svg viewBox="0 0 120 220" role="img" aria-label="${known(lx('Körper ','Body, ')+t)}">${p}</svg><figcaption>${t}</figcaption></figure>`;}
+function bodyMapsHTML(f){return `<div class="bmaps">${bodyMapSVG(f,'front')}${bodyMapSVG(f,'back')}</div>`;}
+function musLegend(){return `<div class="row wrap mlegend"><span><i style="background:var(--mus-p)"></i>${lx('Hauptarbeit','Main work')}</span><span><i style="background:var(--mus-s)"></i>${lx('arbeitet mit','assists')}</span><span><i style="background:var(--mus-off)"></i>${lx('ruht','rests')}</span></div>`;}
+function musHTML(id){if(!MUS[id])return '';const mob=EX[id].p==='mobility';
+  return `<div class="stack" style="gap:8px"><h3>${mob?lx('Was sich dehnt und bewegt','What stretches and moves'):lx('Was arbeitet','What works')}</h3>${musChips(id)}${bodyMapsHTML(musFill(id))}${musLegend()}</div>`;}
+/* Sätze pro Muskel in den letzten 7 Tagen: Hauptarbeit zählt ganz, Mitarbeit halb; Mobilität zählt nicht */
+function musWeek(from){const o={};Object.keys(MUSN).forEach(k=>o[k]=0);let n=0;
+  state.sessions.forEach(s=>{if(s.example||new Date(s.date).getTime()<from)return;n++;
+    s.items.forEach(it=>{const e=EX[it.id],m=MUS[it.id];if(!e||!m||e.p==='mobility')return;const k=it.sets||1;
+      m[0].forEach(x=>o[x]+=k);m[1].forEach(x=>o[x]+=k*.5);});});
+  return {v:o,n};}
+/* grob nach Empfehlung ~10–20 Sätze pro Muskel und Woche (bei 3 Trainings) */
+function musLevel(v){const f=(state.body.freq||3)/3;return v<=0?0:v<4*f?1:v<8*f?2:v<12*f?3:4;}
+
 /* ---------- Körper-Checkliste: pro Übung Zeilen [Bereich, Text, Gelenke], dazu Gefühl und leichtere Variante ----------
    Gelenk-Indizes der Figur: 0 Kopf, 1 Schultern, 2 Hüfte, 3 Knie vorn/nah, 4 Fuß vorn/nah, 5 Knie hinten/fern, 6 Fuß hinten/fern,
    7 Ellbogen nah, 8 Hand nah, 9 Ellbogen fern, 10 Hand fern; 'spine' = Rücken zwischen Schultern und Hüfte. */
 const J={kopf:[0],schultern:[1],huefte:[2],knie:[3,5],fuesse:[4,6],ellbogen:[7,9],haende:[8,10],arme:[7,8,9,10],beine:[3,4,5,6],
   vknie:[3],vfuss:[4],hknie:[5],hfuss:[6],arm1:[7,8],arm2:[9,10],ruecken:['spine'],atmung:[]};
 const BODY={
+ pikepush:{rows:[['Hände','Schulterbreit, Finger gespreizt, die ganze Handfläche drückt in den Boden',J.haende],
+   ['Hüfte','Bleibt hoch über den Schultern, der Körper bildet ein umgedrehtes V',J.huefte],
+   ['Beine','Gestreckt oder leicht gebeugt, Füße hüftbreit',J.beine],
+   ['Ellbogen','Zeigen schräg nach hinten, nicht weit zur Seite',J.ellbogen],
+   ['Kopf','Sinkt zwischen die Hände, knapp vor die Fingerspitzen',J.kopf]],
+  feel:'Vorn und oben in den Schultern und hinten im Oberarm.',
+  easier:'Leichter: Füße näher an die Hände stellen, Knie leicht beugen oder nur halb so tief gehen.'},
+ calfraise:{rows:[['Füße','Hüftbreit, die Zehen zeigen nach vorn',J.fuesse],
+   ['Knie','Gestreckt, aber nicht durchgedrückt',J.knie],
+   ['Hüfte','Bleibt über den Füßen, schiebt nicht nach vorn',J.huefte],
+   ['Hände','Eine Hand leicht an der Wand, nur zum Gleichgewicht',J.haende]],
+  feel:'Kräftiges Brennen in den Waden, oben ein deutliches Zusammenziehen.',
+  easier:'Schwerer: auf eine Treppenstufe stellen und die Fersen über die Kante sinken lassen, oder einbeinig.'},
+ sideleg:{rows:[['Kopf','Liegt auf dem unteren Arm',J.kopf],
+   ['Hüfte','Steht senkrecht übereinander, kippt weder nach vorn noch nach hinten',J.huefte],
+   ['Oberes Bein','Gestreckt, die Ferse führt, die Zehen zeigen nach vorn',[3,4]],
+   ['Unteres Bein','Liegt gestreckt oder leicht gebeugt auf der Matte',[5,6]],
+   ['Obere Hand','Stützt locker vor dem Bauch auf der Matte',[7,8]]],
+  feel:'Seitlich an der Hüfte, oberhalb des Gesäßes. Nicht vorn im Oberschenkel.',
+  easier:'Leichter: weniger hoch heben. Schwerer: ein Miniband um die Knöchel.'},
+ birddog:{rows:[['Hände','Unter den Schultern, Finger gespreizt',J.haende],
+   ['Knie','Unter der Hüfte, hüftbreit',J.knie],
+   ['Rücken','Bleibt lang und gerade, kein Hohlkreuz',J.ruecken],
+   ['Arm und Bein','Gegengleich strecken, nur bis in die Verlängerung des Rückens',[5,6,7,8]],
+   ['Kopf','In Verlängerung der Wirbelsäule, Blick zur Matte',J.kopf],
+   ['Atmung','Beim Strecken ausatmen',J.atmung]],
+  feel:'Tief im Bauch und im unteren Rücken, dazu im Po des gestreckten Beins.',
+  easier:'Leichter: erst nur das Bein strecken, die Hände bleiben am Boden.'},
  catcow:{rows:[['Hände','Unter den Schultern, Finger gespreizt, die ganze Handfläche drückt in den Boden',J.haende],
    ['Knie','Unter der Hüfte, hüftbreit. Fußrücken liegen flach auf der Matte',[3,5,4,6]],
    ['Rücken','Bewegt sich Wirbel für Wirbel: rund nach oben (Katze), dann sanft durchhängen (Kuh)',J.ruecken],
@@ -725,7 +867,7 @@ function snapshotDE(){
   DATA_DE.ex={};Object.keys(EX).forEach(k=>{const e=EX[k];DATA_DE.ex[k]={n:e.n,setup:e.setup,cues:e.cues,bad:e.bad,easier:e.easier,rh:e.rh,where:e.hold&&e.hold.where};});
   DATA_DE.body={};Object.keys(BODY).forEach(k=>{DATA_DE.body[k]={rows:BODY[k].rows.map(r=>[r[0],r[1]]),feel:BODY[k].feel,easier:BODY[k].easier};});
   DATA_DE.tests=TESTS.map(t=>({title:t.title,text:t.text,say:t.say,choice:t.choice&&t.choice.map(c=>c[1]),options:t.options&&t.options.map(o=>o[1]),harderNote:t.harderNote}));
-  DATA_DE.maps={PAT:Object.fromEntries(Object.entries(PAT).map(([k,v])=>[k,v.n])),GOALS:{...GOALS},LIMITS:{...LIMITS},POSSAY:{...POSSAY},EQSAY:{...EQSAY},EQN:{...EQN},REACHN:{...REACHN},REACHS:{...REACHS}};
+  DATA_DE.maps={PAT:Object.fromEntries(Object.entries(PAT).map(([k,v])=>[k,v.n])),MUSN:{...MUSN},AREAN:{...AREAN},GOALS:{...GOALS},LIMITS:{...LIMITS},POSSAY:{...POSSAY},EQSAY:{...EQSAY},EQN:{...EQN},REACHN:{...REACHN},REACHS:{...REACHS}};
   DATA_DE.tempo=Object.fromEntries(Object.entries(TEMPO).map(([k,v])=>[k,[v[2],v[3]]]));
   DATA_DE.numw=NUMW.slice();
 }
@@ -738,7 +880,7 @@ function applyLang(){
   TESTS.forEach((t,i)=>{const de=DATA_DE.tests[i],en=D&&D.tests[i];const src=en?Object.assign({},de,en):de;t.title=src.title;t.text=src.text;t.say=src.say;t.harderNote=src.harderNote;
     if(t.choice)t.choice.forEach((c,j)=>c[1]=src.choice[j]);if(t.options)t.options.forEach((o,j)=>o[1]=src.options[j]);});
   const M=D?D.maps:DATA_DE.maps;
-  Object.keys(PAT).forEach(k=>PAT[k].n=M.PAT[k]);['GOALS','LIMITS','POSSAY','EQSAY','EQN','REACHN','REACHS'].forEach(n=>{const o={GOALS,LIMITS,POSSAY,EQSAY,EQN,REACHN,REACHS}[n];Object.keys(o).forEach(k=>o[k]=M[n][k]);});
+  Object.keys(PAT).forEach(k=>PAT[k].n=M.PAT[k]);['GOALS','LIMITS','POSSAY','EQSAY','EQN','REACHN','REACHS','MUSN','AREAN'].forEach(n=>{const o={GOALS,LIMITS,POSSAY,EQSAY,EQN,REACHN,REACHS,MUSN,AREAN}[n];Object.keys(o).forEach(k=>o[k]=M[n][k]);});
   Object.keys(TEMPO).forEach(k=>{const w=(D&&D.tempo[k])||DATA_DE.tempo[k];if(TEMPO[k].length>2){TEMPO[k][2]=w[0];TEMPO[k][3]=w[1];}});
   NUMW=D?D.numw:DATA_DE.numw;
   document.documentElement.lang=LANG;
@@ -749,7 +891,7 @@ function setLang(pref){
 }
 
 /* ---------- Speicher ---------- */
-const APP_VERSION='4.6';
+const APP_VERSION='4.7';
 const KEY='mattenzeit-v1';
 const DAY=864e5;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -785,6 +927,7 @@ function migrate(s){
   }
   if(!s.tempo)s.tempo='normal';
   if(!s.schema4){s.schema4=1;if(s.levels&&s.levels.hinge>=2)s.levels.hinge+=1;}
+  if(!s.schema5){s.schema5=1;if(s.levels&&s.levels.core>=1)s.levels.core+=1;}
   return s;
 }
 function load(){try{const r=localStorage.getItem(KEY);if(r){const s=JSON.parse(r);if(s&&(s.v===1||s.v===2))return migrate(s);}}catch(e){}return null;}
@@ -820,8 +963,12 @@ function targets(){const f=(state.body.freq||3)/3;const t={};MAIN.forEach(p=>t[p
   return t;}
 
 /* ---------- Trainingsvorschlag ---------- */
+function lastDone(id){for(let i=state.sessions.length-1;i>=0;i--){if(state.sessions[i].items.some(x=>x.id===id))return i;}return -1;}
 function pickEx(p){
-  const ch=CHAINS[p];const lvl=Math.min(state.levels[p]||0,ch.length-1);
+  const ch=CHAINS[p];
+  if(ROTATE[p]){const ok=ch.filter(id=>available(id)&&allowed(id));if(!ok.length)return null;
+    /* die Übung, die am längsten nicht dran war */
+    return ok.slice().sort((a,b)=>lastDone(a)-lastDone(b)||ch.indexOf(a)-ch.indexOf(b))[0];}const lvl=Math.min(state.levels[p]||0,ch.length-1);
   for(let i=lvl;i>=0;i--){if(available(ch[i])&&allowed(ch[i]))return ch[i];}
   return null;
 }
@@ -1155,6 +1302,7 @@ function testRun(){
   const T=ui.test,t=curTest();
   T.phase='count';T.end=Date.now()+3500;T.said={};
   say(t.mode==='watch'&&t.key==='balance'?'Auf ein Bein stellen. Bei Los Augen zu.':`${t.title}. Bereit machen.`,{interrupt:true});
+  if(t.mode==='paced'){T.end+=3500;say(countHint(t.tempo));}
   clearInterval(tick);tick=setInterval(testTick,150);render();
 }
 function testTick(){
@@ -1642,6 +1790,7 @@ function vDetail(){
       <span class="small muted">Aktuell: <b class="num">${doseText(e,st.dose)}</b> ${doseUnit(e)}${ht?`, ${ht}`:''}</span></div>
     <div class="setup"><b>Ausgangsposition:</b> ${esc(e.setup)}</div>
     <div class="stack" style="gap:6px"><h3>Darauf achten</h3><ul class="clean ok">${e.cues.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
+    ${musHTML(id)}
     ${bodyHTML(id,true)}
     <div class="stack" style="gap:6px"><h3>Typische Fehler</h3><ul class="clean x">${e.bad.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
     ${e.eq?`<p class="small"><b>Ausrüstung:</b> ${e.eq.map(q=>EQN[q]).join(', ')}${available(id)?'':' <span style="color:var(--warn)">(nicht vorhanden)</span>'}</p>`:'<p class="small"><b>Ausrüstung:</b> nur Matte</p>'}
@@ -1679,6 +1828,7 @@ function vBrief(){
   ${b.ids.map(id=>{const e=EX[id],st=exState(id);const it=ui.plan.items.find(x=>x.id===id);const ht=holdText(e,it?it.hold:0);
     return `<section class="card">
     <div class="row between"><div class="stack" style="gap:4px">${patHTML(e.p)}<h2>${e.n}</h2></div>${statusTag(st.status)}</div>
+    ${musChips(id)}
     <div class="stage${ui.bodyOpen&&ui.bodyOpen[id]?' stick':''}">${figHTML(id,true,(b.slow===id?'data-slow="1" ':'')+hlAttr(id))}</div>
     <div class="setup"><b>Ausgangsposition:</b> ${esc(e.setup)}</div>
     <ul class="clean ok">${e.cues.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
@@ -1737,7 +1887,7 @@ function startRest(){
   if(s.round&&prev.round&&s.round!==prev.round)say(s.round===s.rounds?'Jetzt kommt die letzte Runde.':`Jetzt Runde ${s.round} von ${s.rounds}.`);
   const label=r.i===N-1?'Letzte Übung':'Als Nächstes';
   if(s.pb){const b=pbBest(s.id);
-    say(`${label}: ${e.n}. ${lx('Dieser Satz ist ein Bestwert-Versuch: so viele saubere Wiederholungen wie möglich, im Takt.','This set is a personal-best attempt: as many clean reps as possible, in rhythm.')}${b?' '+lx(`Dein Bestwert: ${b}.`,`Your best: ${b}.`):''} ${lx('Wenn du lieber normal trainierst, tippe auf Normal trainieren.','If you’d rather train normally, tap Train normally.')}`);}
+    say(`${label}: ${e.n}. ${lx('Dieser Satz ist ein Bestwert-Versuch: so viele saubere Wiederholungen wie möglich, im Takt.','This set is a personal-best attempt: as many clean reps as possible, in rhythm.')} ${countHint(tempoOf(s.id,s.hold))}${b?' '+lx(`Dein Bestwert: ${b}.`,`Your best: ${b}.`):''} ${lx('Wenn du lieber normal trainierst, tippe auf Normal trainieren.','If you’d rather train normally, tap Train normally.')}`);}
   else if(s.easy)say(`${label}: ${e.n}. ${lx(`Nach dem Bestwert-Versuch locker ausklingen: ${doseSpeech(e,s)}.`,`After the best attempt, ease off: ${doseSpeech(e,s)}.`)}`);
   else if(s.reduced)say(`${label}: ${e.n}. ${lx(`Runde ${s.round}, etwas weniger: ${doseSpeech(e,s)}.`,`Round ${s.round}, a bit less: ${doseSpeech(e,s)}.`)}`);
   else say(`${label}: ${e.n}, ${doseSpeech(e,s)}.${s.learn?' Lernsatz, etwas leichter.':''}`);
@@ -1769,12 +1919,17 @@ function beginWork(){
 /* ---------- Takt-Baustein: Training (Tempo-Coach) und Test ---------- */
 /* Seitenwechsel: eigene Ansage und Dauer pro Übung */
 function switchOf(id){const S={
-  wgs:[5000,'Seite wechseln: anderes Bein nach vorn, Hände innen neben den Fuß.','Switch sides: other leg forward, hands inside the foot.'],
+  wgs:[6000,'Seite wechseln: zurück in den Stand, dann das andere Bein nach vorn, Hände innen neben den Fuß.','Switch sides: back to standing, then the other leg forward, hands inside the foot.'],
+  sideleg:[5000,'Auf die andere Seite legen.','Lie on your other side.'],
   bss:[6000,'Seite wechseln: anderer Fuß auf den Stuhl.','Switch sides: other foot on the chair.'],
   lunge:[1500,'Andere Seite.','Other side.',1],
   slbridge:[2500,'Bein wechseln.','Switch legs.'],
   sideplank:[5000,'Auf die andere Seite legen.','Lie on your other side.']}[id]||[4000,'Seite wechseln.','Switch sides.'];
   return {ms:S[0],text:lx(S[1],S[2]),short:!!S[3]};}
+/* Im Zählmodus sagt die Stimme die Zahl statt des Rückworts; vorher einmal ankündigen */
+function countHint(T){if(!T)return '';const W=T.words;const a=tr(W[0]),b=tr(W[1]);const h=T.hold>0;
+  return lx(`Statt „${W[1]}“ sage ich die Zahl: ${W[0]}${h?', Halten':''}, eins. ${W[0]}${h?', Halten':''}, zwei.`,
+    known(`Instead of “${b}” I’ll say the number: ${a}${h?', hold':''}, one. ${a}${h?', hold':''}, two.`));}
 function makePacer(o){const now=Date.now();
   return {id:o.id,tempo:o.tempo,reps:o.reps,sides:!!o.sides,test:!!o.test,onDone:o.onDone,side:1,rep:1,counted:0,ph:'pre',t0:now,t1:now+900,said:{},nextWord:null};}
 function pacerStep(p){
@@ -1972,7 +2127,7 @@ function applyFeedback(){
       else{clear=0;status='learning';}}
     else if(status==='new')status='learning';
     const patch={dose,status,clear,hold};
-    const ch=CHAINS[e.p];const lv=ch?ch.indexOf(it.id):-1;
+    const ch=ROTATE[e.p]?null:CHAINS[e.p];const lv=ch?ch.indexOf(it.id):-1;
     if(ch&&lv>=0&&dose>=e.max&&(it.rating==='easy'||it.rating==='ok')&&!it.pain&&lv<ch.length-1){
       let j=lv+1;while(j<ch.length&&!(available(ch[j])&&allowed(ch[j])))j++;
       const nx=j<ch.length?ch[j]:ch[lv+1];patch.dose=e.max;
@@ -2075,7 +2230,7 @@ function vProgress(){
       return tile('pd','body',lx('Bauchumfang','Waist'),wm.length>1?`${d>0?'+':''}${fmtN(d)} cm`:`${fmtN(wm[0].waist)} cm`,known((wm.length>1?lx('seit Start','since start'):lx('erste Messung','first measurement'))+(wt?` · ${lx('Gewicht','weight')} ${wt.down?'↘':wt.t==='stabil'?'→':'↗'}`:'')),d<0?'var(--good)':null);})()
     :tile('pd','body',lx('Körperwerte','Body'),lx('messen','measure'),lx('Gewicht und Bauchumfang','Weight and waist'));
   const lvTile=lvEv?tile('pd','chains',lx('Aufgestiegen','Stepped up'),esc(EX[lvEv.ex]?EX[lvEv.ex].n:''),relDay(lvEv.ts))
-    :tile('pd','chains',lx('Stufen','Levels'),`${MAIN.reduce((a,p)=>a+(state.levels[p]||0),0)}`,lx('Aufstiege bisher','step-ups so far'));
+    :tile('pd','chains',lx('Stufen','Levels'),`${LEVELED.reduce((a,p)=>a+(state.levels[p]||0),0)}`,lx('Aufstiege bisher','step-ups so far'));
   const ratings=lastTest?ratingsFor(lastTest.results):{};
   const due=lastTest?Math.ceil(((lastTest.ts||new Date(lastTest.date).getTime())+28*DAY-Date.now())/DAY):null;
   const tracked=Object.keys(EX).filter(id=>state.ex[id]&&!EX[id].hidden&&EX[id].p!=='mobility');
@@ -2106,6 +2261,7 @@ function vProgress(){
        ['tests',lx('Einstufungstests','Fitness tests'),lx('Vergleich und Einordnung','Comparison and rating')],
        ['sessions',lx('Letzte Trainings','Recent workouts'),(()=>{const l=state.sessions.filter(x=>!x.example).slice(-1)[0];return l?lx(`zuletzt ${relDay(l.ts||new Date(l.date).getTime())}`,`last ${relDay(l.ts||new Date(l.date).getTime())}`):lx('noch keine','none yet');})()],
        ['milestones',lx('Meilensteine','Milestones'),lx('Dein Weg als Zeitleiste','Your journey as a timeline')],
+       ['muscles',lx('Muskeln diese Woche','Muscles this week'),(()=>{const g=musGaps();return g.length?known(lx('kaum: ','barely: ')+g.map(a=>AREAN[a]).join(', ')):lx('letzte 7 Tage','last 7 days');})()],
        ['balance',lx('Balance der Bewegungsmuster','Movement pattern balance'),lx('letzte 7 Tage','last 7 days')],
        ['data',lx('Profil, Daten und Sicherung','Profile, data and backup'),state.lastBackup?lx(`Letzte Sicherung ${relDay(new Date(state.lastBackup).getTime())}`,`Last backup ${relDay(new Date(state.lastBackup).getTime())}`):lx('noch keine Sicherung','no backup yet')]]
       .map(([v,t,sub],i,a)=>`<button class="morerow" data-act="pd" data-v="${v}" style="${i<a.length-1?'border-bottom:1px solid var(--line)':''}"><span class="stack" style="gap:0"><b>${t}</b><span class="small muted">${sub}</span></span><span aria-hidden="true">›</span></button>`).join('')}
@@ -2113,9 +2269,26 @@ function vProgress(){
 }
 function statusTagText(st){return st==='new'?lx('neu','new'):st==='learning'?lx('in Übung','learning'):lx('sicher','confident');}
 
+function areaVals(){const W=musWeek(since(7));const a={};AREAS.forEach(([k,ms])=>a[k]=Math.max(...ms.map(m=>W.v[m])));return {a,W};}
+function musGaps(){const {a,W}=areaVals();if(!W.n)return [];return AREAS.map(x=>x[0]).filter(k=>a[k]<2);}
+function vMuscles(back){const {a,W}=areaVals();const fill={};
+  Object.keys(W.v).forEach(m=>{const l=musLevel(W.v[m]);if(l)fill[m]=`var(--mh${l})`;});
+  const gaps=musGaps();const f=(state.body.freq||3)/3;const fmtS=v=>Math.round(v*2)/2===Math.round(v)?String(Math.round(v)):fmtN(Math.round(v*2)/2);
+  return `${back}<header class="stack" style="gap:4px"><span class="eyebrow">${lx(`Letzte 7 Tage · ${W.n} ${W.n===1?'Training':'Trainings'}`,`Last 7 days · ${W.n} ${W.n===1?'workout':'workouts'}`)}</span><h1>${lx('Muskeln diese Woche','Muscles this week')}</h1></header>
+  <section class="card" style="gap:10px">${bodyMapsHTML(fill)}
+    <div class="mscale">${lx('wenig','little')} <i style="background:var(--mus-off)"></i><i style="background:var(--mh1)"></i><i style="background:var(--mh2)"></i><i style="background:var(--mh3)"></i><i style="background:var(--mh4)"></i> ${lx('viel','a lot')}</div>
+    <p class="small muted" style="text-align:center;margin:0">${lx('Je dunkler, desto mehr Sätze. Mitarbeitende Muskeln zählen halb, Dehnen zählt nicht.','The darker, the more sets. Assisting muscles count half, stretching doesn’t count.')}</p></section>
+  ${!W.n?`<section class="card"><p class="small muted" style="margin:0">${lx('Diese Woche noch kein Training. Die Karte füllt sich mit jedem Training.','No workout this week yet. The map fills up with every workout.')}</p></section>`
+   :gaps.length?`<section class="card" style="gap:6px;background:color-mix(in srgb,var(--warn) 10%,var(--surface));border-color:color-mix(in srgb,var(--warn) 35%,var(--line))"><b>${known(lx('Kaum trainiert: ','Barely trained: ')+gaps.map(k=>AREAN[k]).join(', '))}</b>
+     <span class="small muted">${lx('Der Trainingsvorschlag nimmt zuerst, was diese Woche zu kurz kam.','The workout suggestion picks first what came up short this week.')}</span></section>`
+   :`<section class="card" style="gap:6px"><b>${lx('Alles dabei diese Woche','Everything covered this week')}</b></section>`}
+  <section class="card" style="gap:0"><div class="row between" style="align-items:baseline;padding-bottom:4px"><h3>${lx('Sätze je Bereich','Sets per area')}</h3><span class="small muted">${lx('Sätze','Sets')}</span></div>
+    ${AREAS.map(([k])=>{const v=a[k];const l=musLevel(v);return `<div class="marea"><span>${AREAN[k]}</span><span class="mbar"><span style="width:${Math.min(100,v/(20*f)*100)}%;background:${l?`var(--mh${l})`:'var(--mus-off)'}"></span></span><span class="num small muted" style="text-align:right">${fmtS(v)}</span></div>`;}).join('')}
+  </section>`;}
 function vProgressDetail(k){
   const back=`<header class="row" style="gap:10px"><button class="iconbtn" data-act="pdback" aria-label="${lx('Zurück','Back')}">${known('‹ '+lx('Verlauf','Progress'))}</button></header>`;
   const B=state.body;
+  if(k==='muscles')return vMuscles(back);
   if(k==='weeks'){const ws=weeksData(8);const W=weekStats();const cal=weeksData(12);
     return `${back}<h1>${lx('Wochen','Weeks')}</h1>
     <section class="card"><div class="row between"><h3>${lx('Minuten pro Woche','Minutes per week')}</h3><span class="small muted">${lx(`Ziel: ${W.freq} Trainings`,`Goal: ${W.freq} workouts`)}</span></div>${barsHTML(ws,'min')}</section>
@@ -2192,7 +2365,7 @@ function vProgressDetail(k){
       <span class="stack" style="gap:0;text-align:left"><span class="small muted">${new Date(x.t).toLocaleDateString(LOC(),{day:'numeric',month:'long'})}</span><b>${esc(x.title)}</b></span></${x.go?'button':'div'}>`).join('')}</section>`
       :`<section class="card"><p class="small muted">${lx('Noch keine Meilensteine. Sie entstehen von selbst: Bestwerte, Aufstiege, sichere Übungen, Tests.','No milestones yet. They come by themselves: personal bests, step-ups, solid exercises, tests.')}</p></section>`}`;}
   if(k==='chains'){return `${back}<h1>${lx('Deine Stufen','Your levels')}</h1>
-    ${MAIN.map(p=>{const ch=CHAINS[p];const lv=state.levels[p]||0;return `<section class="card" style="gap:8px"><div class="row between"><h3>${PAT[p].n}</h3><span class="small muted">${lx(`Stufe ${lv+1} von ${ch.length}`,`Level ${lv+1} of ${ch.length}`)}</span></div>
+    ${LEVELED.map(p=>{const ch=CHAINS[p];const lv=state.levels[p]||0;return `<section class="card" style="gap:8px"><div class="row between"><h3>${PAT[p].n}</h3><span class="small muted">${lx(`Stufe ${lv+1} von ${ch.length}`,`Level ${lv+1} of ${ch.length}`)}</span></div>
       <div class="chain">${ch.map((id,i)=>{const ev=(state.events||[]).filter(e=>e.kind==='levelup'&&e.ex===id).slice(-1)[0];const ok=available(id)&&allowed(id);
         return `<button class="chainstep ${i<lv?'done':i===lv?'cur':''}" data-act="detail" data-v="${id}"><span class="dotc">${i<lv?'✓':i===lv?'●':''}</span><span class="stack" style="gap:0;text-align:left"><b>${EX[id].n}</b><span class="small muted">${i===lv?lx('aktuell','current'):i<lv?(ev?new Date(ev.ts).toLocaleDateString(LOC(),{day:'numeric',month:'long'}):lx('geschafft','done')):(ok?(i===lv+1?lx('als Nächstes','up next'):lx('später','later')):(EX[id].eq?known(lx('braucht ','needs ')+(EX[id].eq||[]).map(q=>EQN[q]).join(', ')):lx('wegen Beschwerden ausgelassen','left out because of your problems')))}</span></span></button>`;}).join('')}</div></section>`;}).join('')}`;}
   if(k.startsWith('ex:')){const id=k.slice(3),e=EX[id];if(!e)return back;const st=exState(id);const ser=exSeriesAll(id);

@@ -62,6 +62,18 @@ data: {
   pullapart:{n:'Band Pull-Apart',where:'out wide',setup:'Hold the band shoulder-width, arms straight in front of your chest.',
    cues:['Hold the band shoulder-width, arms straight in front of your chest','Pull the band apart to your chest','Squeeze your shoulder blades, return slowly'],
    bad:['Elbows bend a lot','Shoulders shrug up'],rh:['Apart','Back']},
+  pikepush:{n:'Pike Push-up',setup:'High plank, then push your hips up until your body forms an upside-down V. Hands shoulder-width.',
+   cues:['Hips high, your body forms an upside-down V','Lower your head between your hands toward the floor, elbows point diagonally back','Push back up strongly until your arms are straight'],
+   bad:['Hips drop, then it turns into a regular push-up','Elbows flare far out to the side']},
+  calfraise:{n:'Calf Raise',where:'at the top',setup:'Stand tall, feet hip-width. One hand on a wall or the back of a chair for balance.',
+   cues:['Push up onto the balls of your feet as high as you can','Hold briefly at the top, weight over the big toe','Lower slowly until your heels touch the floor'],
+   bad:['Feet roll outward','Bouncing with momentum instead of control'],rh:['Up','Down']},
+  sideleg:{n:'Side-Lying Leg Raise',where:'at the top',setup:'Lie on your side, the lower arm supports your head, legs straight on top of each other.',
+   cues:['Body in one line, the pelvis stays stacked and doesn’t roll back','Lift the top leg straight, toes point forward, not to the ceiling','Lower slowly without resting the leg'],
+   bad:['Pelvis rolls back, then the front of the thigh works instead of the hip','Swinging the leg up too high'],rh:['Up','Down']},
+  birddog:{n:'Bird Dog',where:'extended',setup:'On all fours: hands under your shoulders, knees under your hips, back flat.',
+   cues:['Extend opposite arm and leg long until they form a line with your back','Your pelvis stays level, as if a glass of water stood on your back','Slowly back, then the other side'],
+   bad:['Arching the back because the leg goes too high','Pelvis twists open toward the extended leg'],rh:['Reach','Back']},
   deadbug:{n:'Dead Bug',setup:'Arms to the ceiling, knees bent above your hips.',
    cues:['On your back, arms to the ceiling, knees above your hips','Slowly extend opposite arm and leg','Lower back stays on the floor'],
    bad:['Arching the back','Too fast']},
@@ -130,6 +142,14 @@ data: {
   pullapart:{rows:[['Feet','Hip-width, knees soft'],['Arms','Straight in front of your chest, elbows only slightly bent'],['Hands','Hold the band shoulder-width, thumbs up'],['Shoulders','Stay down, away from your ears'],['Back','Upright, ribs stay down'],['Breathing','Exhale as you pull apart, inhale on the way back']],
    feel:'At the back of your shoulders and between your shoulder blades.',
    easier:'Easier: grip the band wider.'},
+  pikepush:{rows:[['Hands','Shoulder-width, fingers spread, the whole palm presses into the floor'],['Hips','Stay high above your shoulders, your body forms an upside-down V'],['Legs','Straight or slightly bent, feet hip-width'],['Elbows','Point diagonally back, not far out to the side'],['Head','Lowers between your hands, just in front of your fingertips']],
+   feel:'In the front and top of your shoulders and the back of your upper arms.',easier:'Easier: put your feet closer to your hands, bend your knees slightly or go only halfway down.'},
+  calfraise:{rows:[['Feet','Hip-width, toes point forward'],['Knees','Straight but not locked'],['Hips','Stay above your feet, don’t push forward'],['Hands','One hand lightly on the wall, just for balance']],
+   feel:'A strong burn in your calves, a clear squeeze at the top.',easier:'Harder: stand on a stair and let your heels sink below the edge, or do it on one leg.'},
+  sideleg:{rows:[['Head','Rests on your lower arm'],['Hips','Stacked on top of each other, tipping neither forward nor back'],['Top leg','Straight, the heel leads, toes point forward'],['Bottom leg','Lies straight or slightly bent on the mat'],['Top hand','Rests lightly on the mat in front of your belly']],
+   feel:'On the side of your hip, above your glutes. Not in the front of your thigh.',easier:'Easier: lift less high. Harder: a mini band around your ankles.'},
+  birddog:{rows:[['Hands','Under your shoulders, fingers spread'],['Knees','Under your hips, hip-width'],['Back','Stays long and flat, no arch'],['Arm and leg','Extend opposite arm and leg, only as far as in line with your back'],['Head','In line with your spine, eyes on the mat'],['Breathing','Breathe out as you extend']],
+   feel:'Deep in your belly and lower back, plus in the glute of the extended leg.',easier:'Easier: extend only the leg at first, your hands stay on the floor.'},
   deadbug:{rows:[['Back','Your lower back stays on the mat the whole time'],['Arms','Vertical to the ceiling, above your shoulders'],['Knees','Bent at a right angle above your hips'],['Legs','The straight leg only lowers as far as your back stays down'],['Head','Rests relaxed on the mat'],['Breathing','Exhale as you extend, inhale as you bring it back']],
    feel:'Deep in your belly. Your lower back stays relaxed.',
    easier:'Easier: only extend the leg, the arms stay up.'},
@@ -160,7 +180,9 @@ data: {
    options:['To the knees','To the shins','To the ankles','Fingertips on the floor','Palms on the floor']}
  ],
  maps:{
-  PAT:{squat:'Squat',lunge:'Single leg',hinge:'Hip hinge',push:'Push',pull:'Pull',core:'Core',mobility:'Mobility',cardio:'Cardio'},
+  PAT:{squat:'Squat',lunge:'Single leg',hinge:'Hip hinge',push:'Push',pull:'Pull',core:'Core',shoulder:'Shoulders',side:'Calves & hips',mobility:'Mobility',cardio:'Cardio'},
+  MUSN:{quads:'Front thighs',glutes:'Glutes',hamstrings:'Hamstrings',adductors:'Inner thighs',hipside:'Outer hips',calves:'Calves',abs:'Abs',obliques:'Obliques',lowerback:'Lower back',chest:'Chest',shoulders:'Shoulders',triceps:'Triceps',biceps:'Biceps',forearms:'Forearms',upperback:'Upper back',lats:'Lats',traps:'Neck'},
+  AREAN:{legs:'Front legs & glutes',ham:'Hamstrings',calves:'Calves',hipside:'Outer hips',chest:'Chest & triceps',shoulders:'Shoulders',back:'Back & biceps',core:'Core'},
   GOALS:{fitter:'Get fitter overall',kraft:'More strength',beweglich:'More mobile',ruecken:'Stronger back',abnehmen:'Lose weight'},
   LIMITS:{knee:'Knee',back:'Back',shoulder:'Shoulder'},
   POSSAY:{hang:'Stand under the bar.',stand:'Stand up.',back:'Lie on your back.',prone:'Lie on your front.',quad:'Get on all fours.',floor:'Down on the mat.',side:'Lie on your side.'},
@@ -171,7 +193,7 @@ data: {
  },
  tempo:{squat:['Down','Up'],goblet:['Down','Up'],lunge:['Step back and down','And up'],bss:['Down','Up'],kneepush:['Down','Up'],pushup:['Down','Up'],
   deadbug:['Reach','Back'],catcow:['Exhale, round','Inhale'],wgs:['Arm up','Back'],bridge:['Up','Down'],slbridge:['Up','Down'],goodmorning:['Down','Up'],
-  superman:['Up','Down'],bandrow:['Pull','Back'],tablerow:['Up','Down'],pullapart:['Apart','Back'],negpullup:['Slowly down','Back up'],pullup:['Up','Down']},
+  superman:['Up','Down'],bandrow:['Pull','Back'],tablerow:['Up','Down'],pullapart:['Apart','Back'],negpullup:['Slowly down','Back up'],pullup:['Up','Down'],pikepush:['Down','Up']},
  numw:['zero','one','two','three','four','five','six']
 },
 exact: {
@@ -588,7 +610,7 @@ exact: {
 },
 rx: [
 [
-"^[\\d★ –]+( s)?( – [\\d★]+( s)?)*( reps| seconds)?( per side)?(, hold \\d+ s (at the top|at the bottom|at the back|out wide))?$",
+"^[\\d★ –]+( s)?( – [\\d★]+( s)?)*( reps| seconds)?( per side)?(, hold \\d+ s (at the top|at the bottom|at the back|out wide|extended))?$",
 "$&"
 ],
 [
@@ -624,7 +646,7 @@ rx: [
 "Forward bend: $1"
 ],
 [
-"^· hold \\d+ s (at the top|at the bottom|at the back|out wide)$",
+"^· hold \\d+ s (at the top|at the bottom|at the back|out wide|extended)$",
 "$&"
 ],
 [
@@ -632,7 +654,7 @@ rx: [
 "$&"
 ],
 [
-"^hold \\d+ s (at the top|at the bottom|at the back|out wide)\\.$",
+"^hold \\d+ s (at the top|at the bottom|at the back|out wide|extended)\\.$",
 "$&"
 ],
 [
@@ -704,15 +726,15 @@ rx: [
 "$&"
 ],
 [
-"^\\d+ × \\d+( s)?( reps| seconds)?( per side)?(, hold \\d+ s (at the top|at the bottom|at the back|out wide))?$",
+"^\\d+ × \\d+( s)?( reps| seconds)?( per side)?(, hold \\d+ s (at the top|at the bottom|at the back|out wide|extended))?$",
 "$&"
 ],
 [
-"^(reps|seconds)( per side)?(, hold \\d+ s (at the top|at the bottom|at the back|out wide))?$",
+"^(reps|seconds)( per side)?(, hold \\d+ s (at the top|at the bottom|at the back|out wide|extended))?$",
 "$&"
 ],
 [
-"^hold \\d+ s (at the top|at the bottom|at the back|out wide)$",
+"^hold \\d+ s (at the top|at the bottom|at the back|out wide|extended)$",
 "$&"
 ],
 [

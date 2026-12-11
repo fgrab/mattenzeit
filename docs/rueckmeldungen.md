@@ -46,11 +46,12 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 - ✅ **Übungen für die Klimmzugstange (32):** Hängen, Negativer Klimmzug, Klimmzug als Fortsetzung der Zieh-Kette; Stufenlogik springt über nicht verfügbare Geräte
 - ✅ **Hinweise auf eine iOS-Version aus der App entfernen (33):** bleiben nur hier in der Dokumentation
 
-### Nächste Version 4.7 (geplant)
-- **Ankündigung beim Zählen (34):** vor Bestwert-Versuch und Test: „Statt ‚Hoch‘ zähle ich mit“
-- **Seitenwechsel Weltbeste Dehnung länger (35):** 6 s, Ansage „zurück in den Stand, dann anderes Bein nach vorn“
-- **Muskeln sichtbar machen (36):** Muskel-Schilder pro Übung (Haupt- und Mitarbeit), Körperkarte vorn/hinten, Wochenübersicht der Muskeln im Verlauf; Körperkarte erst als Entwurf
-- **Lücken in der Muskelabdeckung schließen (37):** Pike-Liegestütz (Schultern), Wadenheben, seitliches Beinheben (Hüfte seitlich), Bird Dog (Rumpf gegen Drehung); neue Bewegungsmuster „Schultern“ und „Waden/Hüfte seitlich“
+### Version 4.7 ✅ umgesetzt
+Entwürfe Körperkarte: dritte Reihe auf https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
+- ✅ **Ankündigung beim Zählen (34):** vor Bestwert-Versuch und Takt-Test: „Statt ‚Hoch‘ sage ich die Zahl: Runter, eins. Runter, zwei.“ (mit Haltezeit: „Hoch, Halten, eins“)
+- ✅ **Seitenwechsel Weltbeste Dehnung länger (35):** 6 s, Ansage „zurück in den Stand, dann das andere Bein nach vorn, Hände innen neben den Fuß“
+- ✅ **Muskeln sichtbar machen (36):** Muskel-Schilder pro Übung (kräftig = Hauptarbeit, hell = arbeitet mit) in Übungsdetail und Einweisung; Körperkarte vorn/hinten im Übungsdetail; „Muskeln diese Woche“ im Verlauf unter „Mehr“ mit eingefärbter Karte, Hinweis auf kaum trainierte Bereiche und Sätzen je Bereich
+- ✅ **Lücken in der Muskelabdeckung geschlossen (37):** neue Übungen Pike-Liegestütz, Wadenheben, seitliches Beinheben, Bird Dog; neue Bewegungsmuster „Schultern“ (Pike-Liegestütz) und „Waden & Hüfte“ (Wadenheben und seitliches Beinheben im Wechsel); Bird Dog als Stufe 2 der Rumpf-Kette
 
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |
@@ -63,6 +64,7 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 | 6 | Sprachbefehle, Apple Health, Apple Watch, iCloud-Sync (5, 7) | L | hoch | Nur mit nativer iOS-App sinnvoll |
 
 ### Erledigt
+- **Version 4.7:** Zählmodus wird vorher angekündigt (34); längerer Seitenwechsel bei der Weltbesten Dehnung (35); Muskel-Schilder, Körperkarte und Wochenübersicht der Muskeln (36); Pike-Liegestütz, Wadenheben, seitliches Beinheben, Bird Dog und die Muster „Schultern“ und „Waden & Hüfte“ (37)
 - **Version 4.6:** Zählmodus ohne längere Pausen (28); Seitenwechsel mit eigener Ansage und Dauer pro Übung (29); „Letzte Trainings“ mit allen Sätzen in Reihenfolge (30); Wochenziel anteilig gefüllt (31); Hängen, Negativer Klimmzug, Klimmzug für die Klimmzugstange, Stufenlogik überspringt fehlende Geräte (32); iOS-Hinweise aus der App entfernt (33)
 - **Version 4.5:** absteigende Sätze (100 / 88 / 75 %) mit Ansage „Runde 3, etwas weniger“, Planübersicht zeigt die Menge pro Runde (26); Bestwert-Versuch immer in Runde 2, bei 3 Runden danach halbe Menge zum Ausklingen, bei 1 Runde kein Versuch (27)
 - **Version 4.4:** „Halbzeit“/„die letzte“ direkt an das Bewegungswort gehängt, keine längere Pause mehr (23); neuer Verlauf mit „Deine Erfolge“, Übungen mit Kurve, „Mehr“ inkl. Meilensteinen, Detailansichten mit Diagrammen für Körperwerte (Gewicht als Trendlinie plus Einzelwerte), Wochen/Kalorien, Tests, Stufen und jede Übung, auch vom Startbildschirm aus (24); Kalorien grob geschätzt in Zusammenfassung und Verlauf (25)
@@ -583,7 +585,7 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 ---
 
 ## 34. Ankündigung vor dem Zählen
-**Status:** für 4.7 geplant
+**Status:** ✅ umgesetzt in 4.7
 
 - Beim Bestwert-Versuch ersetzt seit 4.6 die Zahl das „Hoch“; beim ersten Mal wartet man auf das „Hoch“
 - In der Ansage vorher: „Statt ‚Hoch‘ zähle ich mit: Runter … eins … Runter … zwei.“ Auch beim Einstufungstest
@@ -591,7 +593,7 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 ---
 
 ## 35. Seitenwechsel Weltbeste Dehnung
-**Status:** für 4.7 geplant
+**Status:** ✅ umgesetzt in 4.7
 
 - 5 s reichen knapp nicht, weil man erst in den Stand zurück muss
 - Neu: 6 s, Ansage „Seite wechseln: zurück in den Stand, dann anderes Bein nach vorn, Hände innen neben den Fuß“
@@ -599,7 +601,7 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 ---
 
 ## 36. Muskeln sichtbar machen
-**Status:** für 4.7 geplant, Körperkarte erst als Entwurf
+**Status:** ✅ umgesetzt in 4.7 (Entwurf: Körperkarte schlicht aus Flächen, Liste „Sätze je Bereich“ bleibt)
 
 - Muskel-Schilder pro Übung: Hauptmuskeln kräftig, mitarbeitende blass; in Übungsbeschreibung und Einweisung
 - Körperkarte: einfache Silhouette vorn/hinten mit eingefärbten Muskeln
@@ -608,7 +610,7 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 ---
 
 ## 37. Lücken in der Muskelabdeckung
-**Status:** für 4.7 geplant
+**Status:** ✅ umgesetzt in 4.7
 
 Gut abgedeckt: Beine vorn, Po, Beinrückseite, Brust, oberer Rücken, Rumpf vorn/seitlich, unterer Rücken. Lücken:
 - **Schultern, Drücken nach oben:** Pike-Liegestütz (später mit Kettlebell Schulterdrücken)
