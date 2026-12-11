@@ -46,6 +46,12 @@ Entwürfe: https://claude.ai/artifact/EhWjh17b6A27FTXxoYEz2n
 - ✅ **Übungen für die Klimmzugstange (32):** Hängen, Negativer Klimmzug, Klimmzug als Fortsetzung der Zieh-Kette; Stufenlogik springt über nicht verfügbare Geräte
 - ✅ **Hinweise auf eine iOS-Version aus der App entfernen (33):** bleiben nur hier in der Dokumentation
 
+### Nächste Version 4.7 (geplant)
+- **Ankündigung beim Zählen (34):** vor Bestwert-Versuch und Test: „Statt ‚Hoch‘ zähle ich mit“
+- **Seitenwechsel Weltbeste Dehnung länger (35):** 6 s, Ansage „zurück in den Stand, dann anderes Bein nach vorn“
+- **Muskeln sichtbar machen (36):** Muskel-Schilder pro Übung (Haupt- und Mitarbeit), Körperkarte vorn/hinten, Wochenübersicht der Muskeln im Verlauf; Körperkarte erst als Entwurf
+- **Lücken in der Muskelabdeckung schließen (37):** Pike-Liegestütz (Schultern), Wadenheben, seitliches Beinheben (Hüfte seitlich), Bird Dog (Rumpf gegen Drehung); neue Bewegungsmuster „Schultern“ und „Waden/Hüfte seitlich“
+
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |
 |---|---|---|---|---|
@@ -573,4 +579,43 @@ Rückmeldung eines sportlichen Testers: Bei der Glute Bridge gibt es keine Oberg
 
 - Ohne feste Planung einer iOS-App die Hinweise in der App entfernen: Satz zu Apple Health bei der Tagesform, Karte „In Apple Health“ nach dem Training, Apple-Health-Karte unter „Profil und Daten“
 - Die Ideen bleiben in dieser Liste (Punkt 12 in „Offen“: Sprachbefehle, Apple Health, Apple Watch, iCloud-Sync)
+
+---
+
+## 34. Ankündigung vor dem Zählen
+**Status:** für 4.7 geplant
+
+- Beim Bestwert-Versuch ersetzt seit 4.6 die Zahl das „Hoch“; beim ersten Mal wartet man auf das „Hoch“
+- In der Ansage vorher: „Statt ‚Hoch‘ zähle ich mit: Runter … eins … Runter … zwei.“ Auch beim Einstufungstest
+
+---
+
+## 35. Seitenwechsel Weltbeste Dehnung
+**Status:** für 4.7 geplant
+
+- 5 s reichen knapp nicht, weil man erst in den Stand zurück muss
+- Neu: 6 s, Ansage „Seite wechseln: zurück in den Stand, dann anderes Bein nach vorn, Hände innen neben den Fuß“
+
+---
+
+## 36. Muskeln sichtbar machen
+**Status:** für 4.7 geplant, Körperkarte erst als Entwurf
+
+- Muskel-Schilder pro Übung: Hauptmuskeln kräftig, mitarbeitende blass; in Übungsbeschreibung und Einweisung
+- Körperkarte: einfache Silhouette vorn/hinten mit eingefärbten Muskeln
+- Wochenübersicht der Muskeln im Verlauf: Körperkarte nach den letzten 7 Tagen eingefärbt, ergänzt die Balance der Bewegungsmuster
+
+---
+
+## 37. Lücken in der Muskelabdeckung
+**Status:** für 4.7 geplant
+
+Gut abgedeckt: Beine vorn, Po, Beinrückseite, Brust, oberer Rücken, Rumpf vorn/seitlich, unterer Rücken. Lücken:
+- **Schultern, Drücken nach oben:** Pike-Liegestütz (später mit Kettlebell Schulterdrücken)
+- **Waden:** Wadenheben, auf einer Stufe für mehr Bewegung
+- **Hüfte seitlich** (Abduktoren, kleiner Gesäßmuskel; stabilisiert die Knie): seitliches Beinheben im Liegen, mit Band Seitwärtsgehen
+- **Rumpf gegen Drehung:** Bird Dog, mit Band später Pallof-Press
+- **Senkrechtes Ziehen ohne Stange:** bleibt schwierig; Hinweis auf die Klimmzugstange
+- Bizeps, Trizeps, Unterarme arbeiten bei Liegestütz, Rudern, Hängen mit, keine eigenen Übungen
+- Neue Bewegungsmuster „Schultern“ und „Waden/Hüfte seitlich“, damit der Plan die neuen Übungen einbaut
 
