@@ -155,7 +155,11 @@ button.banner{font:inherit;color:inherit;cursor:pointer}
 .bodyrow.static{cursor:default}
 .feel{border-left:3px solid var(--good);padding:6px 10px;font-size:.92rem}
 .stage.stick{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-.sheet .stage.stick{top:-18px}
+.sheet .stage.stick{position:static;box-shadow:none}
+.sheet .stage.stick svg.fig{max-height:140px}
+/* Kopf mit Schließen und Figur bleibt oben stehen, damit Schließen immer erreichbar ist */
+.sheet-head{position:sticky;top:-18px;z-index:4;background:var(--bg);display:flex;flex-direction:column;gap:10px;padding:18px 0 8px;margin-top:-18px}
+body.sheet-open{overflow:hidden}
 .stage.stick svg.fig{max-height:170px;width:auto;margin:0 auto}
 svg.fig .hlj{fill:var(--accent);opacity:.6}
 svg.fig .hls{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;opacity:.55}
@@ -225,7 +229,7 @@ svg.fig .band{fill:none;stroke:var(--p-pull);stroke-width:2;stroke-dasharray:3 2
 .setup{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
 
 .sheet-back{position:fixed;inset:0;background:rgba(10,16,14,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 16px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;
   padding:18px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
 ul.clean{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:4px}
 ul.clean.x li::marker{content:"✕  ";color:var(--bad)}
@@ -891,7 +895,7 @@ function setLang(pref){
 }
 
 /* ---------- Speicher ---------- */
-const APP_VERSION='4.7';
+const APP_VERSION='4.7.1';
 const KEY='mattenzeit-v1';
 const DAY=864e5;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -1177,7 +1181,11 @@ function render(){
   $nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view?'page':'false'));
   const fn={settings:vSettings,today:vToday,library:vLibrary,progress:vProgress,gear:vGear,brief:vBrief,player:vPlayer,feedback:vFeedback,summary:vSummary,
     onboard:vOnboard,test:vTest,testdone:vTestDone}[view];
+  const prevDetail=ui.shownDetail;ui.shownDetail=ui.detail;
   $app.innerHTML=fn()+(ui.detail?vDetail():'');
+  document.body.classList.toggle('sheet-open',!!ui.detail);
+  /* frisch geöffnetes Blatt immer oben beginnen */
+  if(ui.detail&&ui.detail!==prevDetail){const sh=document.querySelector('.sheet');if(sh){sh.scrollTop=0;requestAnimationFrame(()=>{sh.scrollTop=0;});}}
   const up=document.getElementById('update');if(up)up.hidden=!(ui.waiting&&!['player','test'].includes(view));
   drawStatic();document.querySelectorAll('svg.fig[data-anim]').forEach(svg=>{const t=svg.dataset.sync?rhythmT():null;drawFig(svg,t==null?0:t);});translateDOM(document.body);
 }
@@ -1784,8 +1792,8 @@ function vDetail(){
   const easier=i>0?ch[i-1]:null,harder=i>=0&&i<ch.length-1?ch[i+1]:null;
   const ht=holdText(e,holdOf(id));
   return `<div class="sheet-back" data-act="closedetail"><div class="sheet" role="dialog" aria-label="${esc(e.n)}" data-stop="1">
-    <div class="row between"><div class="stack" style="gap:4px">${patHTML(e.p)}<h2>${e.n}</h2></div><button class="iconbtn" data-act="closedetail">Schließen</button></div>
-    <div class="stage${BODY[id]?' stick':''}">${figHTML(id,true,hlAttr(id))}</div>
+    <div class="sheet-head"><div class="row between"><div class="stack" style="gap:4px">${patHTML(e.p)}<h2>${e.n}</h2></div><button class="iconbtn" data-act="closedetail">Schließen</button></div>
+    <div class="stage${BODY[id]?' stick':''}">${figHTML(id,true,hlAttr(id))}</div></div>
     <div class="row wrap">${e.p!=='mobility'&&e.p!=='cardio'?statusTag(st.status):''}
       <span class="small muted">Aktuell: <b class="num">${doseText(e,st.dose)}</b> ${doseUnit(e)}${ht?`, ${ht}`:''}</span></div>
     <div class="setup"><b>Ausgangsposition:</b> ${esc(e.setup)}</div>

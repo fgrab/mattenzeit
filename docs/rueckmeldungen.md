@@ -64,6 +64,7 @@ Entwürfe Körperkarte: dritte Reihe auf https://claude.ai/artifact/EhWjh17b6A27
 | 6 | Sprachbefehle, Apple Health, Apple Watch, iCloud-Sync (5, 7) | L | hoch | Nur mit nativer iOS-App sinnvoll |
 
 ### Erledigt
+- **Version 4.7.1:** Übungsansicht aus dem Verlauf ließ sich auf dem iPhone nicht mehr schließen (Blatt sprang nach unten, Schließen nicht erreichbar). Jetzt bleiben Titel, Schließen und Figur oben stehen, das Blatt startet immer oben, die Seite dahinter scrollt nicht mehr mit
 - **Version 4.7:** Zählmodus wird vorher angekündigt (34); längerer Seitenwechsel bei der Weltbesten Dehnung (35); Muskel-Schilder, Körperkarte und Wochenübersicht der Muskeln (36); Pike-Liegestütz, Wadenheben, seitliches Beinheben, Bird Dog und die Muster „Schultern“ und „Waden & Hüfte“ (37)
 - **Version 4.6:** Zählmodus ohne längere Pausen (28); Seitenwechsel mit eigener Ansage und Dauer pro Übung (29); „Letzte Trainings“ mit allen Sätzen in Reihenfolge (30); Wochenziel anteilig gefüllt (31); Hängen, Negativer Klimmzug, Klimmzug für die Klimmzugstange, Stufenlogik überspringt fehlende Geräte (32); iOS-Hinweise aus der App entfernt (33)
 - **Version 4.5:** absteigende Sätze (100 / 88 / 75 %) mit Ansage „Runde 3, etwas weniger“, Planübersicht zeigt die Menge pro Runde (26); Bestwert-Versuch immer in Runde 2, bei 3 Runden danach halbe Menge zum Ausklingen, bei 1 Runde kein Versuch (27)
