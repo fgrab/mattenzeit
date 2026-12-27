@@ -53,6 +53,13 @@ Entwürfe Körperkarte: dritte Reihe auf https://claude.ai/artifact/EhWjh17b6A27
 - ✅ **Muskeln sichtbar machen (36):** Muskel-Schilder pro Übung (kräftig = Hauptarbeit, hell = arbeitet mit) in Übungsdetail und Einweisung; Körperkarte vorn/hinten im Übungsdetail; „Muskeln diese Woche“ im Verlauf unter „Mehr“ mit eingefärbter Karte, Hinweis auf kaum trainierte Bereiche und Sätzen je Bereich
 - ✅ **Lücken in der Muskelabdeckung geschlossen (37):** neue Übungen Pike-Liegestütz, Wadenheben, seitliches Beinheben, Bird Dog; neue Bewegungsmuster „Schultern“ (Pike-Liegestütz) und „Waden & Hüfte“ (Wadenheben und seitliches Beinheben im Wechsel); Bird Dog als Stufe 2 der Rumpf-Kette
 
+### Vorgemerkt für 4.8 (aus der Auswertung der Trainingsdaten, noch nicht freigegeben)
+- **Fehler: Kettlebell überspringt Hüftbeuge-Stufe (38):** „Ich habe eine Kettlebell“ setzt die Hüftbeuge auf die alte Stufe 3 (früher Swing, seit 4.2 einbeinige Glute Bridge); Stufe nur noch anheben, wenn die vorige ausgereizt ist, betroffene Stufe reparieren
+- **Tisch-Rudern als Zieh-Einstieg (39):** mit Tisch direkt Tisch-Rudern statt erst Superman bis 20; Superman bleibt als Rückenübung
+- **Sanfte Steigerung bei Dauer-„fordernd“ (40):** nach ~6-mal „fordernd“ in Folge (sauber, ohne Schmerz) Rückfrage „Nächstes Mal eine mehr versuchen?“, keine Automatik
+- **Finisher wächst mit (41):** Bergsteiger/Hampelmann nutzen die gelernte Dauer statt immer 30 s
+- **Mess-Erinnerung auch abends (42):** nach dem Training „Morgen früh messen?“, wenn eine Messung fällig ist
+
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |
 |---|---|---|---|---|
@@ -622,3 +629,45 @@ Gut abgedeckt: Beine vorn, Po, Beinrückseite, Brust, oberer Rücken, Rumpf vorn
 - Bizeps, Trizeps, Unterarme arbeiten bei Liegestütz, Rudern, Hängen mit, keine eigenen Übungen
 - Neue Bewegungsmuster „Schultern“ und „Waden/Hüfte seitlich“, damit der Plan die neuen Übungen einbaut
 
+---
+
+## 38. Fehler: Kettlebell überspringt eine Hüftbeuge-Stufe
+**Status:** vorgemerkt für 4.8 (Fehler)
+
+- Aufgefallen in der Auswertung der Trainingsdaten (Sicherung vom 27.12.)
+- Der Knopf „Ich habe eine Kettlebell“ hebt die Hüftbeuge auf Stufe 3. Das war vor 4.2 der Swing; seit die einbeinige Glute Bridge dazwischen steht, landet man dort, ohne Good Morning ausgereizt zu haben
+- Neu: Stufe nur anheben, wenn die Übung davor ihr Maximum erreicht hat; vorhandene Daten mit übersprungener Stufe einmalig reparieren
+
+---
+
+## 39. Tisch-Rudern als Zieh-Einstieg
+**Status:** vorgemerkt für 4.8
+
+- Ohne Band und Stange ist Superman die einzige Zieh-Übung, bis 20 Wiederholungen erreicht sind; Superman trainiert aber vor allem den unteren Rücken
+- Oberer Rücken, breiter Rückenmuskel und Bizeps kommen dadurch kaum dran, obwohl ein Tisch da ist
+- Neu: mit Tisch startet die Zieh-Kette direkt bei Tisch-Rudern (leichter: Oberkörper steiler, Knie gebeugt); Superman bleibt als Rückenübung im Plan
+
+---
+
+## 40. Sanfte Steigerung bei Dauer-„fordernd“
+**Status:** vorgemerkt für 4.8
+
+- In der Auswertung waren gut 60 % der Bewertungen „fordernd“; Liegestütz stand dadurch vier Wochen auf derselben Zahl
+- „Fordernd“ ist der richtige Bereich (noch 2–3 saubere Wiederholungen übrig), in den roten Bereich muss man nicht
+- Neu: nach ~6-mal „fordernd“ in Folge, saubere Form, kein Schmerz, fragt das Feedback „Nächstes Mal eine mehr versuchen?“; bei Nein bleibt es, erneute Frage frühestens nach 2 Wochen
+
+---
+
+## 41. Finisher wächst mit
+**Status:** vorgemerkt für 4.8
+
+- Bergsteiger und Hampelmann laufen immer mit der Startdauer (30 s), obwohl das Feedback die gespeicherte Dauer erhöht und die Übungsansicht diese anzeigt
+- Neu: Finisher nutzt die gelernte Dauer
+
+---
+
+## 42. Mess-Erinnerung auch abends
+**Status:** vorgemerkt für 4.8
+
+- Die Karte „Heute früh messen?“ erscheint nur morgens; wer abends trainiert, sieht sie kaum
+- Neu: nach dem Training Hinweis „Morgen früh messen?“, wenn eine Messung fällig ist
