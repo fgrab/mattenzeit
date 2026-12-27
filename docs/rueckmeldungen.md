@@ -59,6 +59,7 @@ Entwürfe Körperkarte: dritte Reihe auf https://claude.ai/artifact/EhWjh17b6A27
 - **Sanfte Steigerung bei Dauer-„fordernd“ (40):** nach ~6-mal „fordernd“ in Folge (sauber, ohne Schmerz) Rückfrage „Nächstes Mal eine mehr versuchen?“, keine Automatik
 - **Finisher wächst mit (41):** Bergsteiger/Hampelmann nutzen die gelernte Dauer statt immer 30 s
 - **Mess-Erinnerung auch abends (42):** nach dem Training „Morgen früh messen?“, wenn eine Messung fällig ist
+- **Training an Apple Health senden (43):** Knopf in der Zusammenfassung startet einen Kurzbefehl mit Startzeit, Dauer und Kalorien; Anleitung für den Kurzbefehl, Schalter in den Einstellungen; optional Gewicht und Bauchumfang
 
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |
@@ -671,3 +672,18 @@ Gut abgedeckt: Beine vorn, Po, Beinrückseite, Brust, oberer Rücken, Rumpf vorn
 
 - Die Karte „Heute früh messen?“ erscheint nur morgens; wer abends trainiert, sieht sie kaum
 - Neu: nach dem Training Hinweis „Morgen früh messen?“, wenn eine Messung fällig ist
+
+---
+
+## 43. Training an Apple Health senden (über Kurzbefehl)
+**Status:** vorgemerkt für 4.8
+
+- Eine PWA kommt nicht direkt an Apple Health; die Kurzbefehle-App kann aber schreiben
+- Getestet am 27.12. auf dem iPhone: die Aktion „Training protokollieren“ (Typ, Datum, Dauer, Kalorien, Strecke) legt ein Training „Funktionelles Krafttraining“ mit Trainingszeit und Aktivitätskalorien an, es zählt für die Ringe
+- Das Feld „Datum“ ist der Beginn des Trainings; mit „Aktuelles Datum“ liegt das Training in der Zukunft, darum gibt die App die echte Startzeit mit
+- Umsetzung:
+  - Knopf „An Apple Health senden“ in der Zusammenfassung, ruft `shortcuts://run-shortcut?name=…&input=text&text=<Start>;<Minuten>;<kcal>` auf
+  - Schritt-für-Schritt-Anleitung für den Kurzbefehl (Text teilen, Datum erkennen, „Training protokollieren“)
+  - Schalter in den Einstellungen, Knopf nur sichtbar, wenn eingerichtet
+  - Optional: Gewicht und Bauchumfang nach dem Messen über „Gesundheitsdaten protokollieren“
+- Grenzen: ein Tipp mit kurzem Sprung in die Kurzbefehle-App; kein Puls, Kalorien bleiben eine Schätzung
