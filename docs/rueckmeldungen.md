@@ -53,13 +53,13 @@ Entwürfe Körperkarte: dritte Reihe auf https://claude.ai/artifact/EhWjh17b6A27
 - ✅ **Muskeln sichtbar machen (36):** Muskel-Schilder pro Übung (kräftig = Hauptarbeit, hell = arbeitet mit) in Übungsdetail und Einweisung; Körperkarte vorn/hinten im Übungsdetail; „Muskeln diese Woche“ im Verlauf unter „Mehr“ mit eingefärbter Karte, Hinweis auf kaum trainierte Bereiche und Sätzen je Bereich
 - ✅ **Lücken in der Muskelabdeckung geschlossen (37):** neue Übungen Pike-Liegestütz, Wadenheben, seitliches Beinheben, Bird Dog; neue Bewegungsmuster „Schultern“ (Pike-Liegestütz) und „Waden & Hüfte“ (Wadenheben und seitliches Beinheben im Wechsel); Bird Dog als Stufe 2 der Rumpf-Kette
 
-### Vorgemerkt für 4.8 (aus der Auswertung der Trainingsdaten, noch nicht freigegeben)
-- **Fehler: Kettlebell überspringt Hüftbeuge-Stufe (38):** „Ich habe eine Kettlebell“ setzt die Hüftbeuge auf die alte Stufe 3 (früher Swing, seit 4.2 einbeinige Glute Bridge); Stufe nur noch anheben, wenn die vorige ausgereizt ist, betroffene Stufe reparieren
-- **Tisch-Rudern als Zieh-Einstieg (39):** mit Tisch direkt Tisch-Rudern statt erst Superman bis 20; Superman bleibt als Rückenübung
-- **Sanfte Steigerung bei Dauer-„fordernd“ (40):** nach ~6-mal „fordernd“ in Folge (sauber, ohne Schmerz) Rückfrage „Nächstes Mal eine mehr versuchen?“, keine Automatik
-- **Finisher wächst mit (41):** Bergsteiger/Hampelmann nutzen die gelernte Dauer statt immer 30 s
-- **Mess-Erinnerung auch abends (42):** nach dem Training „Morgen früh messen?“, wenn eine Messung fällig ist
-- **Training an Apple Health senden (43):** Knopf in der Zusammenfassung startet einen Kurzbefehl mit Startzeit, Dauer und Kalorien; Anleitung für den Kurzbefehl, Schalter in den Einstellungen; optional Gewicht und Bauchumfang
+### Version 4.8 ✅ umgesetzt
+- ✅ **Fehler: Kettlebell überspringt Hüftbeuge-Stufe (38):** Der Knopf „Ich habe eine Kettlebell“ ändert die Hüftbeuge nicht mehr; übersprungene Stufe wird einmalig repariert (zurück auf Good Morning, wenn die noch nicht ausgereizt war)
+- ✅ **Tisch-Rudern als Zieh-Einstieg (39):** Mit Band startet die Zieh-Kette bei Band-Rudern, mit Tisch bei Tisch-Rudern; Superman nur noch ohne beides oder bei Schulterbeschwerden (unterer Rücken ist über Good Morning und Bird Dog abgedeckt)
+- ✅ **Sanfte Steigerung bei Dauer-„fordernd“ (40):** nach 6-mal „fordernd“ in Folge (sauber, ohne Schmerz) fragt das Feedback „Nächstes Mal eine mehr versuchen?“ bzw. „5 Sekunden länger?“; Antwort sperrt die Frage für 2 Wochen
+- ✅ **Finisher wächst mit (41):** Bergsteiger/Hampelmann nutzen die gelernte Dauer; einmalig begrenzt auf zuletzt gemacht + 5 s
+- ✅ **Mess-Erinnerung auch abends (42):** nach einem Training ab mittags Hinweis „Morgen früh messen?“, wenn Gewicht oder Bauchumfang fällig sind
+- ✅ **Training an Apple Health senden (43):** Einstellungen → Apple Health mit Anleitung für den Kurzbefehl; Knopf „An Apple Health senden“ in der Zusammenfassung und in jedem Trainingsdetail, übergibt „Startzeit;Minuten;kcal“. Gewicht und Bauchumfang noch nicht
 
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |
@@ -72,6 +72,7 @@ Entwürfe Körperkarte: dritte Reihe auf https://claude.ai/artifact/EhWjh17b6A27
 | 6 | Sprachbefehle, Apple Health, Apple Watch, iCloud-Sync (5, 7) | L | hoch | Nur mit nativer iOS-App sinnvoll |
 
 ### Erledigt
+- **Version 4.8:** Kettlebell-Stufenfehler behoben (38); Zieh-Kette startet beim verfügbaren Rudern (39); Rückfrage „eine mehr?“ nach längerem „fordernd“ (40); Finisher wachsen mit (41); Mess-Hinweis nach dem Training (42); Trainings über Kurzbefehl an Apple Health (43)
 - **Version 4.7.1:** Übungsansicht aus dem Verlauf ließ sich auf dem iPhone nicht mehr schließen (Blatt sprang nach unten, Schließen nicht erreichbar). Jetzt bleiben Titel, Schließen und Figur oben stehen, das Blatt startet immer oben, die Seite dahinter scrollt nicht mehr mit
 - **Version 4.7:** Zählmodus wird vorher angekündigt (34); längerer Seitenwechsel bei der Weltbesten Dehnung (35); Muskel-Schilder, Körperkarte und Wochenübersicht der Muskeln (36); Pike-Liegestütz, Wadenheben, seitliches Beinheben, Bird Dog und die Muster „Schultern“ und „Waden & Hüfte“ (37)
 - **Version 4.6:** Zählmodus ohne längere Pausen (28); Seitenwechsel mit eigener Ansage und Dauer pro Übung (29); „Letzte Trainings“ mit allen Sätzen in Reihenfolge (30); Wochenziel anteilig gefüllt (31); Hängen, Negativer Klimmzug, Klimmzug für die Klimmzugstange, Stufenlogik überspringt fehlende Geräte (32); iOS-Hinweise aus der App entfernt (33)
@@ -633,7 +634,7 @@ Gut abgedeckt: Beine vorn, Po, Beinrückseite, Brust, oberer Rücken, Rumpf vorn
 ---
 
 ## 38. Fehler: Kettlebell überspringt eine Hüftbeuge-Stufe
-**Status:** vorgemerkt für 4.8 (Fehler)
+**Status:** ✅ behoben in 4.8
 
 - Aufgefallen in der Auswertung der Trainingsdaten (Sicherung vom 27.12.)
 - Der Knopf „Ich habe eine Kettlebell“ hebt die Hüftbeuge auf Stufe 3. Das war vor 4.2 der Swing; seit die einbeinige Glute Bridge dazwischen steht, landet man dort, ohne Good Morning ausgereizt zu haben
@@ -642,7 +643,7 @@ Gut abgedeckt: Beine vorn, Po, Beinrückseite, Brust, oberer Rücken, Rumpf vorn
 ---
 
 ## 39. Tisch-Rudern als Zieh-Einstieg
-**Status:** vorgemerkt für 4.8
+**Status:** ✅ umgesetzt in 4.8
 
 - Ohne Band und Stange ist Superman die einzige Zieh-Übung, bis 20 Wiederholungen erreicht sind; Superman trainiert aber vor allem den unteren Rücken
 - Oberer Rücken, breiter Rückenmuskel und Bizeps kommen dadurch kaum dran, obwohl ein Tisch da ist
@@ -651,7 +652,7 @@ Gut abgedeckt: Beine vorn, Po, Beinrückseite, Brust, oberer Rücken, Rumpf vorn
 ---
 
 ## 40. Sanfte Steigerung bei Dauer-„fordernd“
-**Status:** vorgemerkt für 4.8
+**Status:** ✅ umgesetzt in 4.8
 
 - In der Auswertung waren gut 60 % der Bewertungen „fordernd“; Liegestütz stand dadurch vier Wochen auf derselben Zahl
 - „Fordernd“ ist der richtige Bereich (noch 2–3 saubere Wiederholungen übrig), in den roten Bereich muss man nicht
@@ -660,7 +661,7 @@ Gut abgedeckt: Beine vorn, Po, Beinrückseite, Brust, oberer Rücken, Rumpf vorn
 ---
 
 ## 41. Finisher wächst mit
-**Status:** vorgemerkt für 4.8
+**Status:** ✅ umgesetzt in 4.8
 
 - Bergsteiger und Hampelmann laufen immer mit der Startdauer (30 s), obwohl das Feedback die gespeicherte Dauer erhöht und die Übungsansicht diese anzeigt
 - Neu: Finisher nutzt die gelernte Dauer
@@ -668,7 +669,7 @@ Gut abgedeckt: Beine vorn, Po, Beinrückseite, Brust, oberer Rücken, Rumpf vorn
 ---
 
 ## 42. Mess-Erinnerung auch abends
-**Status:** vorgemerkt für 4.8
+**Status:** ✅ umgesetzt in 4.8
 
 - Die Karte „Heute früh messen?“ erscheint nur morgens; wer abends trainiert, sieht sie kaum
 - Neu: nach dem Training Hinweis „Morgen früh messen?“, wenn eine Messung fällig ist
@@ -676,7 +677,7 @@ Gut abgedeckt: Beine vorn, Po, Beinrückseite, Brust, oberer Rücken, Rumpf vorn
 ---
 
 ## 43. Training an Apple Health senden (über Kurzbefehl)
-**Status:** vorgemerkt für 4.8
+**Status:** ✅ umgesetzt in 4.8
 
 - Eine PWA kommt nicht direkt an Apple Health; die Kurzbefehle-App kann aber schreiben
 - Getestet am 27.12. auf dem iPhone: die Aktion „Training protokollieren“ (Typ, Datum, Dauer, Kalorien, Strecke) legt ein Training „Funktionelles Krafttraining“ mit Trainingszeit und Aktivitätskalorien an, es zählt für die Ringe

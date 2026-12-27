@@ -77,6 +77,7 @@ img{max-width:100%}
 .marea .mbar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
 .marea .mbar span{display:block;height:100%}
 .mus-line b{color:var(--accent);font-weight:600}
+.morebox{background:var(--accent-soft);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
 textarea{font:inherit;font-size:.85rem;width:100%;min-height:110px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;line-height:1.05;text-wrap:balance;letter-spacing:.005em}
 h1{font-size:2.4rem}
@@ -861,7 +862,7 @@ function tr(s){
 }
 function translateDOM(root){
   if(LANG!=='en'||!root)return;
-  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode&&n.parentNode.nodeName;return p==='SCRIPT'||p==='STYLE'?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode&&n.parentNode.nodeName;if(p==='SCRIPT'||p==='STYLE')return NodeFilter.FILTER_REJECT;const el=n.parentElement;return el&&el.closest('[data-notr]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
   const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
   nodes.forEach(n=>{const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;});
   root.querySelectorAll('[aria-label],[placeholder],[title]').forEach(el=>['aria-label','placeholder','title'].forEach(a=>{if(el.hasAttribute(a)){const v=el.getAttribute(a),t=tr(v);if(t!==v)el.setAttribute(a,t);}}));
@@ -895,7 +896,7 @@ function setLang(pref){
 }
 
 /* ---------- Speicher ---------- */
-const APP_VERSION='4.7.1';
+const APP_VERSION='4.8';
 const KEY='mattenzeit-v1';
 const DAY=864e5;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -932,6 +933,10 @@ function migrate(s){
   if(!s.tempo)s.tempo='normal';
   if(!s.schema4){s.schema4=1;if(s.levels&&s.levels.hinge>=2)s.levels.hinge+=1;}
   if(!s.schema5){s.schema5=1;if(s.levels&&s.levels.core>=1)s.levels.core+=1;}
+  /* 4.8: Kettlebell-Knopf hatte die Hüftbeuge auf die einbeinige Glute Bridge gesetzt, ohne dass Good Morning ausgereizt war */
+  if(!s.schema6){s.schema6=1;const ex=s.ex||{};if(s.levels&&s.levels.hinge===2&&!ex.slbridge&&ex.goodmorning&&ex.goodmorning.dose<EX.goodmorning.max)s.levels.hinge=1;
+    /* Finisher liefen bisher immer mit der Startdauer: gespeicherte Dauer auf zuletzt gemacht + 5 s begrenzen */
+    ['climber','jack'].forEach(id=>{const e=ex[id];if(!e)return;let last=null;(s.sessions||[]).forEach(x=>(x.items||[]).forEach(it=>{if(it.id===id)last=it.dose;}));if(last!=null&&e.dose>last+5)e.dose=last+5;});}
   return s;
 }
 function load(){try{const r=localStorage.getItem(KEY);if(r){const s=JSON.parse(r);if(s&&(s.v===1||s.v===2))return migrate(s);}}catch(e){}return null;}
@@ -943,6 +948,7 @@ function stampChanges(){
 }
 function save(){try{stampChanges();localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 let state=load()||freshState();
+try{liftPull();}catch(e){}
 snapshotDE();setLang(state.lang||'auto');
 SYNC_AREAS.forEach(k=>snap[k]=JSON.stringify(state[k]));
 
@@ -967,6 +973,9 @@ function targets(){const f=(state.body.freq||3)/3;const t={};MAIN.forEach(p=>t[p
   return t;}
 
 /* ---------- Trainingsvorschlag ---------- */
+/* Zieh-Einstieg: Superman trainiert vor allem den unteren Rücken. Mit Band oder Tisch startet die Kette gleich beim Rudern. */
+function pullFloor(){const ch=CHAINS.pull;for(const id of ['bandrow','tablerow']){if(available(id)&&allowed(id))return ch.indexOf(id);}return 0;}
+function liftPull(){const f=pullFloor();if((state.levels.pull||0)<f)state.levels.pull=f;}
 function lastDone(id){for(let i=state.sessions.length-1;i>=0;i--){if(state.sessions[i].items.some(x=>x.id===id))return i;}return -1;}
 function pickEx(p){
   const ch=CHAINS[p];
@@ -977,6 +986,7 @@ function pickEx(p){
   return null;
 }
 function buildPlan(minutes){
+  liftPull();
   const cfg={7:{n:3,rounds:2},15:{n:5,rounds:2},25:{n:6,rounds:3}}[minutes];
   let rounds=cfg.rounds; let factor=1;
   if(state.energy==='tired'){rounds=Math.max(1,rounds-1);factor=.8;}
@@ -1034,6 +1044,7 @@ function roundDoses(plan,it){const e=EX[it.id];const out=[];
     if(it.pb&&r===3)d=e.u==='sec'?Math.max(10,Math.round(it.dose*.5/5)*5):Math.max(3,Math.round(it.dose*.5));
     out.push(d);}
   return out;}
+function finDose(id){const e=EX[id];return Math.min(e.max,Math.max(e.start,exState(id).dose||e.start));}
 function stepsOf(plan){
   const out=[];
   if(plan.warmup)out.push({id:plan.warmup,dose:EX[plan.warmup].start,tag:'Aufwärmen',hold:0});
@@ -1043,7 +1054,7 @@ function stepsOf(plan){
       out.push({id:it.id,dose:pb?it.dose:ds[r-1],base:it.dose,learn,round:r,rounds:plan.rounds,hold:it.hold||0,tag:`Runde ${r} von ${plan.rounds}`,pb,
         reduced:!learn&&!pb&&ds[r-1]<it.dose,easy:!!(it.pb&&r===3)});});
   }
-  if(plan.finisher)out.push({id:plan.finisher,dose:EX[plan.finisher].start,tag:'Finisher',hold:0});
+  if(plan.finisher)out.push({id:plan.finisher,dose:finDose(plan.finisher),tag:'Finisher',hold:0});
   if(plan.cooldown)out.push({id:plan.cooldown,dose:EX[plan.cooldown].start,tag:'Zum Abschluss',hold:0});
   out.forEach((s,i)=>{const nx=out[i+1];if(!nx){s.rest=0;return;}
     const e=EX[s.id],n=EX[nx.id];let r=20;
@@ -1651,7 +1662,7 @@ function vToday(){
   const rows=[];
   if(plan.warmup)rows.push(planRow(plan.warmup,`1 × ${doseText(EX[plan.warmup],EX[plan.warmup].start)}`,'Aufwärmen',0));
   plan.items.forEach(it=>rows.push(planRow(it.id,roundDoses(plan,it).map((d,i)=>it.pb&&i===1?'★':doseText(EX[it.id],d)).join(' – '),null,it.hold)));
-  if(plan.finisher)rows.push(planRow(plan.finisher,`1 × ${doseText(EX[plan.finisher],EX[plan.finisher].start)}`,'Finisher',0));
+  if(plan.finisher)rows.push(planRow(plan.finisher,`1 × ${doseText(EX[plan.finisher],finDose(plan.finisher))}`,'Finisher',0));
   if(plan.cooldown)rows.push(planRow(plan.cooldown,`1 × ${doseText(EX[plan.cooldown],EX[plan.cooldown].start)}`,'Abschluss',0));
   const sub=(act,opts,cur)=>`<div class="seg seg-on-accent" role="group">${opts.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${l}</button>`).join('')}</div>`;
   return `
@@ -1686,6 +1697,25 @@ function vToday(){
 }
 
 /* ---------- Einstellungen ---------- */
+function healthHelpHTML(){const n=esc(healthName());
+  const steps=LANG==='en'?[
+   `Open the Shortcuts app, tap <b>+</b> and name the shortcut <b>${n}</b> (exactly like that).`,
+   `Tap the <b>ⓘ</b> at the bottom, turn on <b>Receive input</b> if offered, type <b>Text</b>. Otherwise it’s enough that the shortcut uses “Shortcut Input”.`,
+   `Add the action <b>Split Text</b>: text = <b>Shortcut Input</b>, separator = <b>Custom</b>, enter <b>;</b>`,
+   `Add <b>Get Item from List</b> → <b>First Item</b>, then <b>Get Dates from Input</b> (it turns the text into the start time).`,
+   `Add <b>Get Item from List</b> twice more on the split text: <b>Item at Index 2</b> (minutes) and <b>Item at Index 3</b> (kcal).`,
+   `Add <b>Log Workout</b>: type <b>Functional Strength Training</b>, date = the date from step 4, duration = index 2 in minutes, calories = index 3 in kcal, distance 0.`,
+   `Done. After a workout, tap “Send to Apple Health”. On the first run, allow Shortcuts to write to Health. Then switch back to Mattenzeit.`]:[
+   `Kurzbefehle-App öffnen, <b>+</b> tippen und den Kurzbefehl <b>${n}</b> nennen (genau so).`,
+   `Unten auf <b>ⓘ</b>: falls angeboten <b>Eingabe empfangen</b> einschalten, Typ <b>Text</b>. Sonst reicht es, dass der Kurzbefehl die „Kurzbefehleingabe“ nutzt.`,
+   `Aktion <b>Text teilen</b> hinzufügen: Text = <b>Kurzbefehleingabe</b>, Trennzeichen = <b>Eigene</b>, dort <b>;</b> eintragen.`,
+   `<b>Objekt aus Liste abrufen</b> → <b>Erstes Objekt</b>, danach <b>Datum abrufen</b> (macht aus dem Text die Startzeit).`,
+   `Noch zweimal <b>Objekt aus Liste abrufen</b> auf den geteilten Text: <b>Objekt am Index 2</b> (Minuten) und <b>Objekt am Index 3</b> (kcal).`,
+   `<b>Training protokollieren</b>: Typ <b>Funktionelles Krafttraining</b>, Datum = Datum aus Schritt 4, Dauer = Index 2 in Minuten, Kalorien = Index 3 in kcal, Strecke 0.`,
+   `Fertig. Nach dem Training auf „An Apple Health senden“ tippen. Beim ersten Mal erlauben, dass Kurzbefehle in Health schreibt. Danach zurück zu Mattenzeit wechseln.`];
+  /* data-notr: schon in der richtigen Sprache, nicht Stück für Stück übersetzen */
+  return `<ol class="small" data-notr style="margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px">${steps.map(x=>`<li>${x}</li>`).join('')}</ol>
+    <p class="small muted">${lx('Übergeben wird „Startzeit;Minuten;kcal“, zum Beispiel 2026-12-27 18:20;22;150. Die Kalorien sind die grobe Schätzung der App. Puls kommt auf diesem Weg nicht mit.','The app passes “start;minutes;kcal”, for example 2026-12-27 18:20;22;150. Calories are the app’s rough estimate. Heart rate doesn’t come along this way.')}</p>`;}
 function vSettings(){
   const B=state.body,P=state.profile;
   const tg=(act,on,title,sub)=>`<label class="switch"><span class="stack" style="gap:0"><b>${title}</b>${sub?`<span class="small muted">${sub}</span>`:''}</span><input type="checkbox" data-act="${act}" ${on?'checked':''}></label>`;
@@ -1720,6 +1750,12 @@ function vSettings(){
   <section class="card">${tg('set-body',state.showBody!==false,'Körperwerte anzeigen','Bauchumfang, Gewicht nur als Trend')}
     <div class="stack" style="gap:8px"><b>${lx('Erinnerung ans Messen','Measuring reminder')}</b>${seg('measureevery',[['std',lx('Wöchentlich','Weekly')],['14',lx('Alle 2 Wochen','Every 2 weeks')],['0',lx('Aus','Off')]],state.measureEvery||'std')}
     <p class="small muted">${lx('„Wöchentlich“: Gewicht jede Woche, Bauchumfang alle 2 Wochen. Die Erinnerung erscheint morgens auf dem Startbildschirm, wenn du die App öffnest.','“Weekly”: weight every week, waist every 2 weeks. The reminder appears on the home screen in the morning when you open the app.')}</p></div></section>
+  <span class="eyebrow">Apple Health</span>
+  <section class="card">${tg('set-health',healthOn(),lx('Trainings an Apple Health senden','Send workouts to Apple Health'),lx('Über einen Kurzbefehl, den du einmal einrichtest','Via a shortcut you set up once'))}
+    ${healthOn()?`<div class="field"><label for="st-hname">${lx('Name des Kurzbefehls','Shortcut name')}</label><input type="text" id="st-hname" value="${esc(healthName())}" autocomplete="off"></div>`:''}
+    <button class="btn ghost" data-act="healthhelp" aria-expanded="${!!ui.healthHelp}" style="align-self:flex-start;padding-left:0">${ui.healthHelp?lx('So richtest du den Kurzbefehl ein ▴','How to set up the shortcut ▴'):lx('So richtest du den Kurzbefehl ein ▾','How to set up the shortcut ▾')}</button>
+    ${ui.healthHelp?healthHelpHTML():''}
+  </section>
   <span class="eyebrow">Sprache</span>
   <section class="card"><div class="stack" style="gap:8px"><b>Sprache der App</b>${seg('lang',[['auto','Automatisch'],['de','Deutsch'],['en','English']],state.lang||'auto')}
     <p class="small muted">„Automatisch“ richtet sich nach der Sprache deines Handys.</p></div></section>
@@ -2084,6 +2120,8 @@ function vFeedback(){
       <div class="row"><div class="thumb">${figHTML(id,false)}</div><div class="grow stack" style="gap:2px"><b>${e.n}</b>
         <span class="small muted num">${it?roundDoses(ui.plan,it).map((d,i)=>it.pb&&i===1?'★':String(d)).join(' – '):`1 × ${doseText(e,e.start)}`} ${doseUnit(e)}${ht?`, ${ht}`:''}</span></div></div>
       ${seg('rate',[['easy','Zu leicht'],['ok','Passt'],['firm','Fordernd'],['hard','Zu schwer'],['fail','Nicht geschafft']],f.rating,`data-id="${id}"`,'rate')}
+      ${askMore(id,f)?`<div class="morebox"><b>${lx(`Seit ${firmStreak(id)+1} Trainings fordernd.`,`Challenging for ${firmStreak(id)+1} workouts.`)}</b> ${e.u==='sec'?lx('Nächstes Mal 5 Sekunden länger versuchen?','Try 5 seconds longer next time?'):lx('Nächstes Mal eine mehr versuchen?','Try one more next time?')}
+        <div class="row" style="gap:8px">${[['yes',e.u==='sec'?lx('Ja, 5 s länger','Yes, 5 s longer'):lx('Ja, eine mehr','Yes, one more')],['no',lx('Nein, so lassen','No, keep it')]].map(([k,l])=>`<button class="chip" data-act="more" data-id="${id}" data-v="${k}" aria-pressed="${f.more===k}">${l}</button>`).join('')}</div></div>`:''}
       <p class="preview">${previewText(id,f)}</p>
       <div class="row wrap">
         <button class="chip" data-act="form" data-id="${id}" aria-pressed="${f.form==='sloppy'}">Technik wurde unsauber</button>
@@ -2105,17 +2143,24 @@ function doseChange(id,f){
   else if(f.form==='sloppy'&&f.rating!=='fail'&&f.rating!=='hard'){note='Erst Technik festigen: alles bleibt gleich.';kind='warn';}
   else if(f.rating==='easy'){if(e.hold&&hold<e.hold.max)hold++;else dose=old+Math.max(e.step||bump,2*bump);kind='good';}
   else if(f.rating==='ok'){dose=old+bump;kind='good';}
+  else if(f.rating==='firm'&&f.more==='yes'){dose=old+bump;note=lx('Seit einigen Trainings fordernd: nächstes Mal etwas mehr versuchen.','Challenging for a while now: trying a little more next time.');kind='good';}
   else if(f.rating==='firm'){note='Fordernd, aber machbar: bleibt gleich.';kind='same';}
   else if(f.rating==='hard'){dose=Math.max(minD,old-bump);kind='warn';}
   else if(f.rating==='fail'){dose=Math.max(minD,old-(e.step||bump)*(e.u==='sec'?1:2));if(e.hold&&hold>e.hold.start)hold--;kind='bad';}
   if(dose>e.max&&CHAINS[e.p])dose=Math.max(old,e.max);
   return {dose,hold,note,kind,old,oldHold};
 }
+/* Wie oft in Folge zuletzt „fordernd“ bei sauberer Form und ohne Schmerz */
+function firmStreak(id){let n=0;for(let i=state.sessions.length-1;i>=0;i--){const x=state.sessions[i];if(x.example||x.type==='test')continue;
+  const it=x.items.find(y=>y.id===id);if(!it)continue;if(it.rating==='firm'&&it.form!=='sloppy'&&!it.pain&&!it.more)n++;else break;}return n;}
+function askMore(id,f){const e=EX[id];if(!e||e.p==='mobility'||f.rating!=='firm'||f.pain||f.form==='sloppy')return false;
+  if(exState(id).dose>=e.max)return false;const last=(state.moreAsk||{})[id]||0;
+  return firmStreak(id)>=5&&Date.now()-last>14*DAY;}
 function previewText(id,f){
   const e=EX[id];const c=doseChange(id,f);const u=e.u==='sec'?' Sekunden':' Wiederholungen';
   let t=c.dose!==c.old?`Nächstes Mal: <b>${c.dose}${u}</b> (statt ${c.old})`:`Nächstes Mal: <b>gleich, ${c.old}${u}</b>`;
   if(e.hold&&c.hold!==c.oldHold)t+=`, <b>${c.hold} s halten</b> (statt ${c.oldHold})`;
-  if(e.sides)t+=' pro Seite';
+  if(e.sides)t+=lx(' pro Seite',' per side');
   return t;
 }
 function addEvent(kind,text,id,val){state.events=state.events||[];state.events.push({id:uid(),ts:Date.now(),kind,text,ex:id||null,val:val==null?null:val});if(state.events.length>60)state.events.splice(0,state.events.length-60);}
@@ -2163,12 +2208,25 @@ function applyFeedback(){
   state.sessions.push({id:uid(),ts:t,date:new Date(t).toISOString(),min:fb.min,rpe:fb.rpe,
     tempo:state.rhythm?(state.tempo||'normal'):'frei',
     steps:(fb.log||[]).map(x=>({id:x.id,r:x.round,dose:x.dose,done:x.done,pb:x.pb?1:0,learn:x.learn?1:0})),
-    items:items.map(({id,sets,dose,hold,setsDone,done,learnSets,rating,form,pain,clarity})=>({id,sets,dose,hold,setsDone,done,learnSets,rating,form,pain,clarity}))});
+    items:items.map(({id,sets,dose,hold,setsDone,done,learnSets,rating,form,pain,clarity,more})=>({id,sets,dose,hold,setsDone,done,learnSets,rating,form,pain,clarity,...(more&&rating==='firm'?{more}:{})}))});
+  items.forEach(it=>{if(it.more&&it.rating==='firm'){state.moreAsk=state.moreAsk||{};state.moreAsk[it.id]=t;}});
   if(fb.rpe>=9)msgs.push({kind:'warn',title:'Sehr anstrengend',line:'Gesamt 9–10 von 10',note:'Wenn das zweimal in Folge passiert, wird das nächste Training etwas leichter.'});
   const wAfter=weekStats();ui.weekGoal=wBefore.n<wAfter.freq&&wAfter.n>=wAfter.freq;
   if(ui.weekGoal&&(state.measureEvery||'std')!=='0'){const tm=new Date(Date.now()+DAY);state.flags.measureTomorrow=tm.toDateString();}
+  ui.measureHint=null;if(!ui.weekGoal&&(state.measureEvery||'std')!=='0'&&!state.example&&new Date().getHours()>=11){const d=measureDue();if(d.weight||d.waist){ui.measureHint=d;state.flags.measureTomorrow=new Date(Date.now()+DAY).toDateString();}}
   save();ui.summary=msgs;ui.plan=null;go('summary');
 }
+/* Apple Health: eine PWA kommt nicht an HealthKit, ein Kurzbefehl schon. Übergabe als Text „Start;Minuten;kcal“. */
+const HEALTH_DEF='Mattenzeit Health';
+function healthOn(){return !!state.health&&state.health.on;}
+function healthName(){return (state.health&&state.health.name)||HEALTH_DEF;}
+function healthPayload(x){const end=x.ts||new Date(x.date).getTime();const st=new Date(end-(x.min||0)*60000);const p=n=>String(n).padStart(2,'0');
+  return `${st.getFullYear()}-${p(st.getMonth()+1)}-${p(st.getDate())} ${p(st.getHours())}:${p(st.getMinutes())};${x.min||0};${kcalOf(x)}`;}
+function healthURL(x){return `shortcuts://run-shortcut?name=${encodeURIComponent(healthName())}&input=text&text=${encodeURIComponent(healthPayload(x))}`;}
+function healthCardHTML(x){if(!x||x.type==='test'||x.example)return '';
+  return `<section class="card" style="gap:8px"><div class="row between" style="align-items:baseline"><h3>${lx('Apple Health','Apple Health')}</h3>${x.health?`<span class="small" style="color:var(--good)">${lx('gesendet','sent')} ✓</span>`:''}</div>
+    <p class="small muted">${known(lx(`Funktionelles Krafttraining, ${x.min||0} Min., ca. ${kcalOf(x)} kcal. Öffnet deinen Kurzbefehl „${healthName()}“.`,`Functional strength training, ${x.min||0} min, approx. ${kcalOf(x)} kcal. Opens your shortcut “${healthName()}”.`))}</p>
+    <button class="btn${x.health?'':' primary'}" data-act="health" data-v="${x.id}">${x.health?lx('Erneut senden','Send again'):lx('An Apple Health senden','Send to Apple Health')}</button></section>`;}
 function vSummary(){
   const col={good:'var(--good)',warn:'var(--warn)',bad:'var(--bad)',same:'var(--muted)'};
   return `<header class="stack" style="gap:6px"><span class="eyebrow">Gespeichert</span><h1>Das ändert sich beim nächsten Mal</h1></header>
@@ -2176,6 +2234,9 @@ function vSummary(){
     <div class="stack" style="gap:2px"><div><b>${esc(m.title)}</b> <span class="num muted">${esc(m.line)}</span></div>${m.note?`<p class="small">${esc(m.note)}</p>`:''}</div></div>`).join('')}</div></section>
   ${ui.weekGoal?`<section class="card" style="border-color:var(--good)"><h3>${lx('Wochenziel geschafft!','Weekly goal reached!')}</h3>
     <p class="small">${(state.measureEvery||'std')!=='0'?lx('Morgen früh wäre ein guter Moment zum Messen. Die App erinnert dich, wenn du sie morgens öffnest.','Tomorrow morning would be a good moment to measure. The app reminds you when you open it in the morning.'):lx('Stark, weiter so.','Great, keep it up.')}</p></section>`:''}
+  ${ui.measureHint?`<section class="card" style="gap:6px"><h3>${lx('Morgen früh messen?','Measure tomorrow morning?')}</h3>
+    <p class="small muted">${known(lx('Fällig: ','Due: ')+[ui.measureHint.weight?lx('Gewicht','weight'):'',ui.measureHint.waist?lx('Bauchumfang','waist'):''].filter(Boolean).join(lx(' und ',' and ')))}. ${lx('Morgens vor dem Frühstück sind die Werte am besten vergleichbar. Die App erinnert dich, wenn du sie morgen früh öffnest.','Values compare best in the morning before breakfast. The app reminds you when you open it tomorrow morning.')}</p></section>`:''}
+  ${healthOn()?healthCardHTML(state.sessions[state.sessions.length-1]):''}
   ${backupDue()?`<section class="card" style="border-color:var(--accent)"><h3>Jetzt sichern?</h3>
     <p class="small muted">${state.lastBackup?`Deine letzte Sicherung ist ${Math.floor((Date.now()-new Date(state.lastBackup).getTime())/DAY)} Tage alt.`:'Du hast noch keine Sicherung.'} Ein Tipp, dann im Teilen-Menü „In Dateien sichern“ wählen.</p>
     <button class="btn primary" data-act="backup">Sicherung erstellen</button>${ui.dataMsg?`<p class="small" style="color:var(--good)">${esc(ui.dataMsg)}</p>`:''}</section>`:''}
@@ -2346,6 +2407,7 @@ function vProgressDetail(k){
     else body=`<section class="card" style="gap:4px"><h3>${lx('Übungen','Exercises')}</h3><table class="res">${x.items.map(it=>`<tr><td>${EX[it.id]?EX[it.id].n:it.id}</td><td class="num" style="text-align:right">${it.sets||1} × ${it.dose}${unit(it.id)}</td></tr>`).join('')}</table>
       <p class="small muted">${lx('Bei älteren Trainings ist die Reihenfolge der Sätze nicht gespeichert.','The order of sets isn’t stored for older workouts.')}</p></section>`;
     const rated=x.items.filter(it=>it.rating&&EX[it.id]&&EX[it.id].p!=='mobility');
+    body+=healthOn()?healthCardHTML(x):'';
     return `<header class="row" style="gap:10px"><button class="iconbtn" data-act="pd" data-v="sessions" aria-label="${lx('Zurück','Back')}">${known('‹ '+lx('Trainings','Workouts'))}</button></header>
     <header class="stack" style="gap:4px"><span class="eyebrow">${new Date(t).toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})}</span><h1>${x.type==='test'?lx('Einstufungstest','Fitness test'):lx('Training','Workout')}</h1></header>
     <div class="grid2">
@@ -2588,13 +2650,14 @@ document.addEventListener('click',ev=>{
     quitno(){ui.quit=false;render();},
     quityes(){ui.quit=false;if(ui.run)ui.run.paused=false;hush();finishRun();},
     rate(){ui.fb.items[id].rating=v;render();},
+    more(){const f=ui.fb.items[id];f.more=f.more===v?null:v;render();},
     clarity(){ui.fb.items[id].clarity=v;render();},
     form(){const f=ui.fb.items[id];f.form=f.form==='sloppy'?'clean':'sloppy';render();},
     pain(){const f=ui.fb.items[id];f.pain=!f.pain;render();},
     savefb(){applyFeedback();},
     kb(){if(view==='onboard')bindInputs();const w=+v;const k=state.profile.kb;const i=k.indexOf(w);if(i>=0)k.splice(i,1);else k.push(w);k.sort((x,y)=>x-y);save();ui.plan=null;render();},
     eqchip(){bindInputs();state.profile[v]=!state.profile[v];save();ui.plan=null;render();},
-    have(){if(v==='kb'){if(!state.profile.kb.length)state.profile.kb.push(kbRec().main);if(state.levels.squat<1)state.levels.squat=1;if(state.levels.hinge<2)state.levels.hinge=2;}
+    have(){if(v==='kb'){if(!state.profile.kb.length)state.profile.kb.push(kbRec().main);if(state.levels.squat<1)state.levels.squat=1;}
       if(v==='band'){state.profile.band=true;if(state.levels.pull<1)state.levels.pull=1;}save();ui.plan=null;render();},
     dismiss(){state.dismissed[v]=true;save();render();},
     resetask(){ui.resetAsk=true;render();},
@@ -2627,6 +2690,8 @@ document.addEventListener('click',ev=>{
     testquit(){clearInterval(tick);hush();keepAwake(false);headsetOff();ui.test=null;go(state.onboarded?'today':'onboard');},
     /* Daten */
     backup(){exportData();},
+    health(){const x=state.sessions.find(y=>y.id===v);if(!x)return;x.health=Date.now();save();render();location.href=healthURL(x);},
+    healthhelp(){ui.healthHelp=!ui.healthHelp;render();},
     copydata(){copyData();},
     pasteopen(){ui.pasteOpen=true;ui.copyBox=null;render();const t=document.getElementById('pastebox');if(t)t.focus();},
     pasteno(){ui.pasteOpen=false;render();},
@@ -2658,8 +2723,10 @@ document.addEventListener('change',ev=>{
   if(t.dataset&&t.dataset.act==='eq'){state.profile[t.dataset.v]=t.checked;save();ui.plan=null;render();}
   const SET={'set-rhythm':()=>{state.rhythm=t.checked;ui.plan=null;},'set-quiet':()=>{state.profile.quiet=t.checked;ui.plan=null;},
     'set-voice':()=>{state.voice=t.checked;if(!t.checked)hush();},'set-time':()=>{state.timeCalls=t.checked;},
-    'set-headset':()=>{state.headset=t.checked;},'set-body':()=>{state.showBody=t.checked;}};
+    'set-headset':()=>{state.headset=t.checked;},'set-body':()=>{state.showBody=t.checked;},
+    'set-health':()=>{state.health=Object.assign({name:HEALTH_DEF},state.health,{on:t.checked});if(t.checked)ui.healthHelp=true;}};
   if(t.dataset&&SET[t.dataset.act]){SET[t.dataset.act]();save();render();return;}
+  if(t.id==='st-hname'){state.health=Object.assign({on:true},state.health,{name:t.value.trim()||HEALTH_DEF});save();return;}
   if(t.dataset&&t.dataset.set){const k=t.dataset.set,raw=t.value.trim();
     state.body[k]=k==='name'?raw:(raw===''?null:+raw.replace(',','.'));save();ui.plan=null;}
 });

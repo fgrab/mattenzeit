@@ -609,6 +609,7 @@ exact: {
 "Trainings mit Mattenzeit": "Mattenzeit workouts"
 },
 rx: [
+["^★ (Get fitter overall|More strength|More mobile|Stronger back|Lose weight)$","★ $1"],
 [
 "^[\\d★ –]+( s)?( – [\\d★]+( s)?)*( reps| seconds)?( per side)?(, hold \\d+ s (at the top|at the bottom|at the back|out wide|extended))?$",
 "$&"
