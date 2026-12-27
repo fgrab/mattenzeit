@@ -59,7 +59,7 @@ Entwürfe Körperkarte: dritte Reihe auf https://claude.ai/artifact/EhWjh17b6A27
 - ✅ **Sanfte Steigerung bei Dauer-„fordernd“ (40):** nach 6-mal „fordernd“ in Folge (sauber, ohne Schmerz) fragt das Feedback „Nächstes Mal eine mehr versuchen?“ bzw. „5 Sekunden länger?“; Antwort sperrt die Frage für 2 Wochen
 - ✅ **Finisher wächst mit (41):** Bergsteiger/Hampelmann nutzen die gelernte Dauer; einmalig begrenzt auf zuletzt gemacht + 5 s
 - ✅ **Mess-Erinnerung auch abends (42):** nach einem Training ab mittags Hinweis „Morgen früh messen?“, wenn Gewicht oder Bauchumfang fällig sind
-- ✅ **Training an Apple Health senden (43):** Einstellungen → Apple Health mit Anleitung für den Kurzbefehl; Knopf „An Apple Health senden“ in der Zusammenfassung und in jedem Trainingsdetail, übergibt „Startzeit;Minuten;kcal“. Gewicht und Bauchumfang noch nicht
+- ✅ **Training an Apple Health senden (43):** Einstellungen → Apple Health mit Anleitung für den Kurzbefehl; Knopf „An Apple Health senden“ in der Zusammenfassung und in jedem Trainingsdetail, übergibt Startzeit, Minuten und kcal als drei Zeilen (4.8.1: Zeilen statt Semikolon, weil sich „;“ in Kurzbefehle nicht eintragen ließ). Gewicht und Bauchumfang noch nicht
 
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |

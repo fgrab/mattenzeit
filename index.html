@@ -896,7 +896,7 @@ function setLang(pref){
 }
 
 /* ---------- Speicher ---------- */
-const APP_VERSION='4.8';
+const APP_VERSION='4.8.1';
 const KEY='mattenzeit-v1';
 const DAY=864e5;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -1700,22 +1700,22 @@ function vToday(){
 function healthHelpHTML(){const n=esc(healthName());
   const steps=LANG==='en'?[
    `Open the Shortcuts app, tap <b>+</b> and name the shortcut <b>${n}</b> (exactly like that).`,
-   `Tap the <b>ⓘ</b> at the bottom, turn on <b>Receive input</b> if offered, type <b>Text</b>. Otherwise it’s enough that the shortcut uses “Shortcut Input”.`,
-   `Add the action <b>Split Text</b>: text = <b>Shortcut Input</b>, separator = <b>Custom</b>, enter <b>;</b>`,
+   `Tap <b>ⓘ</b> at the bottom and turn on <b>Show in Share Sheet</b>. A block “… receive from Share Sheet” appears at the top; this gives you “Shortcut Input”.`,
+   `Add the action <b>Split Text</b>: text = <b>Shortcut Input</b>, separator = <b>New Lines</b> (the default)`,
    `Add <b>Get Item from List</b> → <b>First Item</b>, then <b>Get Dates from Input</b> (it turns the text into the start time).`,
    `Add <b>Get Item from List</b> twice more on the split text: <b>Item at Index 2</b> (minutes) and <b>Item at Index 3</b> (kcal).`,
    `Add <b>Log Workout</b>: type <b>Functional Strength Training</b>, date = the date from step 4, duration = index 2 in minutes, calories = index 3 in kcal, distance 0.`,
    `Done. After a workout, tap “Send to Apple Health”. On the first run, allow Shortcuts to write to Health. Then switch back to Mattenzeit.`]:[
    `Kurzbefehle-App öffnen, <b>+</b> tippen und den Kurzbefehl <b>${n}</b> nennen (genau so).`,
-   `Unten auf <b>ⓘ</b>: falls angeboten <b>Eingabe empfangen</b> einschalten, Typ <b>Text</b>. Sonst reicht es, dass der Kurzbefehl die „Kurzbefehleingabe“ nutzt.`,
-   `Aktion <b>Text teilen</b> hinzufügen: Text = <b>Kurzbefehleingabe</b>, Trennzeichen = <b>Eigene</b>, dort <b>;</b> eintragen.`,
+   `Unten auf <b>ⓘ</b> tippen und <b>Im Share-Sheet anzeigen</b> einschalten. Oben erscheint ein Block „… von Share-Sheet erhalten“, damit gibt es die „Kurzbefehleingabe“.`,
+   `Aktion <b>Text teilen</b> hinzufügen: Text = <b>Kurzbefehleingabe</b>, Trennzeichen = <b>Neue Zeilen</b> (Voreinstellung, so lassen).`,
    `<b>Objekt aus Liste abrufen</b> → <b>Erstes Objekt</b>, danach <b>Datum abrufen</b> (macht aus dem Text die Startzeit).`,
    `Noch zweimal <b>Objekt aus Liste abrufen</b> auf den geteilten Text: <b>Objekt am Index 2</b> (Minuten) und <b>Objekt am Index 3</b> (kcal).`,
    `<b>Training protokollieren</b>: Typ <b>Funktionelles Krafttraining</b>, Datum = Datum aus Schritt 4, Dauer = Index 2 in Minuten, Kalorien = Index 3 in kcal, Strecke 0.`,
    `Fertig. Nach dem Training auf „An Apple Health senden“ tippen. Beim ersten Mal erlauben, dass Kurzbefehle in Health schreibt. Danach zurück zu Mattenzeit wechseln.`];
   /* data-notr: schon in der richtigen Sprache, nicht Stück für Stück übersetzen */
   return `<ol class="small" data-notr style="margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px">${steps.map(x=>`<li>${x}</li>`).join('')}</ol>
-    <p class="small muted">${lx('Übergeben wird „Startzeit;Minuten;kcal“, zum Beispiel 2026-12-27 18:20;22;150. Die Kalorien sind die grobe Schätzung der App. Puls kommt auf diesem Weg nicht mit.','The app passes “start;minutes;kcal”, for example 2026-12-27 18:20;22;150. Calories are the app’s rough estimate. Heart rate doesn’t come along this way.')}</p>`;}
+    <p class="small muted">${lx('Übergeben werden drei Zeilen: Startzeit, Minuten, kcal, zum Beispiel 2026-12-27 18:20 / 22 / 150. Die Kalorien sind die grobe Schätzung der App. Puls kommt auf diesem Weg nicht mit.','The app passes three lines: start, minutes, kcal, for example 2026-12-27 18:20 / 22 / 150. Calories are the app’s rough estimate. Heart rate doesn’t come along this way.')}</p>`;}
 function vSettings(){
   const B=state.body,P=state.profile;
   const tg=(act,on,title,sub)=>`<label class="switch"><span class="stack" style="gap:0"><b>${title}</b>${sub?`<span class="small muted">${sub}</span>`:''}</span><input type="checkbox" data-act="${act}" ${on?'checked':''}></label>`;
@@ -2216,12 +2216,12 @@ function applyFeedback(){
   ui.measureHint=null;if(!ui.weekGoal&&(state.measureEvery||'std')!=='0'&&!state.example&&new Date().getHours()>=11){const d=measureDue();if(d.weight||d.waist){ui.measureHint=d;state.flags.measureTomorrow=new Date(Date.now()+DAY).toDateString();}}
   save();ui.summary=msgs;ui.plan=null;go('summary');
 }
-/* Apple Health: eine PWA kommt nicht an HealthKit, ein Kurzbefehl schon. Übergabe als Text „Start;Minuten;kcal“. */
+/* Apple Health: eine PWA kommt nicht an HealthKit, ein Kurzbefehl schon. Übergabe als Text in drei Zeilen: Start, Minuten, kcal. */
 const HEALTH_DEF='Mattenzeit Health';
 function healthOn(){return !!state.health&&state.health.on;}
 function healthName(){return (state.health&&state.health.name)||HEALTH_DEF;}
 function healthPayload(x){const end=x.ts||new Date(x.date).getTime();const st=new Date(end-(x.min||0)*60000);const p=n=>String(n).padStart(2,'0');
-  return `${st.getFullYear()}-${p(st.getMonth()+1)}-${p(st.getDate())} ${p(st.getHours())}:${p(st.getMinutes())};${x.min||0};${kcalOf(x)}`;}
+  return `${st.getFullYear()}-${p(st.getMonth()+1)}-${p(st.getDate())} ${p(st.getHours())}:${p(st.getMinutes())}\n${x.min||0}\n${kcalOf(x)}`;}
 function healthURL(x){return `shortcuts://run-shortcut?name=${encodeURIComponent(healthName())}&input=text&text=${encodeURIComponent(healthPayload(x))}`;}
 function healthCardHTML(x){if(!x||x.type==='test'||x.example)return '';
   return `<section class="card" style="gap:8px"><div class="row between" style="align-items:baseline"><h3>${lx('Apple Health','Apple Health')}</h3>${x.health?`<span class="small" style="color:var(--good)">${lx('gesendet','sent')} ✓</span>`:''}</div>
