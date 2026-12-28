@@ -496,8 +496,8 @@ const TESTS = [
   text:'Die Stimme gibt den Takt vor: zügig runter, zügig hoch, und zählt mit. Das Tempo ist bei jedem Test gleich, damit die Werte vergleichbar bleiben. Mach mit, solange die Wiederholungen sauber sind, dann tippe irgendwo auf den Bildschirm. Wenn du keine 5 schaffst, nimm die Knie-Variante.',
   say:'Im Takt mitmachen. Tippe auf den Bildschirm, wenn es nicht mehr sauber geht.'},
  {key:'squat',title:'Kniebeugen in 60 Sekunden',ex:'squat',mode:'timer',dur:60,
-  text:'So viele saubere Kniebeugen wie möglich in 60 Sekunden. Zähl im Kopf mit, die Zeit sagt die App an.',
-  say:'60 Sekunden. Zähl mit.'},
+  text:'So viele saubere Kniebeugen wie möglich in 60 Sekunden. Hier gibt es keinen Takt: nicht im gewohnten Trainings-Tempo, sondern so zügig, wie du sauber kannst. Zähl im Kopf mit, die Zeit sagt die App an.',
+  say:'Eigenes Tempo, so zügig du sauber kannst. Zähl mit.'},
  {key:'plank',title:'Unterarmstütz halten',ex:'plank',mode:'watch',cap:120,
   choice:[['plank','Unterarmstütz'],['sideplank','Seitstütz']],harder:'sideplank',harderNote:'Seitstütz: eine Seite, die Zeit gilt für diese Seite.',
   text:'So lange halten, wie der Körper gerade bleibt. Tippe auf den Bildschirm, sobald die Hüfte absackt. Die App sagt alle 10 Sekunden die Zeit an.',
@@ -896,7 +896,7 @@ function setLang(pref){
 }
 
 /* ---------- Speicher ---------- */
-const APP_VERSION='4.8.1';
+const APP_VERSION='4.9';
 const KEY='mattenzeit-v1';
 const DAY=864e5;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -1286,8 +1286,8 @@ function measureCardHTML(){
     <div class="stack" style="gap:4px"><span class="eyebrow">${bonus?lx('Wochenziel geschafft','Weekly goal reached'):lx('Messtag','Measuring day')}</span><h3>${lx('Heute früh messen?','Measure this morning?')}</h3>
     <p class="small muted">${lx('Morgens vor dem Frühstück sind die Werte am besten vergleichbar. Lass leer, was du nicht messen willst.','Values compare best in the morning before breakfast. Leave empty what you don’t want to measure.')}</p></div>
     <div class="grid2">
-      <div class="field"><label for="mc-weight">${lx('Gewicht (kg)','Weight (kg)')}${due.weight?' ·&nbsp;'+lx('fällig','due'):''}</label><input type="number" inputmode="decimal" step="0.1" id="mc-weight" placeholder="${lw??''}"></div>
-      <div class="field"><label for="mc-waist">${lx('Bauchumfang (cm)','Waist (cm)')}${due.waist?' ·&nbsp;'+lx('fällig','due'):''}</label><input type="number" inputmode="decimal" step="0.5" id="mc-waist" placeholder="${lc??''}"></div>
+      <div class="field"><label for="mc-weight" data-notr>${lx('Gewicht (kg)','Weight (kg)')}${due.weight?' ·&nbsp;'+lx('fällig','due'):''}</label><input type="number" inputmode="decimal" step="0.1" id="mc-weight" placeholder="${lw??''}"></div>
+      <div class="field"><label for="mc-waist" data-notr>${lx('Bauchumfang (cm)','Waist (cm)')}${due.waist?' ·&nbsp;'+lx('fällig','due'):''}</label><input type="number" inputmode="decimal" step="0.5" id="mc-waist" placeholder="${lc??''}"></div>
     </div>
     <div class="row"><button class="btn grow" data-act="mcskip">${lx('Heute nicht','Not today')}</button><button class="btn primary grow" data-act="mcsave">${lx('Speichern','Save')}</button></div>
   </section>`;
@@ -1322,6 +1322,7 @@ function testRun(){
   T.phase='count';T.end=Date.now()+3500;T.said={};
   say(t.mode==='watch'&&t.key==='balance'?'Auf ein Bein stellen. Bei Los Augen zu.':`${t.title}. Bereit machen.`,{interrupt:true});
   if(t.mode==='paced'){T.end+=3500;say(countHint(t.tempo));}
+  if(t.mode==='timer'){T.end+=3000;say(lx('Diesmal ohne Takt. So zügig, wie du sauber kannst.','No pace this time. As fast as you can while staying clean.'));}
   clearInterval(tick);tick=setInterval(testTick,150);render();
 }
 function testTick(){
@@ -1338,7 +1339,7 @@ function testTick(){
   if(T.phase!=='run')return;
   const el=document.getElementById('clock');
   if(t.mode==='timer'){const left=Math.max(0,Math.ceil((T.end-now)/1000));if(el)el.textContent=fmt(left);
-    [30,20,10].forEach(m=>{if(left===m&&!T.said['m'+m]){T.said['m'+m]=1;say(`Noch ${m} Sekunden`,{optional:true});}});
+    [30,20,10].forEach(m=>{if(left===m&&!T.said['m'+m]){T.said['m'+m]=1;say(m===20?`Noch ${m} Sekunden`:lx(`Noch ${m} Sekunden. Tempo halten.`,`${m} seconds left. Keep the pace.`),{optional:true});}});
     if(left<=3&&left>0&&!T.said['b'+left]){T.said['b'+left]=1;beep(left===1?1040:780);}
     if(left===0){beep(1300,.3);say('Stopp. Wie viele waren es?',{interrupt:true});T.phase='input';T.val=30;clearInterval(tick);render();}}
   else if(t.mode==='watch'){const s=Math.floor((now-T.start)/1000);if(el)el.textContent=fmt(s);
@@ -1357,8 +1358,8 @@ function testStop(){
 function testSave(){
   const T=ui.test,t=curTest();
   const capped=!!(t.cap&&T.val>=t.cap);
-  T.results[t.key]=t.mode==='choice'?{v:T.val}:Object.assign({n:Math.min(T.val,t.cap||T.val)},t.choice?{variant:T.choice}:{},t.mode==='paced'?{paced:true}:{},capped?{capped:true}:{});
-  T.lastEnd=Date.now();T.capped=false;
+  T.results[t.key]=t.mode==='choice'?{v:T.val}:Object.assign({n:Math.min(T.val,t.cap||T.val)},t.choice?{variant:T.choice}:{},t.mode==='paced'?{paced:true}:{},t.mode==='timer'?{ownPace:true}:{},capped?{capped:true}:{},T.harderNow?{harderNow:true}:{});
+  T.lastEnd=Date.now();T.capped=false;T.harderNow=false;
   if(T.i<TESTS.length-1){T.i++;T.phase='intro';T.val=null;T.choice=defaultChoice(curTest());
     const nt=curTest();say(`Nächster Test: ${nt.title}. Erhol dich kurz.`,{interrupt:true});render();window.scrollTo(0,0);}
   else applyTest();
@@ -1386,7 +1387,7 @@ function vTest(){
      <div class="clock">Bereit</div><p class="cue">Gleich geht's los. Drei Pieptöne, dann Start.</p></div>`;}
   if(T.phase==='run'){
     if(t.mode==='timer')return `<div class="player">${head}<h1 style="text-align:center">${t.title}</h1><div class="stage">${figHTML(figId,true)}</div>
-      <div class="clock" id="clock">${fmt(Math.max(0,Math.ceil((T.end-Date.now())/1000)))}</div><p class="cue">Zähl mit. Danach trägst du die Zahl ein.</p></div>`;
+      <div class="clock" id="clock">${fmt(Math.max(0,Math.ceil((T.end-Date.now())/1000)))}</div><p class="cue">${lx('Eigenes Tempo, so zügig du sauber kannst. Zähl mit.','Your own pace, as fast as you can while staying clean. Count along.')}</p></div>`;
     if(t.mode==='paced'){const p=T.pacer;
       return `<div class="player">${head}
       <button class="tapzone" data-act="teststop"><h1>${t.title}</h1><div class="stage">${figHTML(figId,true,'data-sync="1"')}</div>
@@ -1398,7 +1399,10 @@ function vTest(){
       <div class="clock" id="clock">0:00</div><span class="taphint">Irgendwo tippen, wenn du fertig bist</span></button></div>`;}
   /* input */
   const unit=t.mode==='watch'?'Sekunden':'Wiederholungen';
+  const offerHarder=T.capped&&t.harder&&T.choice!==t.harder;
   return `<div class="player">${head}<h1>${t.title}</h1>
+    ${offerHarder?`<div class="card" style="gap:8px;border-color:var(--accent)"><b>${lx('Maximum erreicht.','Maximum reached.')}</b><span class="small">${lx(`Die leichtere Variante sagt kaum noch etwas aus. Nach einer kurzen Pause gleich die schwerere Variante (${esc((t.choice.find(c=>c[0]===t.harder)||[])[1]||'')}) versuchen? Dann zählt dieses Ergebnis.`,`The easier variant hardly tells us anything anymore. Try the harder variant (${esc((t.choice.find(c=>c[0]===t.harder)||[])[1]||'')}) after a short break? Then that result counts.`)}</span>
+      <button class="btn primary" data-act="testharder">${lx('Schwerere Variante versuchen','Try the harder variant')}</button></div>`:''}
     <p class="muted">${t.mode==='watch'?'Gemessene Zeit. Du kannst sie korrigieren.':t.mode==='paced'?'Die App hat mitgezählt. Wenn die letzten nicht mehr sauber waren, zieh sie ab.':'Wie viele saubere Wiederholungen hast du geschafft?'}</p>
     <div class="card"><div class="stepper"><button data-act="tdec" aria-label="Weniger">−</button><span class="val" id="tval">${T.val}</span><button data-act="tinc" aria-label="Mehr">+</button></div>
     <p class="muted" style="text-align:center">${unit}</p></div>
@@ -1509,16 +1513,16 @@ function ratingHTML(R){
 function compareTests(A,B){
   const a=A.results,b=B.results;const rows=[];
   const P=x=>x.capped?'+':'';
-  const num=(t,x,y,unit,note)=>{if(!x||!y)return;const d=y.n-x.n;rows.push({t,before:`${x.n}${P(x)}${unit}`,after:`${y.n}${P(y)}${unit}`,diff:d===0?(y.capped?'Max.':'±0'):(d>0?'+':'')+d+unit,k:d>0||(d===0&&y.capped)?'good':d<0?'bad':'same',note});};
+  const num=(t,x,y,unit,note)=>{if(!x||!y)return;const d=y.n-x.n;const k=d>0||(d===0&&y.capped)?'good':d<0?'bad':'same';rows.push({t,before:`${x.n}${P(x)}${unit}`,after:`${y.n}${P(y)}${unit}`,diff:d===0?(y.capped?'Max.':'±0'):(d>0?'+':'')+d+unit,k:note&&k==='bad'?'same':k,note});};
   const vname={bridge:'beidbeinig',slbridge:'einbeinig',plank:'Unterarm',sideplank:'Seitstütz'};
   const varRow=(t,x,y,harder,unit)=>{if(!x||!y)return false;if((x.variant||'')===(y.variant||''))return false;
     rows.push({t,before:`${x.n}${P(x)}${unit} ${vname[x.variant]||vname[t]||''}`,after:`${y.n}${P(y)}${unit} ${vname[y.variant]||''}`,diff:y.variant===harder?'Aufstieg':'Variante',k:y.variant===harder?'good':'same',note:'Andere Variante als beim letzten Test.'});return true;};
   if(a.push&&b.push){
-    if(a.push.variant===b.push.variant){num(b.push.variant==='kneepush'?'Knie-Liegestütze':'Liegestütze',a.push,b.push,'',(!a.push.paced&&b.push.paced)?'Diesmal im Takt, vorher frei: nur bedingt vergleichbar.':'');}
+    if(a.push.variant===b.push.variant){num(b.push.variant==='kneepush'?'Knie-Liegestütze':'Liegestütze',a.push,b.push,'',(!a.push.paced&&b.push.paced)?lx('Liegestütze diesmal im Takt, vorher frei: andere Messart, der neue Wert gilt als Ausgangsbasis.','Push-ups paced this time, free last time: a different measure, the new value is the new baseline.'):'');}
     else rows.push({t:'Liegestütze',before:`${a.push.n} ${a.push.variant==='kneepush'?'Knie':'normal'}`,after:`${b.push.n} ${b.push.variant==='kneepush'?'Knie':'normal'}`,diff:b.push.variant==='pushup'?'Aufstieg':'Variante',k:b.push.variant==='pushup'?'good':'same',note:'Andere Variante als beim letzten Test.'});}
-  num('Kniebeugen in 60 s',a.squat,b.squat,'');
+  num('Kniebeugen in 60 s',a.squat,b.squat,'',(a.squat&&b.squat&&!a.squat.ownPace&&b.squat.ownPace)?lx('Kniebeugen diesmal mit dem Hinweis „eigenes Tempo“: nur bedingt vergleichbar.','Squats with the “own pace” cue this time: only partly comparable.'):'');
   if(!varRow('Stütz',a.plank,b.plank,'sideplank',' s'))num(b.plank&&b.plank.variant==='sideplank'?'Seitstütz':'Unterarmstütz',a.plank,b.plank,' s');
-  if(a.bridge&&b.bridge&&!varRow('Glute Bridge',a.bridge,b.bridge,'slbridge',''))num(b.bridge.variant==='slbridge'?'Einbeinige Glute Bridge':'Glute Bridge',a.bridge,b.bridge,'',(!a.bridge.paced&&b.bridge.paced)?'Diesmal im Takt, vorher frei: nur bedingt vergleichbar.':'');
+  if(a.bridge&&b.bridge&&!varRow('Glute Bridge',a.bridge,b.bridge,'slbridge',''))num(b.bridge.variant==='slbridge'?'Einbeinige Glute Bridge':'Glute Bridge',a.bridge,b.bridge,'',(!a.bridge.paced&&b.bridge.paced)?lx('Glute Bridge diesmal im Takt, vorher frei: andere Messart, der neue Wert gilt als Ausgangsbasis.','Glute bridge paced this time, free last time: a different measure, the new value is the new baseline.'):'');
   num('Einbeinstand, Augen zu',a.balance,b.balance,' s');
   if(a.reach&&b.reach){const d=REACHO.indexOf(b.reach.v)-REACHO.indexOf(a.reach.v);
     rows.push({t:'Vorbeuge',before:REACHS[a.reach.v],after:REACHS[b.reach.v],diff:d>0?'weiter':d<0?'weniger':'gleich',k:d>0?'good':d<0?'bad':'same'});}
@@ -2687,6 +2691,7 @@ document.addEventListener('click',ev=>{
     tdec(){ui.test.val=Math.max(0,(ui.test.val||0)-1);document.getElementById('tval').textContent=ui.test.val;},
     tinc(){ui.test.val=(ui.test.val||0)+1;document.getElementById('tval').textContent=ui.test.val;},
     tsave(){testSave();},
+    testharder(){const T=ui.test,t=curTest();T.choice=t.harder;T.capped=false;T.harderNow=true;T.val=null;T.phase='intro';T.lastEnd=Date.now();say(lx('Kurz erholen. Dann die schwerere Variante.','Rest briefly. Then the harder variant.'),{interrupt:true});render();window.scrollTo(0,0);},
     testquit(){clearInterval(tick);hush();keepAwake(false);headsetOff();ui.test=null;go(state.onboarded?'today':'onboard');},
     /* Daten */
     backup(){exportData();},

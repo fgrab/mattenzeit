@@ -169,7 +169,7 @@ data: {
  tests: [
   {title:'Push-ups',text:'The voice sets the pace: down, up, and counts along. Keep going as long as your reps are clean, then tap anywhere on the screen. If you can’t do 5, choose the knee version. The pace is the same in every test, so the results stay comparable.',
    say:'Follow the pace. Tap the screen when you can’t keep clean form.',choice:['Push-up','Knee push-up']},
-  {title:'Squats in 60 seconds',text:'As many clean squats as possible in 60 seconds. Count in your head, the app calls out the time.',say:'60 seconds. Count along.'},
+  {title:'Squats in 60 seconds',text:'As many clean squats as possible in 60 seconds. There is no pace here: not your usual training tempo, but as fast as you can while staying clean. Count in your head, the app calls out the time.',say:'Your own pace, as fast as you can while staying clean. Count along.'},
   {title:'Hold a forearm plank',text:'Hold as long as your body stays straight. Tap the screen as soon as your hips sag. The app calls out the time every 10 seconds.',
    say:'Hold. Tap the screen when your hips sag.',choice:['Forearm plank','Side plank'],harderNote:'Side plank: one side, the time counts for that side.'},
   {title:'Glute Bridge',text:'The voice sets the pace: up, hold 1 second at the top and squeeze your glutes, slowly down. It counts along. Keep going as long as it’s clean, then tap anywhere on the screen.',

@@ -61,10 +61,10 @@ Entwürfe Körperkarte: dritte Reihe auf https://claude.ai/artifact/EhWjh17b6A27
 - ✅ **Mess-Erinnerung auch abends (42):** nach einem Training ab mittags Hinweis „Morgen früh messen?“, wenn Gewicht oder Bauchumfang fällig sind
 - ✅ **Training an Apple Health senden (43):** Einstellungen → Apple Health mit Anleitung für den Kurzbefehl; Knopf „An Apple Health senden“ in der Zusammenfassung und in jedem Trainingsdetail, übergibt Startzeit, Minuten und kcal als drei Zeilen (4.8.1: Zeilen statt Semikolon, weil sich „;“ in Kurzbefehle nicht eintragen ließ). Gewicht und Bauchumfang noch nicht
 
-### Vorgemerkt für 4.9 (Einstufungstest wiederholt, noch nicht freigegeben)
-- **Liegestütze im Vergleich (44):** erster Test war noch ohne Takt; Vergleich als „neue Messart“ statt als Rückgang zeigen
-- **Kniebeugen-Test ohne Trainings-Takt (45):** klar ansagen „eigenes Tempo, so zügig du sauber kannst“, Zwischenansagen statt Takt
-- **Glute Bridge zu leicht (46):** bei erreichtem Maximum gleich im Test die einbeinige Variante anbieten
+### Version 4.9 ✅ umgesetzt
+- ✅ **Liegestütze im Vergleich (44):** Rückgang gegenüber einem Test ohne Takt wird neutral gezeigt, mit Hinweis „andere Messart, neue Ausgangsbasis“ (ebenso Glute Bridge)
+- ✅ **Kniebeugen-Test ohne Trainings-Takt (45):** Text und Ansage „eigenes Tempo, so zügig du sauber kannst“, vor dem Start „Diesmal ohne Takt“, bei 30 und 10 Sekunden „Tempo halten“; Ergebnis bekommt eine Markierung, damit der Vergleich mit älteren Tests einen Hinweis zeigt
+- ✅ **Schwerere Variante gleich im Test (46):** bei erreichtem Maximum (Glute Bridge, Stütz) bietet die App direkt die schwerere Variante an; deren Ergebnis zählt
 
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |
@@ -77,6 +77,7 @@ Entwürfe Körperkarte: dritte Reihe auf https://claude.ai/artifact/EhWjh17b6A27
 | 6 | Sprachbefehle, Apple Health, Apple Watch, iCloud-Sync (5, 7) | L | hoch | Nur mit nativer iOS-App sinnvoll |
 
 ### Erledigt
+- **Version 4.9:** Testvergleich bei anderer Messart neutral (44); Kniebeugen-Test mit „eigenes Tempo“ (45); schwerere Variante gleich im Test (46)
 - **Version 4.8:** Kettlebell-Stufenfehler behoben (38); Zieh-Kette startet beim verfügbaren Rudern (39); Rückfrage „eine mehr?“ nach längerem „fordernd“ (40); Finisher wachsen mit (41); Mess-Hinweis nach dem Training (42); Trainings über Kurzbefehl an Apple Health (43)
 - **Version 4.7.1:** Übungsansicht aus dem Verlauf ließ sich auf dem iPhone nicht mehr schließen (Blatt sprang nach unten, Schließen nicht erreichbar). Jetzt bleiben Titel, Schließen und Figur oben stehen, das Blatt startet immer oben, die Seite dahinter scrollt nicht mehr mit
 - **Version 4.7:** Zählmodus wird vorher angekündigt (34); längerer Seitenwechsel bei der Weltbesten Dehnung (35); Muskel-Schilder, Körperkarte und Wochenübersicht der Muskeln (36); Pike-Liegestütz, Wadenheben, seitliches Beinheben, Bird Dog und die Muster „Schultern“ und „Waden & Hüfte“ (37)
@@ -695,21 +696,21 @@ Gut abgedeckt: Beine vorn, Po, Beinrückseite, Brust, oberer Rücken, Rumpf vorn
 - Grenzen: ein Tipp mit kurzem Sprung in die Kurzbefehle-App; kein Puls, Kalorien bleiben eine Schätzung
 
 ## 44. Liegestütze im Testvergleich
-**Status:** vorgemerkt für 4.9
+**Status:** ✅ umgesetzt in 4.9
 
 - Wiederholter Einstufungstest (27.12.): weniger Liegestütze als beim ersten Test
 - Grund: der erste Test lief noch frei, ohne Takt; seit 4.x gibt die Stimme den Takt vor (zügig runter, hoch), das ist strenger
 - Idee: Tests ohne Takt im Vergleich als „andere Messart“ kennzeichnen, kein roter Rückgang; der neue Test gilt als neue Ausgangsbasis
 
 ## 45. Kniebeugen-Test: man passt sich dem Trainings-Takt an
-**Status:** vorgemerkt für 4.9
+**Status:** ✅ umgesetzt in 4.9
 
 - 60 Sekunden, selbst zählen; nach Wochen mit Takt im Training macht man automatisch das gewohnte Tempo und kommt auf weniger, obwohl locker mehr gegangen wäre
 - Der Test soll vergleichbar mit den Normtabellen (1-Minuten-Squat-Test) bleiben, darum kein Takt
 - Idee: Ansage vorher „Diesmal ohne Takt: so zügig du sauber kannst“, Zwischenansagen bei 30 und 10 Sekunden mit „Tempo halten“; Vergleich mit dem ersten Test mit Hinweis versehen
 
 ## 46. Glute Bridge im Test zu leicht
-**Status:** vorgemerkt für 4.9
+**Status:** ✅ umgesetzt in 4.9
 
 - Beidbeinig im Takt war keine große Herausforderung mehr, man macht einfach bis zum Maximum
 - Bisher: bei erreichtem Maximum wird beim nächsten Test die einbeinige Variante vorgeschlagen (also erst in Wochen)
