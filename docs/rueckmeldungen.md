@@ -66,13 +66,14 @@ Entwürfe Körperkarte: dritte Reihe auf https://claude.ai/artifact/EhWjh17b6A27
 - ✅ **Kniebeugen-Test ohne Trainings-Takt (45):** Text und Ansage „eigenes Tempo, so zügig du sauber kannst“, vor dem Start „Diesmal ohne Takt“, bei 30 und 10 Sekunden „Tempo halten“; Ergebnis bekommt eine Markierung, damit der Vergleich mit älteren Tests einen Hinweis zeigt
 - ✅ **Schwerere Variante gleich im Test (46):** bei erreichtem Maximum (Glute Bridge, Stütz) bietet die App direkt die schwerere Variante an; deren Ergebnis zählt
 
-### Nächste Version, eingeplant
-- **Good Morning und Superman trennen (47):** nicht mehr direkt hintereinander, besser im Wechsel
-- **Bestwert-Versuch ohne zu frühen Deckel (48):** endet bisher beim Doppelten der Vorgabe
-- **Leichteres Training nach zweimal 9–10 (49):** wird in der App versprochen, ist aber nicht eingebaut
-- **Echtes Ziehen (50):** Kettlebell-Rudern als neue Übung, Superman zählt nicht mehr als Ziehen, Band-Empfehlung reparieren
-- **Seitlicher Rumpf früher (51):** Seitstütz im Wechsel mit dem Unterarmstütz
-- **Mehr Auswahl und Steigerung (52):** Kettlebell-Kreuzheben, schwerere Liegestütz-Varianten, zweite Schulterübung
+### Version 5.0 ✅ umgesetzt
+- ✅ **Superman getrennt von der Hüftbeuge (47):** Superman wechselt sich mit Good Morning bzw. Kreuzheben ab, nie beide im selben Training; das Muster heißt jetzt „Rücken & Po“
+- ✅ **Bestwert-Versuch ohne zu frühen Deckel (48):** Grenze beim Dreifachen der Vorgabe, mindestens beim Doppelten des Übungsmaximums; alte Werte am Deckel zeigen „+“
+- ✅ **Leichteres Training nach zweimal 9–10 (49):** 80 % der Menge, kein Bestwert-Versuch, Hinweis auf „Heute“; „Passt“ und „Zu leicht“ erhöhen danach nicht
+- ✅ **Echtes Ziehen (50):** einarmiges Kettlebell-Rudern in der Zieh-Kette; Superman zählt nicht mehr als Ziehen, dadurch erscheint die Band-Empfehlung
+- ✅ **Seitlicher Rumpf früher (51):** Seitstütz ab 15 Sekunden im Wechsel mit dem Unterarmstütz (Pallof-Press noch nicht)
+- ✅ **Mehr Auswahl (52):** Kettlebell-Kreuzheben vor der einbeinigen Glute Bridge, Liegestütz mit erhöhten Füßen, Band-Schulterdrücken im Wechsel mit Pike-Liegestütz
+- ✅ **Nebenbei behoben:** Nach dem ersten Einstufungstest rutschte die Rumpf-Stufe beim nächsten Start um eins nach oben
 
 ### Offen, aufsteigend nach Aufwand
 | # | Punkt | Aufwand | Nutzen | Bemerkung |
@@ -85,6 +86,7 @@ Entwürfe Körperkarte: dritte Reihe auf https://claude.ai/artifact/EhWjh17b6A27
 | 6 | Sprachbefehle, Apple Health, Apple Watch, iCloud-Sync (5, 7) | L | hoch | Nur mit nativer iOS-App sinnvoll |
 
 ### Erledigt
+- **Version 5.0:** Rücken und Ziehen neu geordnet (47, 50); Bestwert-Grenze (48); leichteres Training nach zweimal 9–10 (49); Seitstütz im Wechsel (51); vier neue Übungen (50, 52)
 - **Version 4.9:** Testvergleich bei anderer Messart neutral (44); Kniebeugen-Test mit „eigenes Tempo“ (45); schwerere Variante gleich im Test (46)
 - **Version 4.8:** Kettlebell-Stufenfehler behoben (38); Zieh-Kette startet beim verfügbaren Rudern (39); Rückfrage „eine mehr?“ nach längerem „fordernd“ (40); Finisher wachsen mit (41); Mess-Hinweis nach dem Training (42); Trainings über Kurzbefehl an Apple Health (43)
 - **Version 4.7.1:** Übungsansicht aus dem Verlauf ließ sich auf dem iPhone nicht mehr schließen (Blatt sprang nach unten, Schließen nicht erreichbar). Jetzt bleiben Titel, Schließen und Figur oben stehen, das Blatt startet immer oben, die Seite dahinter scrollt nicht mehr mit
@@ -725,26 +727,26 @@ Gut abgedeckt: Beine vorn, Po, Beinrückseite, Brust, oberer Rücken, Rumpf vorn
 - Idee: bei erreichtem Maximum gleich anbieten „Einbeinig noch versuchen?“ (eine Seite, kurze Pause), Ergebnis zählt dann als einbeinig
 
 ## 47. Good Morning und Superman direkt hintereinander
-**Status:** eingeplant für die nächste Version
+**Status:** ✅ umgesetzt in 5.0
 
 - Aufgefallen in der Auswertung der Trainingsdaten (Sicherung vom 29.12.): in den meisten Trainings folgt Superman direkt auf Good Morning, beide belasten den unteren Rücken
 - Neu: nicht direkt hintereinander einplanen; wenn beide denselben Bereich treffen, lieber über die Trainings abwechseln
 - Hängt mit 50 zusammen: mit einer echten Zugübung löst sich das Problem weitgehend
 
 ## 48. Bestwert-Versuch endet zu früh
-**Status:** eingeplant für die nächste Version
+**Status:** ✅ umgesetzt in 5.0
 
 - Der Versuch stoppt beim Doppelten der Trainingsmenge; bei Kniebeuge, Goblet Squat und Good Morning wurde genau dieser Wert erreicht, der echte Bestwert liegt vermutlich höher
 - Neu: Grenze deutlich höher setzen; bisherige Werte am Deckel als „mindestens“ behandeln
 
 ## 49. Leichteres Training nach zweimal 9–10
-**Status:** eingeplant für die nächste Version
+**Status:** ✅ umgesetzt in 5.0
 
 - Die Zusammenfassung kündigt bei Gesamt-Anstrengung 9–10 an, dass nach zweimal in Folge das nächste Training leichter wird; der Wert fließt bisher aber nur in die Kalorien ein
 - Neu: nach zwei Trainings in Folge mit 9–10 das nächste Training wirklich leichter planen und das im Vorschlag sagen
 
 ## 50. Echtes Ziehen fehlt ohne Band, Tisch und Stange
-**Status:** eingeplant für die nächste Version
+**Status:** ✅ umgesetzt in 5.0
 
 - Ohne diese Geräte bleibt nur Superman. Breiter Rückenmuskel und Bizeps bekommen dann gar keine Sätze
 - Superman zählt im Plan trotzdem als „Ziehen“. Dadurch sieht die Balance gut aus, und die Band-Empfehlung (Ziehen unter der Hälfte von Drücken) erscheint nie
@@ -753,13 +755,13 @@ Gut abgedeckt: Beine vorn, Po, Beinrückseite, Brust, oberer Rücken, Rumpf vorn
 - Band-Empfehlung nur an echten Zugübungen messen
 
 ## 51. Seitlicher Rumpf kommt zu spät
-**Status:** eingeplant für die nächste Version
+**Status:** ✅ umgesetzt in 5.0
 
 - Seitstütz wird erst nach 75 Sekunden Unterarmstütz freigeschaltet; bis dahin arbeitet der seitliche Bauch nur mit
 - Neu: Seitstütz mit kürzerer Startzeit im Wechsel mit dem Unterarmstütz, mit Band später Pallof-Press
 
 ## 52. Zu wenig Auswahl und Steigerung
-**Status:** eingeplant für die nächste Version
+**Status:** ✅ umgesetzt in 5.0
 
 - **Hüftbeuge:** Good Morning endet bei 20; mit Kettlebell fehlt das rumänische Kreuzheben als Schritt vor dem Swing
 - **Drücken:** nach 25 Liegestützen kommt nichts mehr; Füße erhöht oder langsamer absenken
