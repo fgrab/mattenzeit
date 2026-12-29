@@ -73,6 +73,7 @@ Entwürfe Körperkarte: dritte Reihe auf https://claude.ai/artifact/EhWjh17b6A27
 - ✅ **Echtes Ziehen (50):** einarmiges Kettlebell-Rudern in der Zieh-Kette; Superman zählt nicht mehr als Ziehen, dadurch erscheint die Band-Empfehlung
 - ✅ **Seitlicher Rumpf früher (51):** Seitstütz ab 15 Sekunden im Wechsel mit dem Unterarmstütz (Pallof-Press noch nicht)
 - ✅ **Mehr Auswahl (52):** Kettlebell-Kreuzheben vor der einbeinigen Glute Bridge, Liegestütz mit erhöhten Füßen, Band-Schulterdrücken im Wechsel mit Pike-Liegestütz
+- ✅ **Aussprache englischer Übungsnamen (53):** die deutsche Stimme bekommt eine Lautschrift, der Bildschirm bleibt gleich; „Namen anhören“ in den Einstellungen
 - ✅ **Nebenbei behoben:** Nach dem ersten Einstufungstest rutschte die Rumpf-Stufe beim nächsten Start um eins nach oben
 
 ### Offen, aufsteigend nach Aufwand
@@ -767,3 +768,10 @@ Gut abgedeckt: Beine vorn, Po, Beinrückseite, Brust, oberer Rücken, Rumpf vorn
 - **Drücken:** nach 25 Liegestützen kommt nichts mehr; Füße erhöht oder langsamer absenken
 - **Schultern:** nur Pike-Liegestütz; mit Band oder leichterer Kettlebell Schulterdrücken
 - Keine neuen Bewegungsmuster: ein mittleres Training fasst nur 5 von 8, neue Übungen kommen als Wechsel oder Stufe hinein
+
+## 53. Aussprache englischer Übungsnamen
+**Status:** ✅ umgesetzt in 5.0, Rückmeldung vom iPhone ausstehend
+
+- Die deutsche Stimme liest Goblet Squat, Kettlebell usw. deutsch vor
+- Lösung: Liste mit Lautschrift, die nur an die Sprachausgabe geht; eine englische Stimme mitten im Satz würde stören
+- Schreibweisen nach Gehör nachjustieren

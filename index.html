@@ -1223,13 +1223,18 @@ function frame(now){
 function drawStatic(){document.querySelectorAll('svg.fig:not([data-anim])').forEach(svg=>drawFig(svg,.75));}
 
 /* ---------- Sprache & Ton ---------- */
+/* Englische Übungsnamen für die deutsche Stimme in Lautschrift, nur in der Ansage, nie auf dem Bildschirm */
+const SPOKEN_DE=[['Goblet Squat','Gobblet Skwott'],['Kettlebell','Kettelbell'],['Good Morning','Gudd Morning'],['Glute Bridge','Gluht Bridsch'],
+  ['Bird Dog','Börd Dogg'],['Dead Bug','Dedd Bagg'],['Pike-','Peik-'],['Band Pull-Apart','Bänd Pull-Apart'],['Finisher','Finnischer']];
+function spoken(t){return LANG==='de'?SPOKEN_DE.reduce((a,[w,l])=>a.split(w).join(l),t):t;}
+function pronounceTest(){unlockAudio();say(['goblet','kbrow','goodmorning','bridge','birddog','deadbug','pikepush','pullapart','swing','superman'].map(id=>EX[id].n).join('. ')+'. Finisher.',{interrupt:true});}
 let lastSaid='';
 function busy(){try{return speechSynthesis.speaking||speechSynthesis.pending;}catch(e){return false;}}
 function say(text,opt={}){
   if(!state.voice||!text)return;text=tr(text);
   if(opt.optional&&busy())return;
   try{const ss=window.speechSynthesis;if(!ss)return;if(opt.interrupt)ss.cancel();
-    const u=new SpeechSynthesisUtterance(text);u.lang=LANG==='en'?'en-US':'de-DE';u.rate=opt.rate||1.03;
+    const u=new SpeechSynthesisUtterance(spoken(text));u.lang=LANG==='en'?'en-US':'de-DE';u.rate=opt.rate||1.03;
     const v=ss.getVoices().find(v=>v.lang&&v.lang.startsWith(LANG));if(v)u.voice=v;ss.speak(u);lastSaid=text;}catch(e){}
 }
 function hush(){try{speechSynthesis.cancel();}catch(e){}}
@@ -1835,6 +1840,7 @@ function vSettings(){
     ${tg('set-time',state.timeCalls,'Restzeit ansagen','„Noch 20 Sekunden“ in Pausen und Zeitübungen')}
     ${tg('set-headset',state.headset,'Kopfhörer-Taste (Versuch)','Tippen am AirPod oder Taste am Kabel heißt „Weiter“')}
     <div class="row between" style="gap:12px"><span class="small muted">Hörst du nichts? Ton testen. Die App sollte auch bei eingeschaltetem Stummschalter zu hören sein.</span><button class="btn" data-act="soundtest" style="flex:none">Ton testen</button></div>
+    ${LANG==='de'?`<div class="row between" style="gap:12px"><span class="small muted">Wie spricht die Stimme die englischen Übungsnamen aus?</span><button class="btn" data-act="pronounce" style="flex:none">Namen anhören</button></div>`:''}
   </section>
   <span class="eyebrow">Startbildschirm</span>
   <section class="card">${tg('set-body',state.showBody!==false,'Körperwerte anzeigen','Bauchumfang, Gewicht nur als Trend')}
@@ -2739,6 +2745,7 @@ document.addEventListener('click',ev=>{
     plus10(){ui.run.end+=10000;onTick();},
     pause(){if(ui.run&&ui.run.paused)resumeRun();else pauseRun();},
     soundtest(){soundTest();},
+    pronounce(){pronounceTest();},
     voice(){state.voice=!state.voice;save();if(!state.voice)hush();render();},
     quit(){ui.quit=true;render();},
     quitno(){ui.quit=false;render();},
