@@ -70,8 +70,6 @@ Entwürfe Körperkarte: dritte Reihe auf https://claude.ai/artifact/EhWjh17b6A27
 - **Good Morning und Superman trennen (47):** nicht mehr direkt hintereinander, besser im Wechsel
 - **Bestwert-Versuch ohne zu frühen Deckel (48):** endet bisher beim Doppelten der Vorgabe
 - **Leichteres Training nach zweimal 9–10 (49):** wird in der App versprochen, ist aber nicht eingebaut
-
-### Vorschläge aus der Prüfung von Muskeln und Geräten, noch zu entscheiden
 - **Echtes Ziehen (50):** Kettlebell-Rudern als neue Übung, Superman zählt nicht mehr als Ziehen, Band-Empfehlung reparieren
 - **Seitlicher Rumpf früher (51):** Seitstütz im Wechsel mit dem Unterarmstütz
 - **Mehr Auswahl und Steigerung (52):** Kettlebell-Kreuzheben, schwerere Liegestütz-Varianten, zweite Schulterübung
@@ -746,7 +744,7 @@ Gut abgedeckt: Beine vorn, Po, Beinrückseite, Brust, oberer Rücken, Rumpf vorn
 - Neu: nach zwei Trainings in Folge mit 9–10 das nächste Training wirklich leichter planen und das im Vorschlag sagen
 
 ## 50. Echtes Ziehen fehlt ohne Band, Tisch und Stange
-**Status:** Vorschlag
+**Status:** eingeplant für die nächste Version
 
 - Ohne diese Geräte bleibt nur Superman. Breiter Rückenmuskel und Bizeps bekommen dann gar keine Sätze
 - Superman zählt im Plan trotzdem als „Ziehen“. Dadurch sieht die Balance gut aus, und die Band-Empfehlung (Ziehen unter der Hälfte von Drücken) erscheint nie
@@ -755,13 +753,13 @@ Gut abgedeckt: Beine vorn, Po, Beinrückseite, Brust, oberer Rücken, Rumpf vorn
 - Band-Empfehlung nur an echten Zugübungen messen
 
 ## 51. Seitlicher Rumpf kommt zu spät
-**Status:** Vorschlag
+**Status:** eingeplant für die nächste Version
 
 - Seitstütz wird erst nach 75 Sekunden Unterarmstütz freigeschaltet; bis dahin arbeitet der seitliche Bauch nur mit
 - Neu: Seitstütz mit kürzerer Startzeit im Wechsel mit dem Unterarmstütz, mit Band später Pallof-Press
 
 ## 52. Zu wenig Auswahl und Steigerung
-**Status:** Vorschlag
+**Status:** eingeplant für die nächste Version
 
 - **Hüftbeuge:** Good Morning endet bei 20; mit Kettlebell fehlt das rumänische Kreuzheben als Schritt vor dem Swing
 - **Drücken:** nach 25 Liegestützen kommt nichts mehr; Füße erhöht oder langsamer absenken
